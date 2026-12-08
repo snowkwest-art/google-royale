@@ -1,4 +1,6 @@
-# Google L5 prep — content
+# Google L5 prep
+
+Контент для подготовки к алгоритмическим интервью Google L5 и статический сайт для его просмотра (GitHub Pages).
 
 ```
 content/
@@ -8,23 +10,40 @@ content/
   problems/<id>-<slug>/{problem.md, starter.js, solution.js, tests.json}
   theory/<pattern-id>.md
   booklets/Wxx.md      # генерируются из карточек
-tools/
-  runner.js            # прогон tests.json; без Node API — можно запускать в Web Worker
-  testgen.js           # генераторы $gen для больших тестов
-  verify.mjs           # линтер карточек + тесты + проверка, что перебор падает на perf-тесте
-  build-roadmap.mjs    # собирает и валидирует roadmap.json
-  build-booklets.mjs   # собирает сборники
-  test-lib.mjs         # самотесты lib/ и runner
+tools/                 # runner, testgen, verify, build-roadmap, build-booklets, test-lib
+site/
+  build/               # Vite-плагин: компилирует content/ в индекс и HTML при сборке
+  src/                 # app → features → ui; domain (чистые функции), progress (localStorage), content
+  e2e/                 # Playwright
+specs/, tasks/         # архитектура и задачи
 ```
 
-Команды (из `tools/`, Node 18+):
+## Требования
+
+Node 24 (`.nvmrc`). `npm install` в корне ставит зависимости `tools` и `site` (npm workspaces).
+
+## Сайт
 
 ```
-npm install            # только пакет yaml для разбора frontmatter
-node test-lib.mjs
-node build-roadmap.mjs
-node verify.mjs [--fix-verified] [id-prefix]
-node build-booklets.mjs [W0 W1 ...]
+npm run dev                     # http://localhost:5173, правки content/ перезагружают страницу
+npm run check                   # то же, что CI до e2e: самотесты, verify, lint, typecheck, тесты, сборка, бюджет
+npm run e2e -w site             # Playwright; один раз: cd site && npx playwright install
+npm run lhci -w site            # Lighthouse после сборки; без Chrome задайте CHROME_PATH
 ```
 
-Для сайта: стартовые файлы пишутся без импортов. Раннер должен положить `ListNode`, `TreeNode`, `GraphNode` (и при желании `MinHeap`) в глобальную область воркера до `import()` кода пользователя. Кнопка Run запускает кейсы с `example: true`, Submit — все. Перф-кейс помечен `perf: true` и имеет `timeLimitMs`; синхронный цикл изнутри не прервать, поэтому воркер снаружи завершаем по таймауту.
+Деплой — push в `main`: GitHub Actions прогоняет гейты и публикует `site/dist` на Pages. В настройках репозитория: Settings → Pages → Source: **GitHub Actions**.
+
+Прогресс хранится в localStorage браузера. Чтобы перенести его в другой браузер, экспортируйте и импортируйте JSON в «Настройках».
+
+## Контент
+
+```
+npm run test:lib -w tools       # самотесты lib/ и runner
+npm run build:roadmap -w tools  # собрать и проверить roadmap.json
+npm run verify -w tools         # линтер карточек + тесты + перф-проверка (node tools/verify.mjs [--fix-verified] [id-prefix])
+npm run build:booklets -w tools # сборники (node tools/build-booklets.mjs [W0 W1 ...])
+```
+
+Сайт падает при сборке, если карточка расходится с `roadmap.json` или ссылается на несуществующую задачу либо конспект.
+
+Для будущего редактора кода: стартовые файлы пишутся без импортов. Раннер должен положить `ListNode`, `TreeNode`, `GraphNode` (и при желании `MinHeap`) в глобальную область воркера до `import()` кода пользователя. Кнопка Run запускает кейсы с `example: true`, Submit — все. Перф-кейс помечен `perf: true` и имеет `timeLimitMs`; синхронный цикл изнутри не прервать, поэтому воркер снаружи завершаем по таймауту.

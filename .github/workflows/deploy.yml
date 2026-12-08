@@ -1,0 +1,67 @@
+# ADR-009: every gate runs before Pages gets a new version; PRs run the gates without deploying.
+name: Check and deploy
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Content tools self-test
+        run: npm run test:lib -w tools
+      - name: Content verify (cards, tests, perf)
+        run: npm run verify -w tools
+      - run: npm run lint -w site
+      - run: npm run typecheck -w site
+      - run: npm test -w site
+      - run: npm run build -w site
+      - run: npm run check:bundle -w site
+      - name: Install Playwright browsers
+        run: npx playwright install --with-deps chromium firefox webkit
+        working-directory: site
+      - run: npm run e2e -w site
+      - name: Lighthouse (desktop, uses the runner's preinstalled Chrome)
+        run: npm run lhci -w site
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: reports
+          path: |
+            site/playwright-report
+            site/.lighthouseci
+          retention-days: 7
+      - uses: actions/upload-pages-artifact@v5
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        with:
+          path: site/dist
+
+  deploy:
+    needs: check
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
