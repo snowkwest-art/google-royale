@@ -9,6 +9,7 @@ import {
 } from '../content/lib/serialize.js';
 import { resolve } from './testgen.js';
 import { compareValues, runTests } from './runner.js';
+import { parseProblemMd } from './verify.mjs';
 
 let n = 0;
 const test = (name, fn) => { fn(); n++; console.log(`✓ ${name}`); };
@@ -124,6 +125,13 @@ test('compare modes', () => {
   assert.ok(!compareValues([[2, 1], [3]], [[3], [1, 2]], 'unordered'));
   assert.ok(compareValues(0.1 + 0.2, 0.3, 'float'));
   assert.ok(!compareValues(0.1 + 0.2, 0.3, 'exact'));
+});
+
+test('parseProblemMd accepts CRLF line endings', () => {
+  const lf = '---\nid: w01-01\n---\n# T\n\n## Условие\n\nText\n';
+  const crlf = parseProblemMd(lf.replace(/\n/g, '\r\n'));
+  assert.equal(crlf.fm.id, 'w01-01');
+  assert.deepEqual(crlf.sections, parseProblemMd(lf).sections);
 });
 
 console.log(`\n${n} lib tests passed`);

@@ -33,7 +33,8 @@ const fixVerified = args.includes('--fix-verified');
 const filter = args.find((a) => !a.startsWith('--')) ?? '';
 
 export function parseProblemMd(text) {
-  const m = text.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
+  // A Windows checkout with core.autocrlf=true yields CRLF; normalise before matching.
+  const m = text.replace(/\r\n?/g, '\n').match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
   if (!m) throw new Error('No frontmatter');
   const fm = YAML.parse(m[1]);
   const body = m[2];
