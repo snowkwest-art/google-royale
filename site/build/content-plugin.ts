@@ -100,7 +100,8 @@ export function contentPlugin({ contentDir }: { contentDir: string }): Plugin {
     },
     configureServer(server: ViteDevServer) {
       server.watcher.add(contentDir);
-      server.watcher.on('change', (file) => {
+      // 'all', not just 'change': a new card (add) or a removed one (unlink) must be recompiled too.
+      server.watcher.on('all', (_event, file) => {
         if (!posix(file).startsWith(posix(contentDir))) return;
         compiled = null;
         server.moduleGraph.invalidateAll();

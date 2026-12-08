@@ -1,8 +1,10 @@
 import { cpSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
-import { describe, expect, it } from 'vitest';
-import { compileAll } from './content-plugin';
+import { EventEmitter } from 'node:events';
+import type { ViteDevServer } from 'vite';
+import { describe, expect, it, vi } from 'vitest';
+import { compileAll, contentPlugin } from './content-plugin';
 
 const CONTENT = path.resolve(__dirname, '../../content');
 
@@ -56,5 +58,28 @@ describe('compileAll content checks', () => {
       editFile(d, 'theory/stack.md', (t) => `${t}\n[top](#top)\n`);
     });
     expect(() => compileAll(dir)).toThrow(/format is "group"[\s\S]*unsupported link: #top/);
+  });
+});
+
+describe('contentPlugin in dev', () => {
+  function devServer() {
+    const watcher = Object.assign(new EventEmitter(), { add: vi.fn() });
+    const server = { watcher, moduleGraph: { invalidateAll: vi.fn() }, ws: { send: vi.fn() } };
+    const plugin = contentPlugin({ contentDir: CONTENT });
+    (plugin.configureServer as (s: ViteDevServer) => void)(server as unknown as ViteDevServer);
+    return server;
+  }
+
+  it.each(['change', 'add', 'unlink'])('recompiles and reloads when a content file gets "%s"', (event) => {
+    const server = devServer();
+    server.watcher.emit('all', event, path.join(CONTENT, 'problems', 'w05-01-new', 'problem.md'));
+    expect(server.moduleGraph.invalidateAll).toHaveBeenCalledOnce();
+    expect(server.ws.send).toHaveBeenCalledWith({ type: 'full-reload' });
+  });
+
+  it('ignores files outside content/', () => {
+    const server = devServer();
+    server.watcher.emit('all', 'add', path.join(CONTENT, '..', 'site', 'src', 'x.ts'));
+    expect(server.ws.send).not.toHaveBeenCalled();
   });
 });
