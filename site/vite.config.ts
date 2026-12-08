@@ -1,0 +1,15 @@
+import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
+
+// On GitHub Pages the site lives under /<repo>/; Actions sets GITHUB_REPOSITORY=<owner>/<repo>.
+const repo = process.env.GITHUB_REPOSITORY?.split('/')[1];
+
+export default defineConfig(({ command }) => {
+  // A NODE_ENV=development from the shell (e.g. .claude/settings.json) would otherwise yield a dev React bundle.
+  if (command === 'build') process.env.NODE_ENV = 'production';
+  return {
+    base: repo ? `/${repo}/` : '/',
+    plugins: [react()],
+    server: { fs: { allow: ['..'] } },
+  };
+});
