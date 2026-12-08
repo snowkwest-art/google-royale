@@ -61,6 +61,25 @@ test('j and k walk through problems in plan order', async ({ page }) => {
   await expect(h1(page)).toHaveText('Pair With Target Sum');
 });
 
+test('the hotkeys help is modal: page keys are ignored, Esc closes it and focus comes back', async ({ page }) => {
+  await page.goto('#/problems/w01-01');
+  await expect(h1(page)).toHaveText('Pair With Target Sum');
+  const hint = page.getByRole('button', { name: 'Открыть подсказку 1 из 3' });
+  await hint.focus();
+  await page.keyboard.press('?');
+  const dialog = page.getByRole('dialog', { name: 'Горячие клавиши' });
+  await expect(dialog).toBeVisible();
+  await page.keyboard.press('j');
+  await page.keyboard.press('Tab');
+  await expect(dialog).toContainText('Закрыть'); // still there
+  // The page behind is inert: Tab stays in the dialog or leaves for the browser UI (body), never a page control.
+  expect(await dialog.evaluate((d) => d.contains(document.activeElement) || document.activeElement === document.body)).toBe(true);
+  await expect(h1(page)).toHaveText('Pair With Target Sum');
+  await page.keyboard.press('Escape');
+  await expect(dialog).toBeHidden();
+  await expect(hint).toBeFocused();
+});
+
 test.describe('at 1280 px', () => {
   test.use({ viewport: { width: 1280, height: 720 } });
 

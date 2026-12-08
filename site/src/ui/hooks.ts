@@ -16,6 +16,8 @@ export function useHotkey(key: string, handler: (e: KeyboardEvent) => void, enab
     const listener = (e: KeyboardEvent) => {
       if (e.key !== key || e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented) return;
       if (isTypingTarget(e.target)) return;
+      // A modal dialog makes the page inert, but keydown still reaches window: page shortcuts must stay quiet.
+      if (document.querySelector('dialog[open]')) return;
       e.preventDefault();
       onKey(e);
     };

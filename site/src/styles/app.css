@@ -92,8 +92,10 @@ code, pre, .mono { font-family: var(--mono); font-size: .9em; }
 .problem-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 6px 0; border-bottom: 1px solid var(--border); }
 .field { display: grid; gap: 4px; margin-bottom: 10px; }
 .field input { font: inherit; padding: 6px 8px; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); color: var(--text); max-width: 360px; }
-.overlay { position: fixed; inset: 0; background: rgb(0 0 0 / .35); display: grid; place-items: center; z-index: 20; }
-.dialog { background: var(--surface); border-radius: var(--radius); padding: 20px 24px; min-width: 420px; outline: none; }
+/* No padding on the <dialog> itself: a click whose target is the dialog is a click on the backdrop. */
+.dialog { background: var(--surface); color: var(--text); border: none; border-radius: var(--radius); padding: 0; min-width: 420px; overscroll-behavior: contain; }
+.dialog::backdrop { background: rgb(0 0 0 / .35); }
+.dialog__body { padding: 20px 24px; }
 .hotkeys div { display: flex; gap: 12px; }
 .hotkeys dt { width: 70px; }
 .hotkeys dd { margin: 0; }

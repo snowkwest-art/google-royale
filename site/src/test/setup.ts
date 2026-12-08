@@ -9,6 +9,15 @@ import { progressStore } from '../progress/store';
 window.scrollTo = vi.fn() as unknown as typeof window.scrollTo;
 Element.prototype.scrollIntoView = vi.fn();
 window.confirm = vi.fn(() => true);
+// jsdom has <dialog> but no modality: just enough of showModal/close for the components.
+HTMLDialogElement.prototype.showModal ??= function showModal(this: HTMLDialogElement) {
+  this.setAttribute('open', '');
+};
+HTMLDialogElement.prototype.close ??= function close(this: HTMLDialogElement) {
+  if (!this.hasAttribute('open')) return;
+  this.removeAttribute('open');
+  this.dispatchEvent(new Event('close'));
+};
 
 afterEach(() => {
   cleanup();

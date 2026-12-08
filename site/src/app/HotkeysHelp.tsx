@@ -1,4 +1,4 @@
-import { useEffect, useEffectEvent, useRef } from 'react';
+import { useEffect, useRef } from 'react';
 
 const KEYS: [string, string][] = [
   ['/', 'поиск по задачам'],
@@ -10,28 +10,35 @@ const KEYS: [string, string][] = [
   ['Esc', 'закрыть справку'],
 ];
 
+/**
+ * Native modal <dialog>: the page behind is inert, focus stays inside, Esc closes it natively.
+ * Page hotkeys check for an open dialog themselves (ui/hooks.ts): inertness does not stop keydown on window.
+ */
 export function HotkeysHelp({ onClose }: { onClose: () => void }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const close = useEffectEvent(onClose);
+  const ref = useRef<HTMLDialogElement>(null);
+
   useEffect(() => {
-    ref.current?.focus();
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') close();
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
+    const dialog = ref.current;
+    if (!dialog) return;
+    const opener = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    // No close() in the cleanup: its "close" event is async and would hide the dialog after StrictMode's re-run.
+    // Unmounting removes the element, which ends the modal state anyway.
+    if (!dialog.open) dialog.showModal();
+    return () => opener?.focus();
   }, []);
+
   return (
-    <div className="overlay" onClick={onClose}>
-      <div
-        ref={ref}
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="hotkeys-title"
-        className="dialog"
-        tabIndex={-1}
-        onClick={(e) => e.stopPropagation()}
-      >
+    <dialog
+      ref={ref}
+      className="dialog"
+      aria-labelledby="hotkeys-title"
+      onClose={onClose}
+      // The dialog itself has no padding, so a click whose target is the dialog landed on the backdrop.
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+    >
+      <div className="dialog__body">
         <h2 id="hotkeys-title">Горячие клавиши</h2>
         <dl className="hotkeys">
           {KEYS.map(([key, text]) => (
@@ -43,6 +50,6 @@ export function HotkeysHelp({ onClose }: { onClose: () => void }) {
         </dl>
         <button type="button" className="btn" onClick={onClose}>Закрыть</button>
       </div>
-    </div>
+    </dialog>
   );
 }

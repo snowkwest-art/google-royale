@@ -1,4 +1,4 @@
-import { act, fireEvent, screen } from '@testing-library/react';
+import { act, fireEvent, screen, waitFor } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { renderApp } from '../test/renderApp';
 
@@ -17,13 +17,30 @@ describe('app shell', () => {
     expect(tree.querySelectorAll('details')).toHaveLength(17);
   });
 
-  it('opens and closes the hotkeys help with ? and Esc', async () => {
+  it('opens the hotkeys help with ? as a modal dialog and closes it when the dialog closes (Esc)', async () => {
     renderApp('/nope');
     await screen.findByRole('heading', { name: 'Страница не найдена' });
     fireEvent.keyDown(window, { key: '?' });
-    expect(screen.getByRole('dialog', { name: 'Горячие клавиши' })).toBeInTheDocument();
-    fireEvent.keyDown(window, { key: 'Escape' });
+    const dialog = screen.getByRole('dialog', { name: 'Горячие клавиши' });
+    expect(dialog.tagName).toBe('DIALOG');
+    expect(dialog).toHaveAttribute('open');
+    // Esc on a modal <dialog> closes it natively and fires "close" (covered for real in e2e).
+    act(() => (dialog as HTMLDialogElement).close());
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  });
+
+  it('ignores page hotkeys while the help is open', async () => {
+    const { router } = renderApp('/problems/w01-01');
+    await screen.findByRole('heading', { level: 1, name: 'Pair With Target Sum' });
+    fireEvent.keyDown(window, { key: '?' });
+    fireEvent.keyDown(window, { key: 'j' });
+    fireEvent.keyDown(window, { key: 'h' });
+    expect(router.state.location.pathname).toBe('/problems/w01-01');
+    expect(localStorage.getItem('gprep.progress') ?? '').not.toContain('"hints":1');
+    fireEvent.click(screen.getByRole('button', { name: 'Закрыть' }));
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    fireEvent.keyDown(window, { key: 'j' });
+    await waitFor(() => expect(router.state.location.pathname).toBe('/problems/w01-02'));
   });
 
   it('collapses the sidebar and remembers it', async () => {
