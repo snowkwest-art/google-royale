@@ -1,4 +1,4 @@
-import { fireEvent, screen, within } from '@testing-library/react';
+import { act, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
 import { STORAGE_KEY } from '../../progress/store';
@@ -63,6 +63,32 @@ describe('ProblemPage: attempts', () => {
     await open('/problems/w01-01', 'Pair With Target Sum');
     await userEvent.click(screen.getByRole('button', { name: 'Открыть подсказку 1 из 3' }));
     expect(within(outcome()).getByText(/«чисто» здесь вряд ли честно/)).toBeInTheDocument();
+  });
+});
+
+describe('ProblemPage: note', () => {
+  const stored = () => localStorage.getItem(STORAGE_KEY) ?? '';
+  const type = (text: string) => fireEvent.change(within(outcome()).getByRole('textbox', { name: 'Заметка' }), { target: { value: text } });
+
+  it('saves a pause after typing, without leaving the field', async () => {
+    await open('/problems/w01-01', 'Pair With Target Sum');
+    type('two pointers from both ends');
+    expect(stored()).not.toContain('two pointers');
+    await waitFor(() => expect(stored()).toContain('"note":"two pointers from both ends"'));
+  });
+
+  it('saves at once when the page is hidden (reload, tab closed)', async () => {
+    await open('/problems/w01-01', 'Pair With Target Sum');
+    type('remember the sorted input');
+    fireEvent(window, new Event('pagehide'));
+    expect(stored()).toContain('"note":"remember the sorted input"');
+  });
+
+  it('saves at once when leaving the problem', async () => {
+    const { router } = await open('/problems/w01-01', 'Pair With Target Sum');
+    type('check duplicates');
+    await act(() => router.navigate('/roadmap'));
+    expect(stored()).toContain('"note":"check duplicates"');
   });
 });
 

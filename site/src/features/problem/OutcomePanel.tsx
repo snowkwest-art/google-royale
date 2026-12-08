@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useEffectEvent, useState } from 'react';
 import type { ProblemIndexItem } from '../../content/types';
 import type { Outcome, Status } from '../../domain/types';
 import { NOTE_MAX } from '../../progress/schema';
@@ -9,12 +9,28 @@ import { useToday } from '../../ui/hooks';
 import { OUTCOME_BUTTON, STATUS_LABEL } from '../../ui/labels';
 
 const OUTCOMES: Outcome[] = ['clean', 'hint', 'unsolved'];
+const NOTE_SAVE_DELAY_MS = 500;
 
 /** FR-012: every change of status is an attempt; undo protects from misclicks; BR-003 caps group problems. */
 export function OutcomePanel({ item }: { item: ProblemIndexItem }) {
   const pp = useProblemProgress(item.id);
   const today = useToday();
   const [note, setNote] = useState(pp?.note ?? '');
+  const saveNote = useEffectEvent(() => progressActions.setNote(item.id, note));
+  // Save a pause after typing...
+  useEffect(() => {
+    const timer = window.setTimeout(() => saveNote(), NOTE_SAVE_DELAY_MS);
+    return () => window.clearTimeout(timer);
+  }, [note]);
+  // ...and at once when leaving: page hidden (reload, tab closed) or another problem / page opened.
+  useEffect(() => {
+    const onHide = () => saveNote();
+    window.addEventListener('pagehide', onHide);
+    return () => {
+      window.removeEventListener('pagehide', onHide);
+      saveNote();
+    };
+  }, []);
   const attempts = pp?.attempts ?? [];
   const status: Status = attempts[attempts.length - 1]?.outcome ?? 'todo';
   const groupCap = item.format === 'group';
