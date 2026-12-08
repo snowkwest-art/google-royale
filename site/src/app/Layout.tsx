@@ -1,16 +1,11 @@
 import { Suspense, useEffect, useLayoutEffect, useState } from 'react';
 import { Outlet, useLocation, useNavigate } from 'react-router';
-import { useSettings, type Theme } from '../progress/settings';
+import { useSettings } from '../progress/settings';
 import { useHotkey } from '../ui/hooks';
 import { Banners } from './Banners';
 import { HotkeysHelp } from './HotkeysHelp';
 import { Sidebar } from './Sidebar';
-
-function applyTheme(theme: Theme) {
-  const root = document.documentElement;
-  if (theme === 'system') delete root.dataset.theme;
-  else root.dataset.theme = theme;
-}
+import { applyTheme } from './theme';
 
 export function Layout() {
   const settings = useSettings();

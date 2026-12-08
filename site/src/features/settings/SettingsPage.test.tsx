@@ -20,6 +20,13 @@ describe('SettingsPage', () => {
     expect(statusOf(progressStore.getState().progress, 'w01-01')).toBe('hint');
   });
 
+  it('says so when the file cannot be read', async () => {
+    renderApp('/settings');
+    const unreadable = Object.assign(file('{}'), { text: () => Promise.reject(new DOMException('gone', 'NotReadableError')) });
+    await userEvent.upload(await screen.findByLabelText('Файл прогресса'), unreadable);
+    expect(await screen.findByRole('alert')).toHaveTextContent('Не удалось прочитать файл.');
+  });
+
   it('previews an import and replaces progress on confirm', async () => {
     const incoming = setOutcome(emptyProgress(clock.now), 'w02-01', 'clean', 'solo', clock);
     renderApp('/settings');

@@ -23,8 +23,16 @@ export default function SettingsPage() {
     const file = e.target.files?.[0];
     e.target.value = '';
     if (!file) return;
-    const result = parseImport(await file.text(), KNOWN_IDS);
     setMessage(null);
+    let text: string;
+    try {
+      text = await file.text();
+    } catch {
+      setPending(null);
+      setError('Не удалось прочитать файл.');
+      return;
+    }
+    const result = parseImport(text, KNOWN_IDS);
     if (result.ok) {
       setPending(result);
       setError(null);
