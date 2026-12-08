@@ -1,5 +1,7 @@
+import path from 'node:path';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
+import { contentPlugin } from './build/content-plugin.ts';
 
 // On GitHub Pages the site lives under /<repo>/; Actions sets GITHUB_REPOSITORY=<owner>/<repo>.
 const repo = process.env.GITHUB_REPOSITORY?.split('/')[1];
@@ -9,7 +11,7 @@ export default defineConfig(({ command }) => {
   if (command === 'build') process.env.NODE_ENV = 'production';
   return {
     base: repo ? `/${repo}/` : '/',
-    plugins: [react()],
+    plugins: [react(), contentPlugin({ contentDir: path.resolve(import.meta.dirname, '../content') })],
     server: { fs: { allow: ['..'] } },
   };
 });
