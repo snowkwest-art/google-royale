@@ -1,0 +1,15 @@
+# API Designer
+
+Spawn api-designer agent to design REST APIs with DTOs and Swagger docs.
+
+## Input
+$ARGUMENTS
+
+## Instructions
+
+Use the Task tool to spawn a sub-agent:
+- **subagent_type:** `api-designer`
+- **description:** `Design REST API`
+- **prompt:** `$ARGUMENTS`
+
+The agent will use the api-designer skill and suggest next steps when done.

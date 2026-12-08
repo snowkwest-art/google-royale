@@ -1,0 +1,15 @@
+# Coder Backend
+
+Spawn coder agent to implement backend features following layered architecture.
+
+## Input
+$ARGUMENTS
+
+## Instructions
+
+Use the Task tool to spawn a sub-agent:
+- **subagent_type:** `coder`
+- **description:** `Implement backend feature`
+- **prompt:** `$ARGUMENTS`
+
+The agent will use the coder skill and suggest next steps when done.

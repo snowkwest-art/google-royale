@@ -1,0 +1,28 @@
+{
+  "function": "hasRepeatedBadge",
+  "compare": "exact",
+  "cases": [
+    { "name": "example-repeat", "example": true, "args": [[104, 7, 33, 7]], "expected": true },
+    { "name": "example-unique", "example": true, "args": [[-5, 0, 5, 10]], "expected": false },
+    { "name": "example-empty", "example": true, "args": [[]], "expected": false },
+    { "name": "single", "args": [[42]], "expected": false },
+    { "name": "negative-repeat", "args": [[-1, -2, -3, -1]], "expected": true },
+    { "name": "int32-bounds", "args": [[2147483647, -2147483648, 2147483647]], "expected": true },
+    { "name": "int32-bounds-unique", "args": [[2147483647, -2147483648, 0]], "expected": false },
+    { "name": "repeat-at-end", "args": [[1, 2, 3, 4, 5, 5]], "expected": true },
+    { "name": "pair-only", "args": [[9, 9]], "expected": true },
+    {
+      "name": "perf-unique-2e5", "perf": true, "timeLimitMs": 500,
+      "args": [{ "$gen": "shuffle", "of": { "$gen": "range", "start": -100000, "end": 100000 }, "seed": 7 }],
+      "expected": false
+    },
+    {
+      "name": "perf-repeat-at-end-2e5", "perf": true, "timeLimitMs": 500,
+      "args": [{ "$gen": "concat", "parts": [
+        { "$gen": "shuffle", "of": { "$gen": "range", "start": 0, "end": 199999 }, "seed": 3 },
+        [123456]
+      ] }],
+      "expected": true
+    }
+  ]
+}

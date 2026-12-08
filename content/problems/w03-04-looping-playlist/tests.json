@@ -1,0 +1,28 @@
+{
+  "function": "playlistLoops",
+  "compare": "exact",
+  "io": { "args": ["cycleList"] },
+  "bruteMayPass": "Set посещённых узлов тоже O(n) по времени; итоговое решение выигрывает по памяти, O(1)",
+  "cases": [
+    { "name": "example-back-to-second", "example": true, "args": [[[4, 7, 1, 9], 1]], "expected": true },
+    { "name": "example-no-loop", "example": true, "args": [[[6, 2], -1]], "expected": false },
+    { "name": "example-self-loop", "example": true, "args": [[[8], 0]], "expected": true },
+    { "name": "empty", "args": [[[], -1]], "expected": false },
+    { "name": "single-no-loop", "args": [[[3], -1]], "expected": false },
+    { "name": "tail-self-loop", "args": [[[1, 2, 3, 4], 3]], "expected": true },
+    { "name": "loop-to-head", "args": [[[1, 2, 3], 0]], "expected": true },
+    { "name": "duplicate-values-no-loop", "args": [[[5, 5, 5], -1]], "expected": false },
+    { "name": "two-nodes-loop", "args": [[[7, 3], 0]], "expected": true },
+    { "name": "even-length-no-loop", "args": [[[1, 2, 3, 4], -1]], "expected": false },
+    {
+      "name": "perf-loop-2e5", "perf": true, "timeLimitMs": 250,
+      "args": [[{ "$gen": "range", "start": 0, "end": 200000 }, 100000]],
+      "expected": true
+    },
+    {
+      "name": "perf-no-loop-2e5", "perf": true, "timeLimitMs": 250,
+      "args": [[{ "$gen": "range", "start": 0, "end": 200000 }, -1]],
+      "expected": false
+    }
+  ]
+}

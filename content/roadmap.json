@@ -1,0 +1,2800 @@
+{
+  "version": "2026-12-08",
+  "timezone": "Europe/Warsaw",
+  "holidays": [
+    "2026-12-24",
+    "2026-12-25",
+    "2026-12-26",
+    "2027-01-01",
+    "2027-01-06",
+    "2027-03-29"
+  ],
+  "phases": [
+    {
+      "id": 1,
+      "title": "Фундамент",
+      "weeks": [
+        "W0",
+        "W1",
+        "W2",
+        "W3",
+        "W4"
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Паттерны",
+      "weeks": [
+        "W5",
+        "W6",
+        "W7",
+        "W8",
+        "W9",
+        "W10"
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Режим интервью",
+      "weeks": [
+        "W11",
+        "W12",
+        "W13",
+        "W14"
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Шлифовка",
+      "weeks": [
+        "W15",
+        "W16"
+      ]
+    }
+  ],
+  "patterns": [
+    {
+      "id": "big-o",
+      "title": "Big-O и проход по массиву",
+      "kind": "foundation",
+      "week": "W0",
+      "prerequisites": [],
+      "theory": null
+    },
+    {
+      "id": "matrix",
+      "title": "Матрицы и симуляция",
+      "kind": "foundation",
+      "week": "W0",
+      "prerequisites": [
+        "big-o"
+      ],
+      "theory": null
+    },
+    {
+      "id": "hash-map",
+      "title": "Хэш-таблицы",
+      "kind": "pattern",
+      "week": "W1",
+      "prerequisites": [
+        "big-o"
+      ],
+      "theory": "theory/hash-map.md"
+    },
+    {
+      "id": "two-pointers",
+      "title": "Два указателя",
+      "kind": "pattern",
+      "week": "W2",
+      "prerequisites": [
+        "big-o"
+      ],
+      "theory": "theory/two-pointers.md"
+    },
+    {
+      "id": "prefix-sum",
+      "title": "Префиксные суммы",
+      "kind": "pattern",
+      "week": "W2",
+      "prerequisites": [
+        "big-o"
+      ],
+      "theory": "theory/prefix-sum.md"
+    },
+    {
+      "id": "stack",
+      "title": "Стек, очередь и разбор выражений",
+      "kind": "pattern",
+      "week": "W3",
+      "prerequisites": [
+        "big-o"
+      ],
+      "theory": "theory/stack.md"
+    },
+    {
+      "id": "linked-list",
+      "title": "Связный список",
+      "kind": "pattern",
+      "week": "W3",
+      "prerequisites": [
+        "big-o"
+      ],
+      "theory": "theory/linked-list.md"
+    },
+    {
+      "id": "recursion",
+      "title": "Рекурсия и мемоизация",
+      "kind": "pattern",
+      "week": "W4",
+      "prerequisites": [
+        "big-o"
+      ],
+      "theory": "theory/recursion.md"
+    },
+    {
+      "id": "binary-search",
+      "title": "Бинарный поиск",
+      "kind": "pattern",
+      "week": "W4",
+      "prerequisites": [
+        "big-o"
+      ],
+      "theory": "theory/binary-search.md"
+    },
+    {
+      "id": "sliding-window",
+      "title": "Скользящее окно",
+      "kind": "pattern",
+      "week": "W5",
+      "prerequisites": [
+        "two-pointers",
+        "hash-map"
+      ],
+      "theory": "theory/sliding-window.md"
+    },
+    {
+      "id": "intervals",
+      "title": "Интервалы",
+      "kind": "pattern",
+      "week": "W5",
+      "prerequisites": [
+        "two-pointers"
+      ],
+      "theory": "theory/intervals.md"
+    },
+    {
+      "id": "tree",
+      "title": "Деревья: DFS, BFS, BST",
+      "kind": "pattern",
+      "week": "W6",
+      "prerequisites": [
+        "recursion",
+        "stack",
+        "linked-list"
+      ],
+      "theory": "theory/tree.md"
+    },
+    {
+      "id": "heap",
+      "title": "Куча и top-K",
+      "kind": "pattern",
+      "week": "W7",
+      "prerequisites": [
+        "tree"
+      ],
+      "theory": "theory/heap.md"
+    },
+    {
+      "id": "graph",
+      "title": "Графы: обход, топосортировка, union-find, Дейкстра",
+      "kind": "pattern",
+      "week": "W8",
+      "prerequisites": [
+        "tree",
+        "heap"
+      ],
+      "theory": "theory/graph.md"
+    },
+    {
+      "id": "backtracking",
+      "title": "Бэктрекинг",
+      "kind": "pattern",
+      "week": "W9",
+      "prerequisites": [
+        "recursion",
+        "tree"
+      ],
+      "theory": "theory/backtracking.md"
+    },
+    {
+      "id": "trie",
+      "title": "Trie",
+      "kind": "pattern",
+      "week": "W9",
+      "prerequisites": [
+        "tree",
+        "hash-map"
+      ],
+      "theory": "theory/trie.md"
+    },
+    {
+      "id": "dp",
+      "title": "DP и жадные алгоритмы",
+      "kind": "pattern",
+      "week": "W10",
+      "prerequisites": [
+        "backtracking"
+      ],
+      "theory": "theory/dp.md"
+    }
+  ],
+  "weeks": [
+    {
+      "id": "W0",
+      "phase": 1,
+      "start": "2026-12-14",
+      "end": "2026-12-23",
+      "workdays": [
+        "2026-12-14",
+        "2026-12-15",
+        "2026-12-16",
+        "2026-12-17",
+        "2026-12-18",
+        "2026-12-21",
+        "2026-12-22",
+        "2026-12-23"
+      ],
+      "topic": "Big-O, массивы и строки в JS",
+      "theory": [
+        {
+          "kind": "video",
+          "title": "Фатин: вступление",
+          "timecode": "0:00",
+          "url": "https://www.youtube.com/watch?v=cpuRbnWEPio"
+        },
+        {
+          "kind": "video",
+          "title": "Фатин: почему на интервью нет идей",
+          "timecode": "7:49",
+          "url": "https://www.youtube.com/watch?v=cpuRbnWEPio&t=469s"
+        },
+        {
+          "kind": "top",
+          "title": "TOP: Time Complexity",
+          "url": "https://www.theodinproject.com/lessons/javascript-time-complexity"
+        },
+        {
+          "kind": "top",
+          "title": "TOP: Space Complexity",
+          "url": "https://www.theodinproject.com/lessons/javascript-space-complexity"
+        },
+        {
+          "kind": "tih",
+          "title": "TIH: Array",
+          "url": "https://www.techinterviewhandbook.org/algorithms/array/"
+        },
+        {
+          "kind": "tih",
+          "title": "TIH: String",
+          "url": "https://www.techinterviewhandbook.org/algorithms/string/"
+        },
+        {
+          "kind": "tih",
+          "title": "TIH: Matrix",
+          "url": "https://www.techinterviewhandbook.org/algorithms/matrix/",
+          "minutes": 10,
+          "audit": 6,
+          "note": "создание 2D-массива, обход, транспонирование и поворот"
+        },
+        {
+          "kind": "tih",
+          "title": "TIH: Binary",
+          "url": "https://www.techinterviewhandbook.org/algorithms/binary/",
+          "minutes": 10,
+          "audit": 9,
+          "note": "битовые операции: только теория и ловушки JS"
+        }
+      ],
+      "implement": [],
+      "warmups": [],
+      "js_notes": [
+        "`shift()`, `unshift()` и `splice()` сдвигают элементы — O(n); `slice()` и конкатенация строк в цикле копируют данные.",
+        "`Array(m).fill(Array(n).fill(0))` кладёт в матрицу m ссылок на одну строку; нужно `Array.from({ length: m }, () => Array(n).fill(0))`.",
+        "Битовые операции приводят операнды к 32-битному знаковому целому: `1 << 31` отрицательно, `>>` и `>>>` различаются, `~~x` отбрасывает дробную часть."
+      ],
+      "group": "собираем группу и трекер, проводим диагностику и pre-mortem",
+      "problems": [
+        {
+          "id": "w00-01",
+          "date": "2026-12-15",
+          "order": 1,
+          "format": "timed",
+          "timer_minutes": 30,
+          "source": {
+            "site": "LeetCode",
+            "title": "Best Time to Buy and Sell Stock",
+            "url": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock/",
+            "difficulty": "easy"
+          },
+          "patterns": [
+            "big-o"
+          ],
+          "grind75": true,
+          "note": "диагностика"
+        },
+        {
+          "id": "w00-02",
+          "date": "2026-12-17",
+          "order": 1,
+          "format": "timed",
+          "timer_minutes": 30,
+          "source": {
+            "site": "LeetCode",
+            "title": "Contains Duplicate",
+            "url": "https://leetcode.com/problems/contains-duplicate/",
+            "difficulty": "easy"
+          },
+          "patterns": [
+            "big-o",
+            "hash-map"
+          ],
+          "grind75": true,
+          "note": "диагностика"
+        }
+      ],
+      "resolve_hint": [],
+      "checkpoint": "start",
+      "mode": "new"
+    },
+    {
+      "id": "W1",
+      "phase": 1,
+      "start": "2027-01-04",
+      "end": "2027-01-08",
+      "workdays": [
+        "2027-01-04",
+        "2027-01-05",
+        "2027-01-07",
+        "2027-01-08"
+      ],
+      "topic": "Big-O на практике, хэш-таблицы: Map и Set",
+      "theory": [
+        {
+          "kind": "video",
+          "title": "Фатин: хэш-таблицы",
+          "timecode": "16:22",
+          "url": "https://www.youtube.com/watch?v=cpuRbnWEPio&t=982s"
+        },
+        {
+          "kind": "tih",
+          "title": "TIH: Hash Table",
+          "url": "https://www.techinterviewhandbook.org/algorithms/hash-table/"
+        },
+        {
+          "kind": "top",
+          "title": "TOP: HashMap Data Structure",
+          "url": "https://www.theodinproject.com/lessons/javascript-hashmap-data-structure"
+        }
+      ],
+      "implement": [
+        {
+          "kind": "top",
+          "title": "TOP: Project: HashMap",
+          "url": "https://www.theodinproject.com/lessons/javascript-hashmap",
+          "note": "пятница"
+        }
+      ],
+      "warmups": [
+        {
+          "kind": "bfe",
+          "title": "BFE 106: два числа с суммой 0",
+          "number": 106,
+          "url": "https://bigfrontend.dev/problem"
+        },
+        {
+          "kind": "bfe",
+          "title": "BFE 105: первый повторяющийся символ",
+          "number": 105,
+          "url": "https://bigfrontend.dev/problem"
+        }
+      ],
+      "js_notes": [],
+      "group": "разбор Big-O",
+      "problems": [
+        {
+          "id": "w01-01",
+          "date": "2027-01-04",
+          "order": 1,
+          "format": "solo",
+          "timer_minutes": 40,
+          "source": {
+            "site": "LeetCode",
+            "title": "Two Sum",
+            "url": "https://leetcode.com/problems/two-sum/",
+            "difficulty": "easy"
+          },
+          "patterns": [
+            "hash-map"
+          ],
+          "grind75": true
+        },
+        {
+          "id": "w01-02",
+          "date": "2027-01-05",
+          "order": 1,
+          "format": "group",
+          "timer_minutes": 25,
+          "source": {
+            "site": "LeetCode",
+            "title": "Valid Anagram",
+            "url": "https://leetcode.com/problems/valid-anagram/",
+            "difficulty": "easy"
+          },
+          "patterns": [
+            "hash-map"
+          ],
+          "grind75": true,
+          "note": "после разбора Big-O"
+        },
+        {
+          "id": "w01-03",
+          "date": "2027-01-07",
+          "order": 1,
+          "format": "group",
+          "timer_minutes": 25,
+          "source": {
+            "site": "LeetCode",
+            "title": "Ransom Note",
+            "url": "https://leetcode.com/problems/ransom-note/",
+            "difficulty": "easy"
+          },
+          "patterns": [
+            "hash-map"
+          ],
+          "grind75": true
+        }
+      ],
+      "resolve_hint": [
+        "w00-01",
+        "w00-02"
+      ],
+      "mode": "new"
+    },
+    {
+      "id": "W2",
+      "phase": 1,
+      "start": "2027-01-11",
+      "end": "2027-01-15",
+      "workdays": [
+        "2027-01-11",
+        "2027-01-12",
+        "2027-01-13",
+        "2027-01-14",
+        "2027-01-15"
+      ],
+      "topic": "два указателя, сортировки и компаратор в JS, префиксные суммы",
+      "theory": [
+        {
+          "kind": "video",
+          "title": "Фатин: два указателя",
+          "timecode": "0:40",
+          "url": "https://www.youtube.com/watch?v=cpuRbnWEPio&t=40s"
+        },
+        {
+          "kind": "video",
+          "title": "Фатин: префиксный массив",
+          "timecode": "43:11",
+          "url": "https://www.youtube.com/watch?v=cpuRbnWEPio&t=2591s"
+        },
+        {
+          "kind": "tih",
+          "title": "TIH: Sorting and searching",
+          "url": "https://www.techinterviewhandbook.org/algorithms/sorting-searching/",
+          "note": "часть про сортировки"
+        }
+      ],
+      "implement": [
+        {
+          "kind": "bfe",
+          "title": "BFE 43: Quick Sort",
+          "number": 43,
+          "url": "https://bigfrontend.dev/problem",
+          "note": "partition — это два указателя; рекурсию принимаем на доверии до W4",
+          "audit": 2
+        },
+        {
+          "kind": "drill",
+          "title": "Компаратор в JS: числа, несколько ключей, стабильность sort (ES2019), localeCompare",
+          "url": null,
+          "minutes": 30,
+          "audit": 2,
+          "note": "вместо BFE 41 Merge Sort — он есть в проекте TOP Recursion на W4"
+        }
+      ],
+      "warmups": [
+        {
+          "kind": "learnersbucket",
+          "title": "learnersbucket: Number of subarrays with given sum k",
+          "url": "https://learnersbucket.com/javascript-sde-cheat-sheet/"
+        }
+      ],
+      "js_notes": [
+        "`sort()` без компаратора сравнивает числа как строки: `[10, 9, 1]` → `[1, 10, 9]`."
+      ],
+      "group": "брейншторм-разбор ×2",
+      "problems": [
+        {
+          "id": "w02-01",
+          "date": "2027-01-11",
+          "order": 1,
+          "format": "solo",
+          "timer_minutes": 40,
+          "source": {
+            "site": "LeetCode",
+            "title": "Valid Palindrome",
+            "url": "https://leetcode.com/problems/valid-palindrome/",
+            "difficulty": "easy"
+          },
+          "patterns": [
+            "two-pointers"
+          ],
+          "grind75": true
+        },
+        {
+          "id": "w02-02",
+          "date": "2027-01-12",
+          "order": 1,
+          "format": "group",
+          "timer_minutes": 25,
+          "source": {
+            "site": "LeetCode",
+            "title": "Product of Array Except Self",
+            "url": "https://leetcode.com/problems/product-of-array-except-self/",
+            "difficulty": "medium"
+          },
+          "patterns": [
+            "prefix-sum"
+          ],
+          "grind75": true
+        },
+        {
+          "id": "w02-03",
+          "date": "2027-01-13",
+          "order": 1,
+          "format": "solo",
+          "timer_minutes": 40,
+          "source": {
+            "site": "LeetCode",
+            "title": "Squares of a Sorted Array",
+            "url": "https://leetcode.com/problems/squares-of-a-sorted-array/",
+            "difficulty": "easy"
+          },
+          "patterns": [
+            "two-pointers"
+          ],
+          "grind75": false
+        },
+        {
+          "id": "w02-04",
+          "date": "2027-01-14",
+          "order": 1,
+          "format": "group",
+          "timer_minutes": 25,
+          "source": {
+            "site": "LeetCode",
+            "title": "Range Sum Query - Immutable",
+            "url": "https://leetcode.com/problems/range-sum-query-immutable/",
+            "difficulty": "easy"
+          },
+          "patterns": [
+            "prefix-sum"
+          ],
+          "grind75": false
+        }
+      ],
+      "resolve_hint": [
+        "w01-02",
+        "w01-03"
+      ],
+      "mode": "new"
+    },
+    {
+      "id": "W3",
+      "phase": 1,
+      "start": "2027-01-18",
+      "end": "2027-01-22",
+      "workdays": [
+        "2027-01-18",
+        "2027-01-19",
+        "2027-01-20",
+        "2027-01-21",
+        "2027-01-22"
+      ],
+      "topic": "стек, очередь, связный список",
+      "theory": [
+        {
+          "kind": "video",
+          "title": "Фатин: стек",
+          "timecode": "34:36",
+          "url": "https://www.youtube.com/watch?v=cpuRbnWEPio&t=2076s"
+        },
+        {
+          "kind": "video",
+          "title": "Фатин: связный список",
+          "timecode": "49:24",
+          "url": "https://www.youtube.com/watch?v=cpuRbnWEPio&t=2964s"
+        },
+        {
+          "kind": "tih",
+          "title": "TIH: Stack",
+          "url": "https://www.techinterviewhandbook.org/algorithms/stack/"
+        },
+        {
+          "kind": "tih",
+          "title": "TIH: Queue",
+          "url": "https://www.techinterviewhandbook.org/algorithms/queue/"
+        },
+        {
+          "kind": "tih",
+          "title": "TIH: Linked List",
+          "url": "https://www.techinterviewhandbook.org/algorithms/linked-list/"
+        }
+      ],
+      "implement": [
+        {
+          "kind": "top",
+          "title": "TOP: Project: Linked Lists",
+          "url": "https://www.theodinproject.com/lessons/javascript-linked-lists"
+        },
+        {
+          "kind": "drill",
+          "title": "Двусвязный список с фиктивными головой и хвостом: вставка и удаление узла за O(1)",
+          "url": null,
+          "minutes": 20,
+          "audit": 10,
+          "note": "база для LRU Cache на W11"
+        }
+      ],
+      "warmups": [
+        {
+          "kind": "leetcode",
+          "title": "LC: Baseball Game",
+          "url": "https://leetcode.com/problems/baseball-game/",
+          "audit": 1,
+          "note": "стек и разбор токенов; вместо BFE 47 и 100 — дублей задач недели"
+        },
+        {
+          "kind": "bfe",
+          "title": "BFE 13: очередь через стеки",
+          "number": 13,
+          "url": "https://bigfrontend.dev/problem"
+        }
+      ],
+      "js_notes": [
+        "Очередь — массив и индекс головы, а не `shift()`."
+      ],
+      "group": "брейншторм-разбор ×2",
+      "problems": [
+        {
+          "id": "w03-01",
+          "date": "2027-01-18",
+          "order": 1,
+          "format": "solo",
+          "timer_minutes": 40,
+          "source": {
+            "site": "LeetCode",
+            "title": "Valid Parentheses",
+            "url": "https://leetcode.com/problems/valid-parentheses/",
+            "difficulty": "easy"
+          },
+          "patterns": [
+            "stack"
+          ],
+          "grind75": true
+        },
+        {
+          "id": "w03-02",
+          "date": "2027-01-19",
+          "order": 1,
+          "format": "group",
+          "timer_minutes": 25,
+          "source": {
+            "site": "LeetCode",
+            "title": "Merge Two Sorted Lists",
+            "url": "https://leetcode.com/problems/merge-two-sorted-lists/",
+            "difficulty": "easy"
+          },
+          "patterns": [
+            "linked-list"
+          ],
+          "grind75": true
+        },
+        {
+          "id": "w03-03",
+          "date": "2027-01-20",
+          "order": 1,
+          "format": "solo",
+          "timer_minutes": 40,
+          "source": {
+            "site": "LeetCode",
+            "title": "Reverse Linked List",
+            "url": "https://leetcode.com/problems/reverse-linked-list/",
+            "difficulty": "easy"
+          },
+          "patterns": [
+            "linked-list"
+          ],
+          "grind75": true
+        },
+        {
+          "id": "w03-04",
+          "date": "2027-01-21",
+          "order": 1,
+          "format": "group",
+          "timer_minutes": 25,
+          "source": {
+            "site": "LeetCode",
+            "title": "Linked List Cycle",
+            "url": "https://leetcode.com/problems/linked-list-cycle/",
+            "difficulty": "easy"
+          },
+          "patterns": [
+            "linked-list",
+            "two-pointers"
+          ],
+          "grind75": true
+        }
+      ],
+      "resolve_hint": [
+        "w02-02",
+        "w02-04"
+      ],
+      "mode": "new"
+    },
+    {
+      "id": "W4",
+      "phase": 1,
+      "start": "2027-01-25",
+      "end": "2027-01-29",
+      "workdays": [
+        "2027-01-25",
+        "2027-01-26",
+        "2027-01-27",
+        "2027-01-28",
+        "2027-01-29"
+      ],
+      "topic": "бинарный поиск, рекурсия",
+      "theory": [
+        {
+          "kind": "video",
+          "title": "Фатин: бинарный поиск",
+          "timecode": "29:23",
+          "url": "https://www.youtube.com/watch?v=cpuRbnWEPio&t=1763s"
+        },
+        {
+          "kind": "tih",
+          "title": "TIH: Recursion",
+          "url": "https://www.techinterviewhandbook.org/algorithms/recursion/"
+        },
+        {
+          "kind": "tih",
+          "title": "TIH: Sorting and searching",
+          "url": "https://www.techinterviewhandbook.org/algorithms/sorting-searching/",
+          "note": "часть про бинарный поиск"
+        },
+        {
+          "kind": "bctci",
+          "title": "BCtCI: глава Binary Search (бесплатная)",
+          "url": "https://interviewing.io/blog/nine-free-chapters-of-beyond-cracking-the-coding-interview"
+        },
+        {
+          "kind": "top",
+          "title": "TOP: Recursive Methods",
+          "url": "https://www.theodinproject.com/lessons/javascript-recursive-methods"
+        }
+      ],
+      "implement": [
+        {
+          "kind": "top",
+          "title": "TOP: Project: Recursion",
+          "url": "https://www.theodinproject.com/lessons/javascript-recursion",
+          "note": "fibs и mergeSort"
+        }
+      ],
+      "warmups": [
+        {
+          "kind": "bfe",
+          "title": "BFE 48–51: варианты бинарного поиска с дубликатами",
+          "number": 48,
+          "url": "https://bigfrontend.dev/problem"
+        }
+      ],
+      "js_notes": [],
+      "group": "брейншторм-разбор ×2; контрольная точка 1",
+      "problems": [
+        {
+          "id": "w04-01",
+          "date": "2027-01-25",
+          "order": 1,
+          "format": "solo",
+          "timer_minutes": 40,
+          "source": {
+            "site": "LeetCode",
+            "title": "Binary Search",
+            "url": "https://leetcode.com/problems/binary-search/",
+            "difficulty": "easy"
+          },
+          "patterns": [
+            "binary-search"
+          ],
+          "grind75": true
+        },
+        {
+          "id": "w04-02",
+          "date": "2027-01-26",
+          "order": 1,
+          "format": "group",
+          "timer_minutes": 25,
+          "source": {
+            "site": "LeetCode",
+            "title": "Search in Rotated Sorted Array",
+            "url": "https://leetcode.com/problems/search-in-rotated-sorted-array/",
+            "difficulty": "medium"
+          },
+          "patterns": [
+            "binary-search"
+          ],
+          "grind75": true
+        },
+        {
+          "id": "w04-03",
+          "date": "2027-01-27",
+          "order": 1,
+          "format": "solo",
+          "timer_minutes": 40,
+          "source": {
+            "site": "LeetCode",
+            "title": "First Bad Version",
+            "url": "https://leetcode.com/problems/first-bad-version/",
+            "difficulty": "easy"
+          },
+          "patterns": [
+            "binary-search"
+          ],
+          "grind75": true
+        },
+        {
+          "id": "w04-04",
+          "date": "2027-01-28",
+          "order": 1,
+          "format": "group",
+          "timer_minutes": 25,
+          "source": {
+            "site": "LeetCode",
+            "title": "Climbing Stairs",
+            "url": "https://leetcode.com/problems/climbing-stairs/",
+            "difficulty": "easy"
+          },
+          "patterns": [
+            "recursion"
+          ],
+          "grind75": true
+        }
+      ],
+      "resolve_hint": [
+        "w03-02",
+        "w03-04"
+      ],
+      "checkpoint": "KT1",
+      "mode": "new"
+    },
+    {
+      "id": "W5",
+      "phase": 2,
+      "start": "2027-02-01",
+      "end": "2027-02-05",
+      "workdays": [
+        "2027-02-01",
+        "2027-02-02",
+        "2027-02-03",
+        "2027-02-04",
+        "2027-02-05"
+      ],
+      "topic": "скользящее окно, интервалы",
+      "theory": [
+        {
+          "kind": "video",
+          "title": "Фатин: скользящее окно",
+          "timecode": "8:34",
+          "url": "https://www.youtube.com/watch?v=cpuRbnWEPio&t=514s"
+        },
+        {
+          "kind": "video",
+          "title": "Фатин: точки и отрезки",
+          "timecode": "21:04",
+          "url": "https://www.youtube.com/watch?v=cpuRbnWEPio&t=1264s"
+        },
+        {
+          "kind": "bctci",
+          "title": "BCtCI: глава Sliding Windows (бесплатная)",
+          "url": "https://interviewing.io/blog/nine-free-chapters-of-beyond-cracking-the-coding-interview"
+        },
+        {
+          "kind": "tih",
+          "title": "TIH: Interval",
+          "url": "https://www.techinterviewhandbook.org/algorithms/interval/"
+        }
+      ],
+      "implement": [],
+      "warmups": [
+        {
+          "kind": "leetcode",
+          "title": "LC: Maximum Average Subarray I",
+          "url": "https://leetcode.com/problems/maximum-average-subarray-i/",
+          "audit": 1,
+          "note": "окно фиксированной ширины с суммой; вместо BFE 87 — дубля Longest Substring"
+        },
+        {
+          "kind": "bfe",
+          "title": "BFE 82: свободные слоты для встреч",
+          "number": 82,
+          "url": "https://bigfrontend.dev/problem"
+        }
+      ],
+      "js_notes": [],
+      "group": "брейншторм-разбор ×2",
+      "problems": [
+        {
+          "id": "w05-01",
+          "date": "2027-02-01",
+          "order": 1,
+          "format": "solo",
+          "timer_minutes": 40,
+          "source": {
+            "site": "LeetCode",
+            "title": "Contains Duplicate II",
+            "url": "https://leetcode.com/problems/contains-duplicate-ii/",
+            "difficulty": "easy"
+          },
+          "patterns": [
+            "sliding-window",
+            "hash-map"
+          ],
+          "grind75": false
+        },
+        {
+          "id": "w05-02",
+          "date": "2027-02-02",
+          "order": 1,
+          "format": "group",
+          "timer_minutes": 25,
+          "source": {
+            "site": "LeetCode",
+            "title": "Longest Substring Without Repeating Characters",
+            "url": "https://leetcode.com/problems/longest-substring-without-repeating-characters/",
+            "difficulty": "medium"
+          },
+          "patterns": [
+            "sliding-window",
+            "hash-map"
+          ],
+          "grind75": true
+        },
+        {
+          "id": "w05-03",
+          "date": "2027-02-02",
+          "order": 2,
+          "format": "solo",
+          "timer_minutes": 40,
+          "source": {
+            "site": "LeetCode",
+            "title": "Merge Intervals",
+            "url": "https://leetcode.com/problems/merge-intervals/",
+            "difficulty": "medium"
+          },
+          "patterns": [
+            "intervals"
+          ],
+          "grind75": true
+        },
+        {
+          "id": "w05-04",
+          "date": "2027-02-03",
+          "order": 1,
+          "format": "solo",
+          "timer_minutes": 40,
+          "source": {
+            "site": "LeetCode",
+            "title": "Insert Interval",
+            "url": "https://leetcode.com/problems/insert-interval/",
+            "difficulty": "medium"
+          },
+          "patterns": [
+            "intervals"
+          ],
+          "grind75": true
+        },
+        {
+          "id": "w05-05",
+          "date": "2027-02-04",
+          "order": 1,
+          "format": "group",
+          "timer_minutes": 25,
+          "source": {
+            "site": "LeetCode",
+            "title": "Container With Most Water",
+            "url": "https://leetcode.com/problems/container-with-most-water/",
+            "difficulty": "medium"
+          },
+          "patterns": [
+            "two-pointers"
+          ],
+          "grind75": true
+        }
+      ],
+      "resolve_hint": [
+        "w04-02",
+        "w04-04"
+      ],
+      "mode": "new"
+    },
+    {
+      "id": "W6",
+      "phase": 2,
+      "start": "2027-02-08",
+      "end": "2027-02-12",
+      "workdays": [
+        "2027-02-08",
+        "2027-02-09",
+        "2027-02-10",
+        "2027-02-11",
+        "2027-02-12"
+      ],
+      "topic": "деревья: DFS, BFS, BST",
+      "theory": [
+        {
+          "kind": "video",
+          "title": "Фатин: деревья",
+          "timecode": "1:07:16",
+          "url": "https://www.youtube.com/watch?v=cpuRbnWEPio&t=4036s"
+        },
+        {
+          "kind": "tih",
+          "title": "TIH: Tree",
+          "url": "https://www.techinterviewhandbook.org/algorithms/tree/"
+        }
+      ],
+      "implement": [
+        {
+          "kind": "top",
+          "title": "TOP: Project: Binary Search Trees",
+          "url": "https://www.theodinproject.com/lessons/javascript-binary-search-trees",
+          "note": "вставка, удаление, поиск, обходы; не уложились — доделываем на W7 вместо разминки"
+        }
+      ],
+      "warmups": [
+        {
+          "kind": "leetcode",
+          "title": "LC: Same Tree",
+          "url": "https://leetcode.com/problems/same-tree/",
+          "audit": 1,
+          "note": "сравнение деревьев, пара к BFE 69 _.isEqual; вместо BFE 91 — дубля Invert Binary Tree"
+        },
+        {
+          "kind": "bfe",
+          "title": "BFE 58: высота DOM-дерева",
+          "number": 58,
+          "url": "https://bigfrontend.dev/problem"
+        }
+      ],
+      "js_notes": [],
+      "group": "брейншторм-разбор ×2",
+      "problems": [
+        {
+          "id": "w06-01",
+          "date": "2027-02-08",
+          "order": 1,
+          "format": "solo",
+          "timer_minutes": 40,
+          "source": {
+            "site": "LeetCode",
+            "title": "Invert Binary Tree",
+            "url": "https://leetcode.com/problems/invert-binary-tree/",
+            "difficulty": "easy"
+          },
+          "patterns": [
+            "tree"
+          ],
+          "grind75": true
+        },
+        {
+          "id": "w06-02",
+          "date": "2027-02-09",
+          "order": 1,
+          "format": "solo",
+          "timer_minutes": 40,
+          "source": {
+            "site": "LeetCode",
+            "title": "Maximum Depth of Binary Tree",
+            "url": "https://leetcode.com/problems/maximum-depth-of-binary-tree/",
+            "difficulty": "easy"
+          },
+          "patterns": [
+            "tree"
+          ],
+          "grind75": true,
+          "note": "решаем до группового созвона",
+          "audit": 3
+        },
+        {
+          "id": "w06-03",
+          "date": "2027-02-09",
+          "order": 2,
+          "format": "group",
+          "timer_minutes": 25,
+          "source": {
+            "site": "LeetCode",
+            "title": "Diameter of Binary Tree",
+            "url": "https://leetcode.com/problems/diameter-of-binary-tree/",
+            "difficulty": "easy"
+          },
+          "patterns": [
+            "tree"
+          ],
+          "grind75": true
+        },
+        {
+          "id": "w06-04",
+          "date": "2027-02-10",
+          "order": 1,
+          "format": "solo",
+          "timer_minutes": 40,
+          "source": {
+            "site": "LeetCode",
+            "title": "Binary Tree Level Order Traversal",
+            "url": "https://leetcode.com/problems/binary-tree-level-order-traversal/",
+            "difficulty": "medium"
+          },
+          "patterns": [
+            "tree"
+          ],
+          "grind75": true
+        },
+        {
+          "id": "w06-05",
+          "date": "2027-02-11",
+          "order": 1,
+          "format": "group",
+          "timer_minutes": 25,
+          "source": {
+            "site": "LeetCode",
+            "title": "Validate Binary Search Tree",
+            "url": "https://leetcode.com/problems/validate-binary-search-tree/",
+            "difficulty": "medium"
+          },
+          "patterns": [
+            "tree"
+          ],
+          "grind75": true
+        }
+      ],
+      "resolve_hint": [
+        "w05-02",
+        "w05-05"
+      ],
+      "mode": "new"
+    },
+    {
+      "id": "W7",
+      "phase": 2,
+      "start": "2027-02-15",
+      "end": "2027-02-19",
+      "workdays": [
+        "2027-02-15",
+        "2027-02-16",
+        "2027-02-17",
+        "2027-02-18",
+        "2027-02-19"
+      ],
+      "topic": "куча и top-K, своя MinHeap на JS",
+      "theory": [
+        {
+          "kind": "tih",
+          "title": "TIH: Heap",
+          "url": "https://www.techinterviewhandbook.org/algorithms/heap/",
+          "note": "в видео главы про кучу нет"
+        }
+      ],
+      "implement": [
+        {
+          "kind": "bfe",
+          "title": "BFE 24: Priority Queue",
+          "number": 24,
+          "url": "https://bigfrontend.dev/problem",
+          "note": "понедельник, до задач; шаблон для всей недели и интервью"
+        }
+      ],
+      "warmups": [
+        {
+          "kind": "drill",
+          "title": "MinHeap по памяти на таймер",
+          "url": null,
+          "minutes": 10,
+          "audit": 1,
+          "note": "цель плана — куча за 10 минут; вместо BFE 45 — дубля Kth Largest"
+        },
+        {
+          "kind": "bfe",
+          "title": "BFE 152: top-k",
+          "number": 152,
+          "url": "https://bigfrontend.dev/problem"
+        }
+      ],
+      "js_notes": [
+        "Встроенной кучи в JS нет: на интервью пишем свою (lib/heap.js — эталон)."
+      ],
+      "group": "брейншторм-разбор ×2",
+      "problems": [
+        {
+          "id": "w07-01",
+          "date": "2027-02-15",
+          "order": 1,
+          "format": "solo",
+          "timer_minutes": 40,
+          "source": {
+            "site": "LeetCode",
+            "title": "Last Stone Weight",
+            "url": "https://leetcode.com/problems/last-stone-weight/",
+            "difficulty": "easy"
+          },
+          "patterns": [
+            "heap"
+          ],
+          "grind75": false
+        },
+        {
+          "id": "w07-02",
+          "date": "2027-02-16",
+          "order": 1,
+          "format": "solo",
+          "timer_minutes": 40,
+          "source": {
+            "site": "LeetCode",
+            "title": "Kth Largest Element in an Array",
+            "url": "https://leetcode.com/problems/kth-largest-element-in-an-array/",
+            "difficulty": "medium"
+          },
+          "patterns": [
+            "heap"
+          ],
+          "grind75": false,
+          "note": "решаем до группового созвона",
+          "audit": 3
+        },
+        {
+          "id": "w07-03",
+          "date": "2027-02-16",
+          "order": 2,
+          "format": "group",
+          "timer_minutes": 25,
+          "source": {
+            "site": "LeetCode",
+            "title": "Top K Frequent Elements",
+            "url": "https://leetcode.com/problems/top-k-frequent-elements/",
+            "difficulty": "medium"
+          },
+          "patterns": [
+            "heap",
+            "hash-map"
+          ],
+          "grind75": false
+        },
+        {
+          "id": "w07-04",
+          "date": "2027-02-17",
+          "order": 1,
+          "format": "solo",
+          "timer_minutes": 40,
+          "source": {
+            "site": "LeetCode",
+            "title": "K Closest Points to Origin",
+            "url": "https://leetcode.com/problems/k-closest-points-to-origin/",
+            "difficulty": "medium"
+          },
+          "patterns": [
+            "heap"
+          ],
+          "grind75": true
+        },
+        {
+          "id": "w07-05",
+          "date": "2027-02-18",
+          "order": 1,
+          "format": "group",
+          "timer_minutes": 25,
+          "source": {
+            "site": "LeetCode",
+            "title": "Task Scheduler",
+            "url": "https://leetcode.com/problems/task-scheduler/",
+            "difficulty": "medium"
+          },
+          "patterns": [
+            "heap"
+          ],
+          "grind75": true
+        }
+      ],
+      "resolve_hint": [
+        "w06-03",
+        "w06-05"
+      ],
+      "mode": "new"
+    },
+    {
+      "id": "W8",
+      "phase": 2,
+      "start": "2027-02-22",
+      "end": "2027-02-26",
+      "workdays": [
+        "2027-02-22",
+        "2027-02-23",
+        "2027-02-24",
+        "2027-02-25",
+        "2027-02-26"
+      ],
+      "topic": "графы: обход сетки, топологическая сортировка, union-find",
+      "theory": [
+        {
+          "kind": "video",
+          "title": "Фатин: графы",
+          "timecode": "1:17:38",
+          "url": "https://www.youtube.com/watch?v=cpuRbnWEPio&t=4658s"
+        },
+        {
+          "kind": "tih",
+          "title": "TIH: Graph",
+          "url": "https://www.techinterviewhandbook.org/algorithms/graph/"
+        },
+        {
+          "kind": "article",
+          "title": "cp-algorithms: Disjoint Set Union",
+          "url": "https://cp-algorithms.com/data_structures/disjoint_set_union.html",
+          "minutes": 15,
+          "audit": 4,
+          "note": "до Redundant Connection: сжатие путей и объединение по рангу"
+        }
+      ],
+      "implement": [
+        {
+          "kind": "top",
+          "title": "TOP: Project: Knights Travails",
+          "url": "https://www.theodinproject.com/lessons/javascript-knights-travails",
+          "minutes": 45,
+          "audit": 5,
+          "note": "таймбокс 45 мин: BFS и восстановление пути через карту родителей"
+        }
+      ],
+      "warmups": [],
+      "js_notes": [],
+      "group": "брейншторм-разбор ×2",
+      "problems": [
+        {
+          "id": "w08-01",
+          "date": "2027-02-22",
+          "order": 1,
+          "format": "solo",
+          "timer_minutes": 40,
+          "source": {
+            "site": "LeetCode",
+            "title": "Flood Fill",
+            "url": "https://leetcode.com/problems/flood-fill/",
+            "difficulty": "easy"
+          },
+          "patterns": [
+            "graph"
+          ],
+          "grind75": true
+        },
+        {
+          "id": "w08-02",
+          "date": "2027-02-23",
+          "order": 1,
+          "format": "solo",
+          "timer_minutes": 40,
+          "source": {
+            "site": "LeetCode",
+            "title": "Rotting Oranges",
+            "url": "https://leetcode.com/problems/rotting-oranges/",
+            "difficulty": "medium"
+          },
+          "patterns": [
+            "graph"
+          ],
+          "grind75": true,
+          "note": "решаем до группового созвона",
+          "audit": 3
+        },
+        {
+          "id": "w08-03",
+          "date": "2027-02-23",
+          "order": 2,
+          "format": "group",
+          "timer_minutes": 25,
+          "source": {
+            "site": "LeetCode",
+            "title": "Number of Islands",
+            "url": "https://leetcode.com/problems/number-of-islands/",
+            "difficulty": "medium"
+          },
+          "patterns": [
+            "graph"
+          ],
+          "grind75": true
+        },
+        {
+          "id": "w08-04",
+          "date": "2027-02-24",
+          "order": 1,
+          "format": "solo",
+          "timer_minutes": 40,
+          "source": {
+            "site": "LeetCode",
+            "title": "Course Schedule",
+            "url": "https://leetcode.com/problems/course-schedule/",
+            "difficulty": "medium"
+          },
+          "patterns": [
+            "graph"
+          ],
+          "grind75": true
+        },
+        {
+          "id": "w08-05",
+          "date": "2027-02-25",
+          "order": 1,
+          "format": "group",
+          "timer_minutes": 25,
+          "source": {
+            "site": "LeetCode",
+            "title": "Redundant Connection",
+            "url": "https://leetcode.com/problems/redundant-connection/",
+            "difficulty": "medium"
+          },
+          "patterns": [
+            "graph"
+          ],
+          "grind75": false
+        }
+      ],
+      "resolve_hint": [
+        "w07-03",
+        "w07-05"
+      ],
+      "mode": "new"
+    },
+    {
+      "id": "W9",
+      "phase": 2,
+      "start": "2027-03-01",
+      "end": "2027-03-05",
+      "workdays": [
+        "2027-03-01",
+        "2027-03-02",
+        "2027-03-03",
+        "2027-03-04",
+        "2027-03-05"
+      ],
+      "topic": "бэктрекинг, trie, Дейкстра (A* — на уровне идеи)",
+      "theory": [
+        {
+          "kind": "video",
+          "title": "Фатин: перебор комбинаций",
+          "timecode": "59:42",
+          "url": "https://www.youtube.com/watch?v=cpuRbnWEPio&t=3582s"
+        },
+        {
+          "kind": "tih",
+          "title": "TIH: Trie",
+          "url": "https://www.techinterviewhandbook.org/algorithms/trie/"
+        },
+        {
+          "kind": "article",
+          "title": "Red Blob Games: Introduction to A*",
+          "url": "https://www.redblobgames.com/pathfinding/a-star/introduction.html",
+          "minutes": 20,
+          "audit": 4,
+          "note": "до Network Delay Time: BFS → Дейкстра → A* на сетке"
+        }
+      ],
+      "implement": [],
+      "warmups": [],
+      "js_notes": [],
+      "group": "первые mock ×2; созвон: 60 мин mock + 30 мин брейншторм",
+      "problems": [
+        {
+          "id": "w09-01",
+          "date": "2027-03-01",
+          "order": 1,
+          "format": "solo",
+          "timer_minutes": 40,
+          "source": {
+            "site": "LeetCode",
+            "title": "Subsets",
+            "url": "https://leetcode.com/problems/subsets/",
+            "difficulty": "medium"
+          },
+          "patterns": [
+            "backtracking"
+          ],
+          "grind75": true
+        },
+        {
+          "id": "w09-02",
+          "date": "2027-03-02",
+          "order": 1,
+          "format": "group",
+          "timer_minutes": 25,
+          "source": {
+            "site": "LeetCode",
+            "title": "Permutations",
+            "url": "https://leetcode.com/problems/permutations/",
+            "difficulty": "medium"
+          },
+          "patterns": [
+            "backtracking"
+          ],
+          "grind75": true,
+          "note": "30 минут после mock"
+        },
+        {
+          "id": "w09-03",
+          "date": "2027-03-02",
+          "order": 2,
+          "format": "solo",
+          "timer_minutes": 40,
+          "source": {
+            "site": "LeetCode",
+            "title": "Implement Trie (Prefix Tree)",
+            "url": "https://leetcode.com/problems/implement-trie-prefix-tree/",
+            "difficulty": "medium"
+          },
+          "patterns": [
+            "trie"
+          ],
+          "grind75": true
+        },
+        {
+          "id": "w09-04",
+          "date": "2027-03-03",
+          "order": 1,
+          "format": "solo",
+          "timer_minutes": 40,
+          "source": {
+            "site": "LeetCode",
+            "title": "Network Delay Time",
+            "url": "https://leetcode.com/problems/network-delay-time/",
+            "difficulty": "medium"
+          },
+          "patterns": [
+            "graph",
+            "heap"
+          ],
+          "grind75": false,
+          "note": "Дейкстра на своей куче"
+        },
+        {
+          "id": "w09-05",
+          "date": "2027-03-04",
+          "order": 1,
+          "format": "group",
+          "timer_minutes": 25,
+          "source": {
+            "site": "LeetCode",
+            "title": "Combination Sum",
+            "url": "https://leetcode.com/problems/combination-sum/",
+            "difficulty": "medium"
+          },
+          "patterns": [
+            "backtracking"
+          ],
+          "grind75": true,
+          "note": "30 минут после mock"
+        }
+      ],
+      "resolve_hint": [
+        "w08-03",
+        "w08-05"
+      ],
+      "mode": "new"
+    },
+    {
+      "id": "W10",
+      "phase": 2,
+      "start": "2027-03-08",
+      "end": "2027-03-12",
+      "workdays": [
+        "2027-03-08",
+        "2027-03-09",
+        "2027-03-10",
+        "2027-03-11",
+        "2027-03-12"
+      ],
+      "topic": "DP 1D и 2D, жадные алгоритмы, комбинаторика и вероятность",
+      "theory": [
+        {
+          "kind": "video",
+          "title": "Фатин: динамическое программирование",
+          "timecode": "1:34:14",
+          "url": "https://www.youtube.com/watch?v=cpuRbnWEPio&t=5654s"
+        },
+        {
+          "kind": "tih",
+          "title": "TIH: Dynamic programming",
+          "url": "https://www.techinterviewhandbook.org/algorithms/dynamic-programming/"
+        },
+        {
+          "kind": "tih",
+          "title": "TIH: Math",
+          "url": "https://www.techinterviewhandbook.org/algorithms/math/",
+          "note": "комбинаторика и вероятность"
+        }
+      ],
+      "implement": [],
+      "warmups": [
+        {
+          "kind": "bfe",
+          "title": "BFE 86: числа Фибоначчи",
+          "number": 86,
+          "url": "https://bigfrontend.dev/problem"
+        },
+        {
+          "kind": "learnersbucket",
+          "title": "learnersbucket: Longest Common Subsequence",
+          "url": "https://learnersbucket.com/javascript-sde-cheat-sheet/"
+        }
+      ],
+      "js_notes": [],
+      "group": "mock ×2; контрольная точка 2 — решение о подаче",
+      "problems": [
+        {
+          "id": "w10-01",
+          "date": "2027-03-08",
+          "order": 1,
+          "format": "solo",
+          "timer_minutes": 40,
+          "source": {
+            "site": "LeetCode",
+            "title": "House Robber",
+            "url": "https://leetcode.com/problems/house-robber/",
+            "difficulty": "medium"
+          },
+          "patterns": [
+            "dp"
+          ],
+          "grind75": false
+        },
+        {
+          "id": "w10-02",
+          "date": "2027-03-09",
+          "order": 1,
+          "format": "group",
+          "timer_minutes": 25,
+          "source": {
+            "site": "LeetCode",
+            "title": "Coin Change",
+            "url": "https://leetcode.com/problems/coin-change/",
+            "difficulty": "medium"
+          },
+          "patterns": [
+            "dp"
+          ],
+          "grind75": true,
+          "note": "30 минут после mock"
+        },
+        {
+          "id": "w10-03",
+          "date": "2027-03-09",
+          "order": 2,
+          "format": "solo",
+          "timer_minutes": 40,
+          "source": {
+            "site": "LeetCode",
+            "title": "Maximum Subarray",
+            "url": "https://leetcode.com/problems/maximum-subarray/",
+            "difficulty": "medium"
+          },
+          "patterns": [
+            "dp"
+          ],
+          "grind75": true
+        },
+        {
+          "id": "w10-04",
+          "date": "2027-03-10",
+          "order": 1,
+          "format": "solo",
+          "timer_minutes": 40,
+          "source": {
+            "site": "LeetCode",
+            "title": "Unique Paths",
+            "url": "https://leetcode.com/problems/unique-paths/",
+            "difficulty": "medium"
+          },
+          "patterns": [
+            "dp"
+          ],
+          "grind75": true
+        },
+        {
+          "id": "w10-05",
+          "date": "2027-03-11",
+          "order": 1,
+          "format": "group",
+          "timer_minutes": 25,
+          "source": {
+            "site": "LeetCode",
+            "title": "Random Pick with Weight",
+            "url": "https://leetcode.com/problems/random-pick-with-weight/",
+            "difficulty": "medium"
+          },
+          "patterns": [
+            "prefix-sum",
+            "binary-search"
+          ],
+          "grind75": false,
+          "note": "30 минут после mock"
+        }
+      ],
+      "resolve_hint": [
+        "w09-02",
+        "w09-05"
+      ],
+      "checkpoint": "KT2",
+      "mode": "new"
+    },
+    {
+      "id": "W11",
+      "phase": 3,
+      "start": "2027-03-15",
+      "end": "2027-03-19",
+      "workdays": [
+        "2027-03-15",
+        "2027-03-16",
+        "2027-03-17",
+        "2027-03-18",
+        "2027-03-19"
+      ],
+      "topic": "смешанные medium на таймер",
+      "theory": [],
+      "implement": [],
+      "warmups": [],
+      "js_notes": [],
+      "group": "mock ×3",
+      "problems": [
+        {
+          "id": "w11-01",
+          "date": "2027-03-15",
+          "order": 1,
+          "format": "timed",
+          "timer_minutes": 45,
+          "source": {
+            "site": "LeetCode",
+            "title": "LRU Cache",
+            "url": "https://leetcode.com/problems/lru-cache/",
+            "difficulty": "medium"
+          },
+          "patterns": [
+            "hash-map",
+            "linked-list"
+          ],
+          "grind75": true
+        },
+        {
+          "id": "w11-02",
+          "date": "2027-03-15",
+          "order": 2,
+          "format": "timed",
+          "timer_minutes": 45,
+          "source": {
+            "site": "LeetCode",
+            "title": "Time Based Key-Value Store",
+            "url": "https://leetcode.com/problems/time-based-key-value-store/",
+            "difficulty": "medium"
+          },
+          "patterns": [
+            "hash-map",
+            "binary-search"
+          ],
+          "grind75": true
+        },
+        {
+          "id": "w11-03",
+          "date": "2027-03-17",
+          "order": 1,
+          "format": "timed",
+          "timer_minutes": 45,
+          "source": {
+            "site": "LeetCode",
+            "title": "Clone Graph",
+            "url": "https://leetcode.com/problems/clone-graph/",
+            "difficulty": "medium"
+          },
+          "patterns": [
+            "graph",
+            "hash-map"
+          ],
+          "grind75": true
+        },
+        {
+          "id": "w11-04",
+          "date": "2027-03-18",
+          "order": 1,
+          "format": "timed",
+          "timer_minutes": 45,
+          "source": {
+            "site": "LeetCode",
+            "title": "Evaluate Reverse Polish Notation",
+            "url": "https://leetcode.com/problems/evaluate-reverse-polish-notation/",
+            "difficulty": "medium"
+          },
+          "patterns": [
+            "stack"
+          ],
+          "grind75": true,
+          "audit": 7,
+          "note": "вместо Min Stack: разбор выражений"
+        }
+      ],
+      "resolve_hint": [],
+      "mode": "new"
+    },
+    {
+      "id": "W12",
+      "phase": 3,
+      "start": "2027-03-22",
+      "end": "2027-03-26",
+      "workdays": [
+        "2027-03-22",
+        "2027-03-23",
+        "2027-03-24",
+        "2027-03-25",
+        "2027-03-26"
+      ],
+      "topic": "смешанные; одна сессия code comprehension с ИИ",
+      "theory": [],
+      "implement": [],
+      "warmups": [],
+      "js_notes": [],
+      "group": "mock ×3",
+      "problems": [
+        {
+          "id": "w12-01",
+          "date": "2027-03-22",
+          "order": 1,
+          "format": "timed",
+          "timer_minutes": 45,
+          "source": {
+            "site": "LeetCode",
+            "title": "Word Search",
+            "url": "https://leetcode.com/problems/word-search/",
+            "difficulty": "medium"
+          },
+          "patterns": [
+            "backtracking"
+          ],
+          "grind75": true
+        },
+        {
+          "id": "w12-02",
+          "date": "2027-03-22",
+          "order": 2,
+          "format": "timed",
+          "timer_minutes": 45,
+          "source": {
+            "site": "LeetCode",
+            "title": "Kth Smallest Element in a BST",
+            "url": "https://leetcode.com/problems/kth-smallest-element-in-a-bst/",
+            "difficulty": "medium"
+          },
+          "patterns": [
+            "tree"
+          ],
+          "grind75": true
+        },
+        {
+          "id": "w12-03",
+          "date": "2027-03-24",
+          "order": 1,
+          "format": "timed",
+          "timer_minutes": 45,
+          "source": {
+            "site": "LeetCode",
+            "title": "Longest Palindromic Substring",
+            "url": "https://leetcode.com/problems/longest-palindromic-substring/",
+            "difficulty": "medium"
+          },
+          "patterns": [
+            "two-pointers"
+          ],
+          "grind75": true
+        },
+        {
+          "id": "w12-04",
+          "date": "2027-03-25",
+          "order": 1,
+          "format": "timed",
+          "timer_minutes": 45,
+          "source": {
+            "site": "LeetCode",
+            "title": "3Sum",
+            "url": "https://leetcode.com/problems/3sum/",
+            "difficulty": "medium"
+          },
+          "patterns": [
+            "two-pointers"
+          ],
+          "grind75": true
+        }
+      ],
+      "resolve_hint": [],
+      "mode": "new"
+    },
+    {
+      "id": "W13",
+      "phase": 3,
+      "start": "2027-03-29",
+      "end": "2027-04-02",
+      "workdays": [
+        "2027-03-30",
+        "2027-03-31",
+        "2027-04-01",
+        "2027-04-02"
+      ],
+      "topic": "смешанные",
+      "theory": [],
+      "implement": [],
+      "warmups": [],
+      "js_notes": [],
+      "group": "mock ×3; платный mock (опционально)",
+      "problems": [
+        {
+          "id": "w13-01",
+          "date": "2027-03-30",
+          "order": 1,
+          "format": "timed",
+          "timer_minutes": 45,
+          "source": {
+            "site": "LeetCode",
+            "title": "Lowest Common Ancestor of a Binary Tree",
+            "url": "https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-tree/",
+            "difficulty": "medium"
+          },
+          "patterns": [
+            "tree"
+          ],
+          "grind75": true
+        },
+        {
+          "id": "w13-02",
+          "date": "2027-03-31",
+          "order": 1,
+          "format": "timed",
+          "timer_minutes": 45,
+          "source": {
+            "site": "LeetCode",
+            "title": "Word Break",
+            "url": "https://leetcode.com/problems/word-break/",
+            "difficulty": "medium"
+          },
+          "patterns": [
+            "dp"
+          ],
+          "grind75": true
+        },
+        {
+          "id": "w13-03",
+          "date": "2027-04-01",
+          "order": 1,
+          "format": "timed",
+          "timer_minutes": 45,
+          "source": {
+            "site": "LeetCode",
+            "title": "Spiral Matrix",
+            "url": "https://leetcode.com/problems/spiral-matrix/",
+            "difficulty": "medium"
+          },
+          "patterns": [
+            "matrix"
+          ],
+          "grind75": true
+        }
+      ],
+      "resolve_hint": [],
+      "mode": "new"
+    },
+    {
+      "id": "W14",
+      "phase": 3,
+      "start": "2027-04-05",
+      "end": "2027-04-09",
+      "workdays": [
+        "2027-04-05",
+        "2027-04-06",
+        "2027-04-07",
+        "2027-04-08",
+        "2027-04-09"
+      ],
+      "topic": "смешанные, 1–2 hard",
+      "theory": [],
+      "implement": [],
+      "warmups": [],
+      "js_notes": [],
+      "group": "mock ×3; контрольная точка 3",
+      "problems": [
+        {
+          "id": "w14-01",
+          "date": "2027-04-05",
+          "order": 1,
+          "format": "timed",
+          "timer_minutes": 45,
+          "source": {
+            "site": "LeetCode",
+            "title": "Trapping Rain Water",
+            "url": "https://leetcode.com/problems/trapping-rain-water/",
+            "difficulty": "hard"
+          },
+          "patterns": [
+            "two-pointers",
+            "prefix-sum"
+          ],
+          "grind75": true
+        },
+        {
+          "id": "w14-02",
+          "date": "2027-04-05",
+          "order": 2,
+          "format": "timed",
+          "timer_minutes": 45,
+          "source": {
+            "site": "LeetCode",
+            "title": "Find All Anagrams in a String",
+            "url": "https://leetcode.com/problems/find-all-anagrams-in-a-string/",
+            "difficulty": "medium"
+          },
+          "patterns": [
+            "sliding-window",
+            "hash-map"
+          ],
+          "grind75": true,
+          "audit": 8,
+          "note": "вместо Binary Tree Right Side View: скользящее окно"
+        },
+        {
+          "id": "w14-03",
+          "date": "2027-04-07",
+          "order": 1,
+          "format": "timed",
+          "timer_minutes": 45,
+          "source": {
+            "site": "LeetCode",
+            "title": "Merge k Sorted Lists",
+            "url": "https://leetcode.com/problems/merge-k-sorted-lists/",
+            "difficulty": "hard"
+          },
+          "patterns": [
+            "heap",
+            "linked-list"
+          ],
+          "grind75": true
+        },
+        {
+          "id": "w14-04",
+          "date": "2027-04-08",
+          "order": 1,
+          "format": "timed",
+          "timer_minutes": 45,
+          "source": {
+            "site": "LeetCode",
+            "title": "Partition Equal Subset Sum",
+            "url": "https://leetcode.com/problems/partition-equal-subset-sum/",
+            "difficulty": "medium"
+          },
+          "patterns": [
+            "dp"
+          ],
+          "grind75": true
+        }
+      ],
+      "resolve_hint": [],
+      "checkpoint": "KT3",
+      "mode": "new"
+    },
+    {
+      "id": "W15",
+      "phase": 4,
+      "start": "2027-04-12",
+      "end": "2027-04-16",
+      "workdays": [
+        "2027-04-12",
+        "2027-04-13",
+        "2027-04-14",
+        "2027-04-15",
+        "2027-04-16"
+      ],
+      "mode": "resolve-only",
+      "topic": "новых задач нет, только перерешивание",
+      "theory": [],
+      "implement": [],
+      "warmups": [],
+      "js_notes": [],
+      "group": "mock ×3, один — с незнакомым человеком",
+      "problems": [],
+      "resolve_hint": [],
+      "day_rules": {
+        "mon": "смешанный прогон: куратор случайно выбирает две задачи со статусом «чисто» из разных фаз, решаем на таймер",
+        "tue": "соло после mock: задачи со статусом «не решил» или «с подсказкой», независимо от срока",
+        "wed": "соло после mock: задачи со статусом «не решил» или «с подсказкой», независимо от срока",
+        "thu": "соло после mock: задачи со статусом «не решил» или «с подсказкой», независимо от срока",
+        "fri": "задачи из mock этой недели, которые не довели до конца"
+      }
+    },
+    {
+      "id": "W16",
+      "phase": 4,
+      "start": "2027-04-19",
+      "end": "2027-04-23",
+      "workdays": [
+        "2027-04-19",
+        "2027-04-20",
+        "2027-04-21",
+        "2027-04-22",
+        "2027-04-23"
+      ],
+      "mode": "resolve-only",
+      "topic": "новых задач нет, только перерешивание",
+      "theory": [],
+      "implement": [],
+      "warmups": [],
+      "js_notes": [],
+      "group": "mock ×2–3",
+      "problems": [],
+      "resolve_hint": [],
+      "day_rules": {
+        "mon": "смешанный прогон: куратор случайно выбирает две задачи со статусом «чисто» из разных фаз, решаем на таймер",
+        "tue": "соло после mock: задачи со статусом «не решил» или «с подсказкой», независимо от срока",
+        "wed": "соло после mock: задачи со статусом «не решил» или «с подсказкой», независимо от срока",
+        "thu": "соло после mock: задачи со статусом «не решил» или «с подсказкой», независимо от срока",
+        "fri": "задачи из mock этой недели, которые не довели до конца"
+      }
+    }
+  ],
+  "checkpoints": [
+    {
+      "id": "start",
+      "title": "Старт",
+      "date": "2026-12-23",
+      "week": "W0",
+      "boss": null,
+      "criteria": [
+        {
+          "id": "tracker",
+          "text": "трекер создан",
+          "source": "manual"
+        },
+        {
+          "id": "schedule",
+          "text": "расписание созвонов закреплено",
+          "source": "manual"
+        },
+        {
+          "id": "diagnostic",
+          "text": "диагностика: 2 easy на таймер",
+          "source": "auto",
+          "metric": "diagnosticDone",
+          "op": ">=",
+          "value": 2,
+          "params": {
+            "problems": [
+              "w00-01",
+              "w00-02"
+            ]
+          }
+        },
+        {
+          "id": "self-assessment",
+          "text": "самооценка после диагностики",
+          "source": "manual"
+        }
+      ],
+      "on_fail": "начать W1 с организации, сдвинув теорию на день"
+    },
+    {
+      "id": "KT1",
+      "title": "КТ 1 — фундамент",
+      "date": "2027-01-29",
+      "week": "W4",
+      "boss": "Куратор выбирает три пройденные задачи из разных недель W1–W3. Каждый перерешивает их на таймер по 30 минут и называет сложность по времени и памяти.",
+      "criteria": [
+        {
+          "id": "boss",
+          "text": "не меньше двух из трёх задач теста решены чисто",
+          "source": "auto",
+          "metric": "bossClean",
+          "op": ">=",
+          "value": 2,
+          "params": {
+            "of": 3,
+            "timer_minutes": 30,
+            "weeks": [
+              "W1",
+              "W2",
+              "W3"
+            ]
+          }
+        },
+        {
+          "id": "count",
+          "text": "≥15 задач (цель — 17)",
+          "source": "auto",
+          "metric": "problemsAttempted",
+          "op": ">=",
+          "value": 15,
+          "target": 17
+        },
+        {
+          "id": "complexity",
+          "text": "сложность каждого решения называется без подсказок",
+          "source": "auto",
+          "metric": "complexityStatedAll",
+          "op": ">=",
+          "value": 1
+        },
+        {
+          "id": "unsolved",
+          "text": "после перерешивания в списке «не решил» ≤ 30% задач",
+          "source": "auto",
+          "metric": "unsolvedShare",
+          "op": "<=",
+          "value": 0.3
+        }
+      ],
+      "on_fail": "W5 становится повторной неделей фундамента; фаза 2 сдвигается на 1 неделю"
+    },
+    {
+      "id": "KT2",
+      "title": "КТ 2 — решение о подаче",
+      "date": "2027-03-12",
+      "week": "W10",
+      "boss": "Куратор даёт каждому три незнакомые medium из Grind 169, которых нет в плане и среди разминок. На каждую 5 минут: назвать паттерн и ожидаемую сложность. Одну из трёх решаем на таймер 45 минут.",
+      "criteria": [
+        {
+          "id": "recognition",
+          "text": "паттерн незнакомого medium узнан за 5 минут в 2 из 3 попыток",
+          "source": "auto",
+          "metric": "recognitionHits",
+          "op": ">=",
+          "value": 2,
+          "params": {
+            "of": 3,
+            "minutes": 5
+          }
+        },
+        {
+          "id": "count",
+          "text": "≥40 задач (цель — 47)",
+          "source": "auto",
+          "metric": "problemsAttempted",
+          "op": ">=",
+          "value": 40,
+          "target": 47
+        },
+        {
+          "id": "families",
+          "text": "из ≥7 семейств паттернов",
+          "source": "auto",
+          "metric": "patternFamiliesAttempted",
+          "op": ">=",
+          "value": 7
+        },
+        {
+          "id": "mocks",
+          "text": "2 mock с оценкой Lean Hire или выше",
+          "source": "auto",
+          "metric": "mocksAtLeast",
+          "op": ">=",
+          "value": 2,
+          "params": {
+            "rating": "Lean Hire"
+          }
+        },
+        {
+          "id": "designs",
+          "text": "4 дизайна по RADIO",
+          "source": "manual"
+        }
+      ],
+      "on_fail": "+2 недели на слабые паттерны, перепроверка на W12; при повторном провале подача сдвигается на 4–6 недель"
+    },
+    {
+      "id": "KT3",
+      "title": "КТ 3 — готовность к скринингу",
+      "date": "2027-04-09",
+      "week": "W14",
+      "boss": "Берём 10 последних задач на таймер из W12–W14 и считаем те, что решены чисто за 45 минут.",
+      "criteria": [
+        {
+          "id": "timed",
+          "text": "из последних 10 задач на таймер ≥6 решены чисто за 45 минут",
+          "source": "auto",
+          "metric": "timedCleanInLast",
+          "op": ">=",
+          "value": 6,
+          "params": {
+            "last": 10,
+            "weeks": [
+              "W12",
+              "W13",
+              "W14"
+            ],
+            "minutes": 45
+          }
+        },
+        {
+          "id": "count",
+          "text": "≥55 задач (цель — 62)",
+          "source": "auto",
+          "metric": "problemsAttempted",
+          "op": ">=",
+          "value": 55,
+          "target": 62
+        },
+        {
+          "id": "mocks",
+          "text": "3 mock подряд ≥ Lean Hire",
+          "source": "auto",
+          "metric": "mocksConsecutiveAtLeast",
+          "op": ">=",
+          "value": 3,
+          "params": {
+            "rating": "Lean Hire"
+          }
+        },
+        {
+          "id": "stories",
+          "text": "6 историй и 2 ретро проектов готовы",
+          "source": "manual"
+        },
+        {
+          "id": "designs",
+          "text": "8 дизайнов",
+          "source": "manual"
+        }
+      ],
+      "on_fail": "если дата скрининга уже назначена, просим у рекрутера перенос на 2–4 недели"
+    },
+    {
+      "id": "pre-onsite",
+      "title": "Перед онсайтом",
+      "date": null,
+      "week": null,
+      "boss": null,
+      "criteria": [
+        {
+          "id": "loops",
+          "text": "3 полных прогона лупа из 5 раундов",
+          "source": "manual"
+        },
+        {
+          "id": "paid-mock",
+          "text": "минимум 1 платный mock с бывшим интервьюером Google",
+          "source": "manual"
+        },
+        {
+          "id": "format",
+          "text": "у рекрутера уточнён формат лупа",
+          "source": "manual"
+        }
+      ],
+      "on_fail": "просим у рекрутера ещё 1–2 недели"
+    }
+  ],
+  "resolve_rules": {
+    "clean": {
+      "after_days": []
+    },
+    "hint": {
+      "after_days": [
+        7
+      ],
+      "on_fail_extra_days": 21
+    },
+    "unsolved": {
+      "after_days": [
+        3,
+        10
+      ],
+      "on_fail_extra_days": 30
+    },
+    "group_status_cap": "hint",
+    "timer": {
+      "fraction_of_first": 0.5,
+      "max_minutes": 30
+    },
+    "doc_only_from": "W11",
+    "reschedule_to": [
+      "thu",
+      "fri"
+    ]
+  },
+  "pool": {
+    "levels": [
+      {
+        "level": 1,
+        "title": "Medium на уже пройденные паттерны",
+        "when": "первые 3 недели после W16",
+        "problems": [
+          {
+            "id": "pool-01",
+            "source": {
+              "site": "LeetCode",
+              "title": "01 Matrix",
+              "url": "https://leetcode.com/problems/01-matrix/",
+              "difficulty": "medium"
+            },
+            "patterns": [
+              "graph"
+            ],
+            "grind75": true
+          },
+          {
+            "id": "pool-02",
+            "source": {
+              "site": "LeetCode",
+              "title": "Binary Tree Right Side View",
+              "url": "https://leetcode.com/problems/binary-tree-right-side-view/",
+              "difficulty": "medium"
+            },
+            "patterns": [
+              "tree"
+            ],
+            "grind75": true,
+            "audit": 8
+          },
+          {
+            "id": "pool-03",
+            "source": {
+              "site": "LeetCode",
+              "title": "Accounts Merge",
+              "url": "https://leetcode.com/problems/accounts-merge/",
+              "difficulty": "medium"
+            },
+            "patterns": [
+              "graph"
+            ],
+            "grind75": true
+          },
+          {
+            "id": "pool-04",
+            "source": {
+              "site": "LeetCode",
+              "title": "Sort Colors",
+              "url": "https://leetcode.com/problems/sort-colors/",
+              "difficulty": "medium"
+            },
+            "patterns": [
+              "two-pointers"
+            ],
+            "grind75": true
+          },
+          {
+            "id": "pool-05",
+            "source": {
+              "site": "LeetCode",
+              "title": "Min Stack",
+              "url": "https://leetcode.com/problems/min-stack/",
+              "difficulty": "medium"
+            },
+            "patterns": [
+              "stack"
+            ],
+            "grind75": true,
+            "audit": 7
+          },
+          {
+            "id": "pool-06",
+            "source": {
+              "site": "LeetCode",
+              "title": "Letter Combinations of a Phone Number",
+              "url": "https://leetcode.com/problems/letter-combinations-of-a-phone-number/",
+              "difficulty": "medium"
+            },
+            "patterns": [
+              "backtracking"
+            ],
+            "grind75": true
+          },
+          {
+            "id": "pool-07",
+            "source": {
+              "site": "LeetCode",
+              "title": "Construct Binary Tree from Preorder and Inorder Traversal",
+              "url": "https://leetcode.com/problems/construct-binary-tree-from-preorder-and-inorder-traversal/",
+              "difficulty": "medium"
+            },
+            "patterns": [
+              "tree",
+              "hash-map"
+            ],
+            "grind75": true
+          },
+          {
+            "id": "pool-08",
+            "source": {
+              "site": "LeetCode",
+              "title": "Minimum Height Trees",
+              "url": "https://leetcode.com/problems/minimum-height-trees/",
+              "difficulty": "medium"
+            },
+            "patterns": [
+              "graph"
+            ],
+            "grind75": true
+          },
+          {
+            "id": "pool-09",
+            "source": {
+              "site": "LeetCode",
+              "title": "String to Integer (atoi)",
+              "url": "https://leetcode.com/problems/string-to-integer-atoi/",
+              "difficulty": "medium"
+            },
+            "patterns": [
+              "stack"
+            ],
+            "grind75": true
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "title": "Hard",
+        "when": "следующие 2–3 недели",
+        "problems": [
+          {
+            "id": "pool-10",
+            "source": {
+              "site": "LeetCode",
+              "title": "Minimum Window Substring",
+              "url": "https://leetcode.com/problems/minimum-window-substring/",
+              "difficulty": "hard"
+            },
+            "patterns": [
+              "sliding-window",
+              "hash-map"
+            ],
+            "grind75": true
+          },
+          {
+            "id": "pool-11",
+            "source": {
+              "site": "LeetCode",
+              "title": "Serialize and Deserialize Binary Tree",
+              "url": "https://leetcode.com/problems/serialize-and-deserialize-binary-tree/",
+              "difficulty": "hard"
+            },
+            "patterns": [
+              "tree"
+            ],
+            "grind75": true
+          },
+          {
+            "id": "pool-12",
+            "source": {
+              "site": "LeetCode",
+              "title": "Find Median from Data Stream",
+              "url": "https://leetcode.com/problems/find-median-from-data-stream/",
+              "difficulty": "hard"
+            },
+            "patterns": [
+              "heap"
+            ],
+            "grind75": true
+          },
+          {
+            "id": "pool-13",
+            "source": {
+              "site": "LeetCode",
+              "title": "Word Ladder",
+              "url": "https://leetcode.com/problems/word-ladder/",
+              "difficulty": "hard"
+            },
+            "patterns": [
+              "graph"
+            ],
+            "grind75": true
+          },
+          {
+            "id": "pool-14",
+            "source": {
+              "site": "LeetCode",
+              "title": "Largest Rectangle in Histogram",
+              "url": "https://leetcode.com/problems/largest-rectangle-in-histogram/",
+              "difficulty": "hard"
+            },
+            "patterns": [
+              "stack"
+            ],
+            "grind75": true
+          },
+          {
+            "id": "pool-15",
+            "source": {
+              "site": "LeetCode",
+              "title": "Basic Calculator",
+              "url": "https://leetcode.com/problems/basic-calculator/",
+              "difficulty": "hard"
+            },
+            "patterns": [
+              "stack"
+            ],
+            "grind75": true
+          },
+          {
+            "id": "pool-16",
+            "source": {
+              "site": "LeetCode",
+              "title": "Maximum Profit in Job Scheduling",
+              "url": "https://leetcode.com/problems/maximum-profit-in-job-scheduling/",
+              "difficulty": "hard"
+            },
+            "patterns": [
+              "dp",
+              "binary-search"
+            ],
+            "grind75": true
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "title": "Easy для разминки",
+        "when": "в день перед интервью или в тяжёлую неделю",
+        "problems": [
+          {
+            "id": "pool-17",
+            "source": {
+              "site": "LeetCode",
+              "title": "Lowest Common Ancestor of a Binary Search Tree",
+              "url": "https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-search-tree/",
+              "difficulty": "easy"
+            },
+            "patterns": [
+              "tree"
+            ],
+            "grind75": true
+          },
+          {
+            "id": "pool-18",
+            "source": {
+              "site": "LeetCode",
+              "title": "Balanced Binary Tree",
+              "url": "https://leetcode.com/problems/balanced-binary-tree/",
+              "difficulty": "easy"
+            },
+            "patterns": [
+              "tree"
+            ],
+            "grind75": true
+          },
+          {
+            "id": "pool-19",
+            "source": {
+              "site": "LeetCode",
+              "title": "Implement Queue using Stacks",
+              "url": "https://leetcode.com/problems/implement-queue-using-stacks/",
+              "difficulty": "easy"
+            },
+            "patterns": [
+              "stack"
+            ],
+            "grind75": true
+          },
+          {
+            "id": "pool-20",
+            "source": {
+              "site": "LeetCode",
+              "title": "Longest Palindrome",
+              "url": "https://leetcode.com/problems/longest-palindrome/",
+              "difficulty": "easy"
+            },
+            "patterns": [
+              "hash-map"
+            ],
+            "grind75": true
+          },
+          {
+            "id": "pool-21",
+            "source": {
+              "site": "LeetCode",
+              "title": "Majority Element",
+              "url": "https://leetcode.com/problems/majority-element/",
+              "difficulty": "easy"
+            },
+            "patterns": [
+              "hash-map"
+            ],
+            "grind75": true
+          },
+          {
+            "id": "pool-22",
+            "source": {
+              "site": "LeetCode",
+              "title": "Add Binary",
+              "url": "https://leetcode.com/problems/add-binary/",
+              "difficulty": "easy"
+            },
+            "patterns": [
+              "big-o"
+            ],
+            "grind75": true
+          },
+          {
+            "id": "pool-23",
+            "source": {
+              "site": "LeetCode",
+              "title": "Middle of the Linked List",
+              "url": "https://leetcode.com/problems/middle-of-the-linked-list/",
+              "difficulty": "easy"
+            },
+            "patterns": [
+              "linked-list"
+            ],
+            "grind75": true
+          }
+        ]
+      }
+    ]
+  },
+  "audit": [
+    {
+      "row": 1,
+      "title": "Разминки-дубли заменены (W3, W5, W6, W7, W9)"
+    },
+    {
+      "row": 2,
+      "title": "W2: BFE 41 Merge Sort убран, вместо него — компаратор в JS"
+    },
+    {
+      "row": 3,
+      "title": "Вторник W6–W8: соло-задача до созвона"
+    },
+    {
+      "row": 4,
+      "title": "Union-find и Дейкстра: теория до попытки"
+    },
+    {
+      "row": 5,
+      "title": "W8: без BFE 104, Knights Travails — таймбокс 45 мин"
+    },
+    {
+      "row": 6,
+      "title": "W0: TIH Matrix"
+    },
+    {
+      "row": 7,
+      "title": "W11: Min Stack → Evaluate Reverse Polish Notation"
+    },
+    {
+      "row": 8,
+      "title": "W14: Binary Tree Right Side View → Find All Anagrams in a String"
+    },
+    {
+      "row": 9,
+      "title": "Биты: TIH Binary в W0, XOR как follow-up"
+    },
+    {
+      "row": 10,
+      "title": "W3: двусвязный список до LRU"
+    }
+  ]
+}

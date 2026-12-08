@@ -1,0 +1,25 @@
+{
+  "function": "firstBrokenBuild",
+  "compare": "exact",
+  "io": { "args": ["json", "atLeastPredicate"] },
+  "cases": [
+    { "name": "example-middle", "example": true, "args": [6, 4], "expected": 4 },
+    { "name": "example-last-of-two", "example": true, "args": [2, 2], "expected": 2 },
+    { "name": "example-all-broken", "example": true, "args": [10, 1], "expected": 1 },
+    { "name": "single-build", "args": [1, 1], "expected": 1 },
+    { "name": "last-of-small", "args": [5, 5], "expected": 5 },
+    { "name": "second", "args": [7, 2], "expected": 2 },
+    { "name": "million-calls-limited", "args": [1000000, 654321], "expected": 654321, "limits": { "calls": 25 } },
+    { "name": "max-n-first", "args": [2147483647, 1], "expected": 1, "limits": { "calls": 40 } },
+    {
+      "name": "perf-max-n-last", "perf": true, "timeLimitMs": 250, "limits": { "calls": 40 },
+      "args": [2147483647, 2147483647],
+      "expected": 2147483647
+    },
+    {
+      "name": "perf-max-n-middle", "perf": true, "timeLimitMs": 250, "limits": { "calls": 40 },
+      "args": [2147483647, 1073741825],
+      "expected": 1073741825
+    }
+  ]
+}

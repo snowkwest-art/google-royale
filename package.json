@@ -1,0 +1,12 @@
+{
+  "name": "google-prep",
+  "private": true,
+  "type": "module",
+  "workspaces": ["tools"],
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "dev": "npm run dev -w site",
+    "build": "npm run build -w site",
+    "check": "npm run test:lib -w tools && npm run verify -w tools && npm run lint -w site && npm run typecheck -w site && npm test -w site && npm run build -w site && npm run check:bundle -w site"
+  }
+}

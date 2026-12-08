@@ -1,0 +1,31 @@
+{
+  "function": "isRearrangement",
+  "compare": "exact",
+  "cases": [
+    { "name": "example-true", "example": true, "args": ["stone", "notes"], "expected": true },
+    { "name": "example-missing-letter", "example": true, "args": ["teeth", "theta"], "expected": false },
+    { "name": "example-length-differs", "example": true, "args": ["abc", "abcc"], "expected": false },
+    { "name": "both-empty", "args": ["", ""], "expected": true },
+    { "name": "one-empty", "args": ["", "a"], "expected": false },
+    { "name": "single-letter", "args": ["z", "z"], "expected": true },
+    { "name": "same-set-different-counts", "args": ["aab", "abb"], "expected": false },
+    { "name": "identical", "args": ["level", "level"], "expected": true },
+    { "name": "word-shorter", "args": ["abcd", "dcb"], "expected": false },
+    {
+      "name": "perf-true-1e5", "perf": true, "timeLimitMs": 250,
+      "args": [
+        { "$gen": "randomString", "n": 100000, "seed": 11 },
+        { "$gen": "reverse", "of": { "$gen": "randomString", "n": 100000, "seed": 11 } }
+      ],
+      "expected": true
+    },
+    {
+      "name": "perf-false-1e5", "perf": true, "timeLimitMs": 250,
+      "args": [
+        { "$gen": "repeat", "value": "ab", "count": 50000 },
+        { "$gen": "concat", "parts": [{ "$gen": "repeat", "value": "ab", "count": 49999 }, "aa"] }
+      ],
+      "expected": false
+    }
+  ]
+}

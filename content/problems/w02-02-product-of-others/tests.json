@@ -1,0 +1,25 @@
+{
+  "function": "productOfOthers",
+  "compare": "exact",
+  "cases": [
+    { "name": "example-basic", "example": true, "args": [[3, 1, 4, 2]], "expected": [8, 24, 6, 12] },
+    { "name": "example-one-zero", "example": true, "args": [[5, 0, 2, 3]], "expected": [0, 30, 0, 0] },
+    { "name": "example-two-items", "example": true, "args": [[-2, 3]], "expected": [3, -2] },
+    { "name": "two-zeros", "args": [[0, 4, 0, 2]], "expected": [0, 0, 0, 0] },
+    { "name": "all-negative", "args": [[-1, -2, -3]], "expected": [6, 3, 2] },
+    { "name": "all-ones", "args": [[1, 1, 1, 1]], "expected": [1, 1, 1, 1] },
+    { "name": "negative-zero", "args": [[-2, 0, 3]], "expected": [0, -6, 0] },
+    { "name": "mixed-signs", "args": [[2, -3, 4, -1]], "expected": [12, -8, 6, -24] },
+    { "name": "extreme-rates", "args": [[20, -20, 20]], "expected": [-400, 400, -400] },
+    {
+      "name": "perf-alternating-1e5", "perf": true, "timeLimitMs": 250,
+      "args": [{ "$gen": "cycle", "values": [1, -1], "n": 100000 }],
+      "expected": { "$gen": "cycle", "values": [1, -1], "n": 100000 }
+    },
+    {
+      "name": "perf-leading-zero-1e5", "perf": true, "timeLimitMs": 250,
+      "args": [{ "$gen": "concat", "parts": [[0], { "$gen": "cycle", "values": [1, -1], "n": 99999 }] }],
+      "expected": { "$gen": "concat", "parts": [[-1], { "$gen": "repeat", "value": 0, "count": 99999 }] }
+    }
+  ]
+}

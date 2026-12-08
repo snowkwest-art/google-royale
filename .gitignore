@@ -1,0 +1,8 @@
+node_modules/
+dist/
+site/playwright-report/
+site/test-results/
+site/.lighthouseci/
+.claude/settings.local.json
+.claude/worktrees/
+*.log

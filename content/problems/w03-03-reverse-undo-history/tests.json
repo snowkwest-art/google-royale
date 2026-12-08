@@ -1,0 +1,21 @@
+{
+  "function": "reverseHistory",
+  "compare": "exact",
+  "io": { "args": ["list"], "result": "list" },
+  "bruteMayPass": "перезапись значений через массив тоже O(n) по времени; итоговое решение перецепляет узлы за O(1) памяти. Перф-тест ловит рекурсию глубиной 2·10^5",
+  "cases": [
+    { "name": "example-four", "example": true, "args": [[3, 8, 1, 6]], "expected": [6, 1, 8, 3] },
+    { "name": "example-single", "example": true, "args": [[42]], "expected": [42] },
+    { "name": "example-two", "example": true, "args": [[9, 4]], "expected": [4, 9] },
+    { "name": "empty", "args": [[]], "expected": [] },
+    { "name": "duplicates", "args": [[5, 5, 1]], "expected": [1, 5, 5] },
+    { "name": "negatives", "args": [[-1, -2, -3]], "expected": [-3, -2, -1] },
+    { "name": "palindrome", "args": [[1, 2, 1]], "expected": [1, 2, 1] },
+    { "name": "extremes", "args": [[1000000000, -1000000000]], "expected": [-1000000000, 1000000000] },
+    {
+      "name": "perf-2e5", "perf": true, "timeLimitMs": 250,
+      "args": [{ "$gen": "range", "start": 0, "end": 200000 }],
+      "expected": { "$gen": "reverse", "of": { "$gen": "range", "start": 0, "end": 200000 } }
+    }
+  ]
+}

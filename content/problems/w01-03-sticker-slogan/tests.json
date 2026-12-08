@@ -1,0 +1,31 @@
+{
+  "function": "canBuildSlogan",
+  "compare": "exact",
+  "cases": [
+    { "name": "example-true", "example": true, "args": ["coffee", "eofcfexz"], "expected": true },
+    { "name": "example-not-enough", "example": true, "args": ["espresso", "pressoe"], "expected": false },
+    { "name": "example-empty-slogan", "example": true, "args": ["", "abc"], "expected": true },
+    { "name": "empty-pack", "args": ["a", ""], "expected": false },
+    { "name": "both-empty", "args": ["", ""], "expected": true },
+    { "name": "exact-same", "args": ["bagel", "bagel"], "expected": true },
+    { "name": "short-on-duplicates", "args": ["aaa", "aab"], "expected": false },
+    { "name": "extra-stickers", "args": ["ab", "zzzzab"], "expected": true },
+    { "name": "slogan-longer", "args": ["abcd", "abc"], "expected": false },
+    {
+      "name": "perf-true-1e5", "perf": true, "timeLimitMs": 250,
+      "args": [
+        { "$gen": "randomString", "n": 100000, "seed": 5 },
+        { "$gen": "reverse", "of": { "$gen": "randomString", "n": 100000, "seed": 5 } }
+      ],
+      "expected": true
+    },
+    {
+      "name": "perf-false-1e5", "perf": true, "timeLimitMs": 250,
+      "args": [
+        { "$gen": "repeat", "value": "z", "count": 100000 },
+        { "$gen": "concat", "parts": [{ "$gen": "repeat", "value": "z", "count": 99999 }, "y"] }
+      ],
+      "expected": false
+    }
+  ]
+}

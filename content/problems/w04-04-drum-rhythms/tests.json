@@ -1,0 +1,16 @@
+{
+  "function": "countRhythms",
+  "compare": "exact",
+  "cases": [
+    { "name": "example-four", "example": true, "args": [4], "expected": 5 },
+    { "name": "example-six", "example": true, "args": [6], "expected": 13 },
+    { "name": "example-one", "example": true, "args": [1], "expected": 1 },
+    { "name": "two", "args": [2], "expected": 2 },
+    { "name": "three", "args": [3], "expected": 3 },
+    { "name": "ten", "args": [10], "expected": 89 },
+    { "name": "twenty", "args": [20], "expected": 10946 },
+    { "name": "thirty", "args": [30], "expected": 1346269 },
+    { "name": "perf-forty-five", "perf": true, "timeLimitMs": 250, "args": [45], "expected": 1836311903 },
+    { "name": "perf-seventy", "perf": true, "timeLimitMs": 250, "args": [70], "expected": 308061521170129 }
+  ]
+}

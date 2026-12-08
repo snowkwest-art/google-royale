@@ -1,0 +1,27 @@
+{
+  "function": "squaredOffsets",
+  "compare": "exact",
+  "bruteMayPass": "квадраты и sort — O(n log n), на 2·10^5 по времени от O(n) не отличить; перф-тест ловит O(n²), например сборку через unshift",
+  "cases": [
+    { "name": "example-mixed", "example": true, "args": [[-5, -2, 0, 3, 4]], "expected": [0, 4, 9, 16, 25] },
+    { "name": "example-all-negative", "example": true, "args": [[-9, -6, -1]], "expected": [1, 36, 81] },
+    { "name": "example-duplicates", "example": true, "args": [[2, 2, 7]], "expected": [4, 4, 49] },
+    { "name": "empty", "args": [[]], "expected": [] },
+    { "name": "single-negative", "args": [[-3]], "expected": [9] },
+    { "name": "lexicographic-sort-trap", "args": [[-10, -1, 2, 3, 4, 5]], "expected": [1, 4, 9, 16, 25, 100] },
+    { "name": "all-zero", "args": [[0, 0, 0]], "expected": [0, 0, 0] },
+    { "name": "symmetric", "args": [[-3, -3, 3, 3]], "expected": [9, 9, 9, 9] },
+    { "name": "extremes", "args": [[-10000, 10000]], "expected": [100000000, 100000000] },
+    {
+      "name": "perf-two-blocks-2e5", "perf": true, "timeLimitMs": 250,
+      "args": [{ "$gen": "concat", "parts": [
+        { "$gen": "repeat", "value": -3, "count": 100000 },
+        { "$gen": "repeat", "value": 2, "count": 100000 }
+      ] }],
+      "expected": { "$gen": "concat", "parts": [
+        { "$gen": "repeat", "value": 4, "count": 100000 },
+        { "$gen": "repeat", "value": 9, "count": 100000 }
+      ] }
+    }
+  ]
+}

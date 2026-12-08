@@ -1,0 +1,35 @@
+{
+  "function": "isMirrorPhrase",
+  "compare": "exact",
+  "bruteMayPass": "копия строки с разворотом тоже O(n) по времени; итоговое решение выигрывает по памяти, O(1)",
+  "cases": [
+    { "name": "example-pets", "example": true, "args": ["Step on no pets!"], "expected": true },
+    { "name": "example-not-quite", "example": true, "args": ["Top spot? Not quite."], "expected": false },
+    { "name": "example-only-punctuation", "example": true, "args": [".,! ?"], "expected": true },
+    { "name": "empty", "args": [""], "expected": true },
+    { "name": "single-char", "args": ["x"], "expected": true },
+    { "name": "digits-mirror", "args": ["9b9"], "expected": true },
+    { "name": "digits-mismatch", "args": ["a1b2"], "expected": false },
+    { "name": "underscore-is-not-alnum", "args": ["ab_a"], "expected": true },
+    { "name": "case-insensitive", "args": ["RaceCar"], "expected": true },
+    { "name": "punctuation-at-ends", "args": ["!!a, b...A??"], "expected": true },
+    { "name": "punctuation-mismatch", "args": ["!!a, b...C??"], "expected": false },
+    {
+      "name": "perf-mirror-2e5", "perf": true, "timeLimitMs": 250,
+      "args": [{ "$gen": "concat", "parts": [
+        { "$gen": "randomString", "n": 100000, "alphabet": "aB, 9!", "seed": 21 },
+        { "$gen": "reverse", "of": { "$gen": "randomString", "n": 100000, "alphabet": "aB, 9!", "seed": 21 } }
+      ] }],
+      "expected": true
+    },
+    {
+      "name": "perf-broken-center-2e5", "perf": true, "timeLimitMs": 250,
+      "args": [{ "$gen": "concat", "parts": [
+        { "$gen": "randomString", "n": 99999, "alphabet": "aB, 9!", "seed": 22 },
+        "xy",
+        { "$gen": "reverse", "of": { "$gen": "randomString", "n": 99999, "alphabet": "aB, 9!", "seed": 22 } }
+      ] }],
+      "expected": false
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+# ADR-006: LF everywhere, so hashes, frontmatter parsing and snapshots match on Windows and CI.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.ico binary

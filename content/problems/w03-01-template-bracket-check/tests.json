@@ -1,0 +1,33 @@
+{
+  "function": "isWellNested",
+  "compare": "exact",
+  "cases": [
+    { "name": "example-nested", "example": true, "args": ["{[()()]}"], "expected": true },
+    { "name": "example-crossed", "example": true, "args": ["[(])"], "expected": false },
+    { "name": "example-unclosed", "example": true, "args": ["(("], "expected": false },
+    { "name": "empty", "args": [""], "expected": true },
+    { "name": "single-closing", "args": [")"], "expected": false },
+    { "name": "wrong-type", "args": ["{)"], "expected": false },
+    { "name": "sequential-pairs", "args": ["[]{}()"], "expected": true },
+    { "name": "close-before-open", "args": ["]["], "expected": false },
+    { "name": "odd-length", "args": ["(()"], "expected": false },
+    { "name": "extra-closing-at-end", "args": ["()))"], "expected": false },
+    { "name": "deep-mixed", "args": ["([{}])"], "expected": true },
+    {
+      "name": "perf-deep-nesting-2e5", "perf": true, "timeLimitMs": 250,
+      "args": [{ "$gen": "concat", "parts": [
+        { "$gen": "repeat", "value": "(", "count": 100000 },
+        { "$gen": "repeat", "value": ")", "count": 100000 }
+      ] }],
+      "expected": true
+    },
+    {
+      "name": "perf-mixed-nesting-2e5", "perf": true, "timeLimitMs": 250,
+      "args": [{ "$gen": "concat", "parts": [
+        { "$gen": "repeat", "value": "([{", "count": 33333 },
+        { "$gen": "repeat", "value": "}])", "count": 33333 }
+      ] }],
+      "expected": true
+    }
+  ]
+}

@@ -1,0 +1,258 @@
+// Content contract for content/. Types only — import them in the site:
+//   import type { Roadmap, ProblemFrontmatter, TestsFile } from '../content/schema';
+// Progress, attempts and the daily queue come later in progress-model.md.
+
+// ---------- primitives ----------
+
+/** 'YYYY-MM-DD', calendar of Europe/Warsaw. */
+export type ISODate = string;
+export type WeekId =
+  | 'W0' | 'W1' | 'W2' | 'W3' | 'W4' | 'W5' | 'W6' | 'W7' | 'W8'
+  | 'W9' | 'W10' | 'W11' | 'W12' | 'W13' | 'W14' | 'W15' | 'W16';
+export type Phase = 1 | 2 | 3 | 4;
+/** Plan problems: 'w01-02' (week 01, 2nd problem of the week). Pool: 'pool-07'. */
+export type ProblemId = string;
+export type Difficulty = 'easy' | 'medium' | 'hard';
+/** solo — alone, code runs; group — brainstorm on the call (status capped at 'hint');
+ *  timed — interview mode: 45 min, Google Doc, no running code. */
+export type Format = 'solo' | 'group' | 'timed';
+
+/** Nodes of the pattern map. 'foundation' nodes have no conspectus of their own. */
+export type PatternId =
+  | 'big-o' | 'matrix'                                   // foundation
+  | 'hash-map' | 'two-pointers' | 'prefix-sum'
+  | 'stack' | 'linked-list' | 'recursion' | 'binary-search'
+  | 'sliding-window' | 'intervals' | 'tree' | 'heap'
+  | 'graph' | 'backtracking' | 'trie' | 'dp';
+
+// ---------- problem.md frontmatter ----------
+
+export interface ProblemSource {
+  site: 'LeetCode' | 'BFE' | 'learnersbucket';
+  title: string;          // original title, for searching and submitting there
+  url: string;
+  difficulty: Difficulty; // as on the source site
+}
+
+interface ProblemFrontmatterBase {
+  id: ProblemId;
+  title: string;          // our own title
+  source: ProblemSource;
+  week: WeekId | null;    // null for pool problems
+  date: ISODate | null;   // day of the first attempt; null for pool
+  phase: Phase | null;
+  format: Format;
+  patterns: PatternId[];  // first one is the primary pattern
+  prerequisites: PatternId[];
+  timer_minutes: number;  // first attempt: W0 30, solo 40, group 25, timed 45
+  signature: string;      // TypeScript-style, shown to the user
+  verified: boolean;      // reference solution passed all tests in Node
+  pool_level?: 1 | 2 | 3; // pool problems only
+}
+
+export type ProblemFrontmatter = ProblemFrontmatterBase &
+  ({ function: string; class?: never } | { class: string; function?: never });
+
+/** problem.md sections, in this exact order (## headings). */
+export const PROBLEM_SECTIONS = [
+  'Statement', 'Examples', 'Constraints', 'Hints', 'Solution',
+  'Why it works', 'Complexity', 'Common mistakes', 'Follow-ups', 'Re-solve checklist',
+] as const;
+
+// ---------- tests.json ----------
+
+export type CompareMode =
+  | 'exact'           // deep equality
+  | 'unordered'       // top-level array order is irrelevant
+  | 'unordered-deep'  // order irrelevant at every nesting level (subsets, groups)
+  | 'float';          // numbers within 1e-5 relative tolerance
+
+/** How a JSON argument becomes a structure before the call. */
+export type IoArgType =
+  | 'json' | 'list' | 'tree' | 'graph'
+  | 'cycleList'            // [values, pos]: tail links back to node #pos, -1 = no cycle
+  | 'countedArray'         // array behind a Proxy; with limits.reads, more index reads throw
+  | 'atLeastPredicate'     // number t -> function x => x >= t; with limits.calls, more calls throw
+  | { treeNode: number };  // value -> reference to the node with that val in arg #treeNode
+
+/** How the returned value is turned back into JSON for comparison. */
+export type IoResultType =
+  | 'json' | 'list' | 'tree' | 'graph'
+  | 'nodeVal'                 // a returned node is compared by .val
+  | { mutatedArg: number };   // in-place problems: compare arg #k after the call
+
+/** Any value inside args/expected may be a generator (see tools/testgen.js). */
+export type GeneratorName = 'range' | 'repeat' | 'cycle' | 'randomInts' | 'randomString' | 'shuffle' | 'reverse' | 'concat';
+export interface Generator { $gen: GeneratorName; [param: string]: unknown }
+
+interface CaseBase {
+  name: string;
+  example?: boolean;     // shown in the statement; "Run" executes only these
+  perf?: boolean;        // max-constraint case; must reject the brute force
+  timeLimitMs?: number;  // required when perf is true; ~25x the reference time in Node, min 250
+  compare?: CompareMode; // overrides the file-level mode
+  /** Deterministic complexity checks: O(log n) problems fail a linear scan by count, not by time. */
+  limits?: { reads?: number; calls?: number };
+}
+
+export interface FunctionCase extends CaseBase {
+  args: unknown[];
+  expected?: unknown;
+  expectedAnyOf?: unknown[]; // several correct answers
+}
+
+export interface FunctionTests {
+  function: string;
+  compare: CompareMode;
+  /** Set when the brute force from the card has the same time complexity (it only uses more
+   *  memory or an extra log factor), so the perf case cannot reject it. Text says why. */
+  bruteMayPass?: string;
+  io?: { args?: IoArgType[]; result?: IoResultType }; // default: everything 'json'
+  cases: FunctionCase[];
+}
+
+/** Design-a-class problems (LRU Cache, Time Based Key-Value Store, Trie, ...).
+ *  ops[0] is the constructor; its expected value is null. */
+export interface ClassCase extends CaseBase {
+  ops: string[];
+  args: unknown[][];
+  expected: unknown[];
+}
+
+export interface ClassTests {
+  class: string;
+  compare: CompareMode;
+  bruteMayPass?: string;
+  cases: ClassCase[];
+}
+
+export type TestsFile = FunctionTests | ClassTests;
+
+// ---------- theory/<pattern-id>.md frontmatter ----------
+
+export interface TheoryFrontmatter {
+  id: PatternId;
+  title: string;
+  week: WeekId;
+  prerequisites: PatternId[];
+  anchor_problems: ProblemId[];
+  unlocks: PatternId[];
+}
+
+// ---------- roadmap.json ----------
+
+export type ResourceKind =
+  | 'video' | 'tih' | 'top' | 'bctci' | 'bfe' | 'learnersbucket'
+  | 'leetcode' | 'article' | 'drill';
+
+export interface Resource {
+  kind: ResourceKind;
+  title: string;
+  url: string | null;
+  timecode?: string;   // video chapters
+  number?: number;     // BFE problem number as on the site
+  minutes?: number;    // estimate, where the plan or audit gives one
+  note?: string;
+  audit?: number;      // row of the approved audit table that introduced or changed it
+}
+
+export interface PlannedProblem {
+  id: ProblemId;
+  date: ISODate;
+  order: number;           // order within the day: 1 first
+  format: Format;
+  timer_minutes: number;
+  source: ProblemSource;
+  patterns: PatternId[];
+  grind75: boolean;
+  note?: string;           // e.g. "solve before the group call"
+  audit?: number;
+}
+
+export interface Week {
+  id: WeekId;
+  phase: Phase;
+  start: ISODate;
+  end: ISODate;
+  workdays: ISODate[];
+  mode: 'new' | 'resolve-only';
+  topic: string;
+  theory: Resource[];
+  implement: Resource[];   // "Реализация с нуля"
+  warmups: Resource[];     // not counted as plan problems, no cards
+  js_notes: string[];      // "Важно для JS"
+  group: string;
+  problems: PlannedProblem[];
+  resolve_hint: ProblemId[]; // plan's "Повтор по графику" — informational, engine computes due dates
+  day_rules?: Record<'mon' | 'tue' | 'wed' | 'thu' | 'fri', string>; // W15–W16
+  checkpoint?: CheckpointId;
+}
+
+export interface PatternNode {
+  id: PatternId;
+  title: string;
+  kind: 'foundation' | 'pattern';
+  week: WeekId;
+  prerequisites: PatternId[];
+  theory: string | null;   // path under content/, e.g. 'theory/hash-map.md'
+}
+
+export type CheckpointId = 'start' | 'KT1' | 'KT2' | 'KT3' | 'pre-onsite';
+
+/** Metric names are computed from attempts/mocks; exact formulas live in progress-model.md. */
+export type MetricId =
+  | 'diagnosticDone' | 'problemsAttempted' | 'unsolvedShare' | 'complexityStatedAll'
+  | 'patternFamiliesAttempted' | 'recognitionHits' | 'mocksAtLeast'
+  | 'mocksConsecutiveAtLeast' | 'timedCleanInLast' | 'bossClean';
+
+export interface Criterion {
+  id: string;
+  text: string;            // as worded in the plan
+  source: 'auto' | 'manual';
+  metric?: MetricId;
+  op?: '>=' | '<=';
+  value?: number;          // pass threshold
+  target?: number;         // plan's goal, shown next to the threshold
+  params?: Record<string, unknown>;
+}
+
+export interface Checkpoint {
+  id: CheckpointId;
+  title: string;
+  date: ISODate | null;
+  week: WeekId | null;
+  boss: string | null;     // the test itself ("уровень-босс")
+  criteria: Criterion[];   // all are mandatory
+  on_fail: string;
+}
+
+export interface ResolveRules {
+  clean: { after_days: number[] };
+  hint: { after_days: number[]; on_fail_extra_days: number };
+  unsolved: { after_days: number[]; on_fail_extra_days: number };
+  group_status_cap: 'hint';
+  timer: { fraction_of_first: number; max_minutes: number };
+  doc_only_from: WeekId;
+  reschedule_to: ('thu' | 'fri')[];
+}
+
+export interface PoolProblem {
+  id: ProblemId;
+  source: ProblemSource;
+  patterns: PatternId[];
+  grind75: true;
+  audit?: number;
+}
+
+export interface Roadmap {
+  version: string;
+  timezone: 'Europe/Warsaw';
+  holidays: ISODate[];
+  phases: { id: Phase; title: string; weeks: WeekId[] }[];
+  patterns: PatternNode[];
+  weeks: Week[];
+  checkpoints: Checkpoint[];
+  resolve_rules: ResolveRules;
+  pool: { levels: { level: 1 | 2 | 3; title: string; when: string; problems: PoolProblem[] }[] };
+  audit: { row: number; title: string }[];
+}

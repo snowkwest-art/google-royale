@@ -1,0 +1,25 @@
+{
+  "function": "bestSingleFlip",
+  "compare": "exact",
+  "cases": [
+    { "name": "example-rise-later", "example": true, "args": [[12, 9, 14, 10, 17, 11]], "expected": 8 },
+    { "name": "example-never-rises", "example": true, "args": [[30, 25, 25, 18]], "expected": 0 },
+    { "name": "example-min-after-max", "example": true, "args": [[3, 50, 1, 4]], "expected": 47 },
+    { "name": "empty", "args": [[]], "expected": 0 },
+    { "name": "single-day", "args": [[5]], "expected": 0 },
+    { "name": "all-equal", "args": [[7, 7, 7, 7]], "expected": 0 },
+    { "name": "best-at-end", "args": [[8, 6, 2, 9, 1, 11]], "expected": 10 },
+    { "name": "two-days-up", "args": [[1, 2]], "expected": 1 },
+    { "name": "zero-to-max-price", "args": [[0, 0, 1000000000]], "expected": 1000000000 },
+    {
+      "name": "perf-increasing-2e5", "perf": true, "timeLimitMs": 250,
+      "args": [{ "$gen": "range", "start": 0, "end": 200000 }],
+      "expected": 199999
+    },
+    {
+      "name": "perf-decreasing-2e5", "perf": true, "timeLimitMs": 250,
+      "args": [{ "$gen": "reverse", "of": { "$gen": "range", "start": 0, "end": 200000 } }],
+      "expected": 0
+    }
+  ]
+}

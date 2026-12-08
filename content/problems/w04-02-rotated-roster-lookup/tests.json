@@ -1,0 +1,36 @@
+{
+  "function": "findInRotated",
+  "compare": "exact",
+  "io": { "args": ["countedArray", "json"] },
+  "cases": [
+    { "name": "example-right-part", "example": true, "args": [[12, 15, 2, 5, 9], 5], "expected": 3 },
+    { "name": "example-missing", "example": true, "args": [[12, 15, 2, 5, 9], 13], "expected": -1 },
+    { "name": "example-not-rotated", "example": true, "args": [[7, 11, 20], 20], "expected": 2 },
+    { "name": "empty", "args": [[], 1], "expected": -1 },
+    { "name": "single-hit", "args": [[4], 4], "expected": 0 },
+    { "name": "single-miss", "args": [[4], 2], "expected": -1 },
+    { "name": "two-rotated-second", "args": [[3, 1], 1], "expected": 1 },
+    { "name": "two-rotated-first", "args": [[3, 1], 3], "expected": 0 },
+    { "name": "rotated-by-one", "args": [[9, 1, 2, 3, 4], 9], "expected": 0 },
+    { "name": "rotated-by-n-minus-1", "args": [[2, 3, 4, 5, 1], 1], "expected": 4 },
+    { "name": "target-at-pivot", "args": [[40, 50, 10, 20, 30], 10], "expected": 2 },
+    { "name": "missing-in-gap", "args": [[40, 50, 10, 20, 30], 35], "expected": -1 },
+    { "name": "left-part-hit", "args": [[40, 50, 60, 10, 20], 50], "expected": 1 },
+    {
+      "name": "perf-hit-at-end-2e5-reads", "perf": true, "timeLimitMs": 250, "limits": { "reads": 200 },
+      "args": [{ "$gen": "concat", "parts": [
+        { "$gen": "range", "start": 100000, "end": 200000 },
+        { "$gen": "range", "start": 0, "end": 100000 }
+      ] }, 99999],
+      "expected": 199999
+    },
+    {
+      "name": "perf-missing-2e5-reads", "perf": true, "timeLimitMs": 250, "limits": { "reads": 200 },
+      "args": [{ "$gen": "concat", "parts": [
+        { "$gen": "range", "start": 100000, "end": 200000 },
+        { "$gen": "range", "start": 0, "end": 100000 }
+      ] }, 200000],
+      "expected": -1
+    }
+  ]
+}
