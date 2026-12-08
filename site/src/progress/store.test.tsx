@@ -84,6 +84,28 @@ describe('createProgressStore: updates', () => {
     store.reloadFromStorage();
     expect(store.getState().progress).toEqual(stored);
   });
+
+  it('returns to ok once a write succeeds again', () => {
+    const storage = new MemoryStorage();
+    const store = createProgressStore(storage, now);
+    storage.failWrites = true;
+    store.update((p) => ({ ...p, criteria: { x: true } }));
+    storage.failWrites = false;
+    store.update((p) => ({ ...p, criteria: { y: true } }));
+    expect(store.getState().health).toBe('ok');
+    expect(JSON.parse(storage.getItem(STORAGE_KEY)!).criteria).toEqual({ y: true });
+  });
+
+  it('keeps unsaved in-memory progress when another tab writes during a storage failure', () => {
+    const storage = new MemoryStorage();
+    const store = createProgressStore(storage, now);
+    storage.failWrites = true;
+    store.update((p) => ({ ...p, criteria: { mine: true } }));
+    storage.data.set(STORAGE_KEY, JSON.stringify(stored)); // the other tab managed to write
+    store.reloadFromStorage();
+    expect(store.getState().progress.criteria).toEqual({ mine: true });
+    expect(store.getState().health).toBe('memory');
+  });
 });
 
 describe('hooks', () => {

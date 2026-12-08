@@ -1,5 +1,6 @@
 // Export, import and migrations of progress (FR-013, NFR-006).
 // The export format is a public contract: change it only through a migration (ADR-004).
+import { todayISO } from '../domain/calendar';
 import { CURRENT_VERSION, NOTE_MAX, isProgressV1, type ProgressV1 } from './schema';
 
 export interface ExportFile { app: 'gprep'; version: number; exportedAt: string; progress: ProgressV1 }
@@ -25,7 +26,7 @@ export function migrate(raw: unknown): ProgressV1 | null {
 
 export function exportProgress(p: ProgressV1, now: Date = new Date()): { filename: string; json: string } {
   const file: ExportFile = { app: 'gprep', version: CURRENT_VERSION, exportedAt: now.toISOString(), progress: p };
-  return { filename: `gprep-progress-${now.toISOString().slice(0, 10)}.json`, json: JSON.stringify(file, null, 2) };
+  return { filename: `gprep-progress-${todayISO(now)}.json`, json: JSON.stringify(file, null, 2) };
 }
 
 export type ImportResult =

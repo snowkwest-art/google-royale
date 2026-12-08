@@ -61,6 +61,7 @@ export function createProgressStore(storage: KeyValueStorage | null, now: () => 
     if (storage) {
       try {
         storage.setItem(STORAGE_KEY, JSON.stringify(progress));
+        if (health === 'memory') health = 'ok'; // the quota freed up: everything in memory is saved now
       } catch {
         health = 'memory';
       }
@@ -86,6 +87,8 @@ export function createProgressStore(storage: KeyValueStorage | null, now: () => 
     },
     /** Another tab wrote the key: re-read it. Last write wins. */
     reloadFromStorage() {
+      // While our own writes fail, memory holds progress that storage does not: re-reading would drop it.
+      if (state.health === 'memory') return;
       state = load();
       emit();
     },

@@ -13,6 +13,11 @@ describe('exportProgress', () => {
     expect(filename).toBe('gprep-progress-2027-01-12.json');
     expect(JSON.parse(json)).toEqual({ app: 'gprep', version: 1, exportedAt: '2027-01-12T08:00:00.000Z', progress });
   });
+
+  it('dates the file by the Warsaw calendar, like the rest of the site', () => {
+    // 00:30 in Warsaw on 13 January is still 12 January in UTC.
+    expect(exportProgress(progress, new Date('2027-01-12T23:30:00.000Z')).filename).toBe('gprep-progress-2027-01-13.json');
+  });
 });
 
 describe('parseImport', () => {
