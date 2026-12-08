@@ -26,7 +26,9 @@ describe('RoadmapPage', () => {
   it('counts attempts per week', async () => {
     renderApp('/roadmap');
     await screen.findByRole('heading', { name: 'Роадмап' });
-    act(() => progressActions.setOutcome('w01-01', 'clean', 'solo'));
-    expect(screen.getByText('1/3 задач')).toBeInTheDocument();
+    // The page sits under a lazy route: wait for the re-render instead of asserting synchronously
+    // (the sync version failed once under a loaded `npm run check`).
+    await act(async () => progressActions.setOutcome('w01-01', 'clean', 'solo'));
+    expect(await screen.findByText('1/3 задач')).toBeInTheDocument();
   });
 });
