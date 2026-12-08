@@ -57,7 +57,7 @@ export function FilterBar({ filters, onChange, searchRef }: {
           ref={searchRef}
           type="search"
           value={filters.q}
-          placeholder="название, оригинал или id"
+          placeholder="например, two sum или w02-04…"
           onChange={(e) => onChange({ q: e.target.value })}
         />
       </label>

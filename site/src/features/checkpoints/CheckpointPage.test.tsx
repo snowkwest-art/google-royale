@@ -15,7 +15,7 @@ describe('CheckpointPage', () => {
 
   it('ticks a manual criterion and stores it', async () => {
     renderApp('/checkpoints/start');
-    const box = (await screen.findAllByRole('checkbox'))[0];
+    const box = await screen.findByRole('checkbox', { name: 'трекер создан' }); // named by the criterion
     await userEvent.click(box);
     expect(box).toBeChecked();
     expect(localStorage.getItem(STORAGE_KEY)).toContain('"start.tracker":true');

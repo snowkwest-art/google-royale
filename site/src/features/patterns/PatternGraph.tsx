@@ -1,13 +1,42 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router';
-import { LAYOUT, edgePath, related, type PatternLayout } from '../../domain/patternLayout';
+import { useHref, useLinkClickHandler } from 'react-router';
+import { LAYOUT, edgePath, related, type LayoutNode, type PatternLayout } from '../../domain/patternLayout';
 
 const truncate = (s: string, n: number) => (s.length > n ? `${s.slice(0, n - 1)}…` : s);
+
+/**
+ * A real SVG link: Ctrl/middle click and "open in new tab" work, Enter activates it natively.
+ * useLinkClickHandler routes a plain click through the router and leaves modified clicks to the browser.
+ */
+function GraphNode({ node, ready, dim, onHover }: {
+  node: LayoutNode; ready: boolean; dim: boolean; onHover: (id: string | null) => void;
+}) {
+  const to = `/patterns/${node.id}`;
+  const href = useHref(to);
+  const onClick = useLinkClickHandler(to); // HTMLAnchorElement typing: JSX types <a> as HTML even inside <svg>
+  return (
+    <a
+      href={href}
+      onClick={onClick}
+      className={`graph__node${dim ? ' is-dim' : ''}${node.kind === 'foundation' ? ' is-foundation' : ''}`}
+      aria-label={ready ? node.title : `${node.title} (конспект готовится)`}
+      onMouseEnter={() => onHover(node.id)}
+      onMouseLeave={() => onHover(null)}
+      onFocus={() => onHover(node.id)}
+      onBlur={() => onHover(null)}
+    >
+      <g transform={`translate(${node.x},${node.y})`}>
+        <title>{node.title}</title>
+        <rect width={LAYOUT.nodeW} height={LAYOUT.nodeH} rx={8} className={ready ? undefined : 'is-dashed'} />
+        <text x={12} y={LAYOUT.nodeH / 2} dominantBaseline="middle">{truncate(node.title, 42)}</text>
+      </g>
+    </a>
+  );
+}
 
 /** FR-004: SVG map. Hover or focus highlights direct prerequisites and what the node unlocks. */
 export function PatternGraph({ layout, hasTheory }: { layout: PatternLayout; hasTheory: (id: string) => boolean }) {
   const [hover, setHover] = useState<string | null>(null);
-  const navigate = useNavigate();
   const lit = hover ? related(hover, layout.edges) : null;
   const byId = new Map(layout.nodes.map((n) => [n.id, n]));
 
@@ -43,32 +72,15 @@ export function PatternGraph({ layout, hasTheory }: { layout: PatternLayout; has
           />
         );
       })}
-      {layout.nodes.map((n) => {
-        const ready = n.kind === 'foundation' || hasTheory(n.id);
-        const dim = lit !== null && !lit.has(n.id);
-        return (
-          <g
-            key={n.id}
-            className={`graph__node${dim ? ' is-dim' : ''}${n.kind === 'foundation' ? ' is-foundation' : ''}`}
-            transform={`translate(${n.x},${n.y})`}
-            role="link"
-            tabIndex={0}
-            aria-label={ready ? n.title : `${n.title} (конспект готовится)`}
-            onMouseEnter={() => setHover(n.id)}
-            onMouseLeave={() => setHover(null)}
-            onFocus={() => setHover(n.id)}
-            onBlur={() => setHover(null)}
-            onClick={() => navigate(`/patterns/${n.id}`)}
-            onKeyDown={(e) => {
-              if (e.key === 'Enter') navigate(`/patterns/${n.id}`);
-            }}
-          >
-            <title>{n.title}</title>
-            <rect width={LAYOUT.nodeW} height={LAYOUT.nodeH} rx={8} className={ready ? undefined : 'is-dashed'} />
-            <text x={12} y={LAYOUT.nodeH / 2} dominantBaseline="middle">{truncate(n.title, 42)}</text>
-          </g>
-        );
-      })}
+      {layout.nodes.map((n) => (
+        <GraphNode
+          key={n.id}
+          node={n}
+          ready={n.kind === 'foundation' || hasTheory(n.id)}
+          dim={lit !== null && !lit.has(n.id)}
+          onHover={setHover}
+        />
+      ))}
     </svg>
   );
 }

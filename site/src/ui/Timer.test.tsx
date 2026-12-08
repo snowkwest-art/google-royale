@@ -2,7 +2,7 @@ import { act, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { Timer } from './Timer';
 
-const time = () => screen.getByLabelText('Осталось времени').textContent;
+const time = () => screen.getByRole('timer', { name: 'Осталось времени' }).textContent;
 const advance = (ms: number) => act(() => vi.advanceTimersByTime(ms));
 
 describe('Timer', () => {
@@ -12,6 +12,7 @@ describe('Timer', () => {
   it('counts down, pauses, resumes and reports the end', () => {
     render(<Timer minutes={1} />);
     expect(time()).toBe('01:00');
+    expect(screen.getByRole('status')).toBeEmptyDOMElement(); // the live region exists before it speaks
     fireEvent.click(screen.getByRole('button', { name: 'Старт' }));
     advance(30_000);
     expect(time()).toBe('00:30');

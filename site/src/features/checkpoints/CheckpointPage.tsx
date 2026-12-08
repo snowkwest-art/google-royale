@@ -14,7 +14,7 @@ function State({ c, result, onToggle }: { c: Criterion; result: CriterionResult;
       if (c.source === 'manual') {
         return (
           <label>
-            <input type="checkbox" checked={result.state === 'pass'} onChange={onToggle} /> {result.state === 'pass' ? 'выполнено' : 'отметить'}
+            <input type="checkbox" aria-label={c.text} checked={result.state === 'pass'} onChange={onToggle} /> {result.state === 'pass' ? 'выполнено' : 'отметить'}
           </label>
         );
       }

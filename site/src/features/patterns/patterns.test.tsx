@@ -6,7 +6,10 @@ describe('PatternsPage', () => {
   it('draws 17 nodes, marks missing conspectuses and navigates on click', async () => {
     const { router } = renderApp('/patterns');
     await screen.findByRole('heading', { name: 'Карта паттернов' });
-    expect(screen.getAllByRole('link', { name: /./ }).filter((el) => el.tagName === 'g')).toHaveLength(17);
+    const nodes = screen.getAllByRole('link').filter((el) => el.closest('svg'));
+    expect(nodes).toHaveLength(17);
+    // Real links, so Ctrl-click and "open in new tab" work.
+    expect(screen.getByRole('link', { name: 'Хэш-таблицы' })).toHaveAttribute('href', '/patterns/hash-map');
     expect(screen.getByRole('link', { name: 'Скользящее окно (конспект готовится)' })).toBeInTheDocument();
     fireEvent.click(screen.getByRole('link', { name: 'Хэш-таблицы' }));
     await waitFor(() => expect(router.state.location.pathname).toBe('/patterns/hash-map')); // lazy page loads first

@@ -1,5 +1,8 @@
 import { useEffect, useState } from 'react';
 
+// jsdom and old engines have no matchMedia: treat as "no preference".
+const prefersReducedMotion = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+
 export interface TocItem { id: string; title: string; level?: 2 | 3 }
 
 /**
@@ -35,7 +38,7 @@ export function SectionToc({ items }: { items: TocItem[] }) {
             <button
               type="button"
               aria-current={active === item.id ? 'location' : undefined}
-              onClick={() => document.getElementById(item.id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+              onClick={() => document.getElementById(item.id)?.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' })}
             >
               {item.title}
             </button>

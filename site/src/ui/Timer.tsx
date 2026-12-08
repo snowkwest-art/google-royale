@@ -40,12 +40,13 @@ export function Timer({ minutes, hotkey = false }: { minutes: number; hotkey?: b
   const done = left === 0;
   return (
     <div className={`timer${done ? ' timer--done' : ''}`}>
-      <span className="timer__time" aria-label="Осталось времени">{mmss(left)}</span>
+      <span className="timer__time" role="timer" aria-label="Осталось времени">{mmss(left)}</span>
       <button type="button" className="btn btn--small" onClick={toggle} disabled={done}>
         {running ? 'Пауза' : 'Старт'}
       </button>
       <button type="button" className="btn btn--small" onClick={reset}>Сбросить</button>
-      {done && <span role="status">Время вышло</span>}
+      {/* Always rendered: a live region inserted together with its text is often not announced. */}
+      <span role="status">{done ? 'Время вышло' : ''}</span>
     </div>
   );
 }
