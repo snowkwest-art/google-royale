@@ -8,9 +8,11 @@ content/
   roadmap.json         # недели, дни, порядок, паттерны, КТ, пул; правки аудита помечены полем audit
   lib/                 # heap.js, structures.js, serialize.js — общие модули решений
   problems/<id>-<slug>/{problem.md, starter.js, solution.js, tests.json}
+  ladder/<id>-<slug>/problem.md     # необязательные ступени (генерируются из tools/ladder-src)
   theory/<pattern-id>.md
   booklets/Wxx.md      # генерируются из карточек
-tools/                 # runner, testgen, verify, build-roadmap, build-booklets, test-lib
+tools/                 # runner, testgen, verify, build-roadmap, build-booklets, build-ladder, test-lib
+  ladder-src/          # исходники ступеней: условие, эталон, кейсы, независимая проверка check()
 site/
   build/               # Vite-плагин: компилирует content/ в индекс и HTML при сборке
   src/                 # app → features → ui; domain (чистые функции), progress (localStorage), content
@@ -41,8 +43,11 @@ npm run lhci -w site            # Lighthouse после сборки; без Chr
 npm run test:lib -w tools       # самотесты lib/ и runner
 npm run build:roadmap -w tools  # собрать и проверить roadmap.json
 npm run verify -w tools         # линтер карточек + тесты + перф-проверка (node tools/verify.mjs [--fix-verified] [id-prefix])
-npm run build:booklets -w tools # сборники (node tools/build-booklets.mjs [W0 W1 ...])
+npm run build:booklets -w tools # сборники (node tools/build-booklets.mjs [W0 W1 ... | pattern ...])
+npm run build:ladder -w tools   # content/ladder из tools/ladder-src (node tools/build-ladder.mjs [pattern ...])
 ```
+
+Ступени (`roadmap.json` → `ladders`, `ladder_rules`) — необязательные задачи внутри паттерна: разогрев → лёгкие → вход в medium. Не входят в 62 задачи плана, не влияют на КТ и не перерешиваются. На сайте все уровни открыты, «Пропустить» ведёт к следующей ступени и ничего не отмечает. Править ступени в `tools/ladder-src`, не в `content/ladder`. `starter.js` у карточки необязателен: без него блок стартового кода не показывается.
 
 Сайт падает при сборке, если карточка расходится с `roadmap.json` или ссылается на несуществующую задачу либо конспект.
 

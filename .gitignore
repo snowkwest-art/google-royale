@@ -6,3 +6,4 @@ site/.lighthouseci/
 .claude/settings.local.json
 .claude/worktrees/
 *.log
+*.tsbuildinfo

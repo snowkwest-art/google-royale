@@ -5,7 +5,8 @@
     "test:lib": "node test-lib.mjs",
     "verify": "node verify.mjs",
     "build:roadmap": "node build-roadmap.mjs",
-    "build:booklets": "node build-booklets.mjs"
+    "build:booklets": "node build-booklets.mjs",
+    "build:ladder": "node build-ladder.mjs"
   },
   "dependencies": {
     "yaml": "^2.9.1"
