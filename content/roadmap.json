@@ -2903,6 +2903,119 @@
       ]
     },
     {
+      "pattern": "matrix",
+      "levels": [
+        {
+          "level": 0,
+          "title": "Разогрев",
+          "problems": [
+            {
+              "id": "matrix-l0-1",
+              "slug": "grid-basics",
+              "source": {
+                "site": "Original",
+                "title": "Grid Basics",
+                "url": null,
+                "difficulty": "easy"
+              }
+            },
+            {
+              "id": "matrix-l0-2",
+              "slug": "matrix-diagonal-sum",
+              "source": {
+                "site": "LeetCode",
+                "title": "Matrix Diagonal Sum",
+                "url": "https://leetcode.com/problems/matrix-diagonal-sum/",
+                "difficulty": "easy"
+              }
+            },
+            {
+              "id": "matrix-l0-3",
+              "slug": "flipping-an-image",
+              "source": {
+                "site": "LeetCode",
+                "title": "Flipping an Image",
+                "url": "https://leetcode.com/problems/flipping-an-image/",
+                "difficulty": "easy"
+              }
+            }
+          ]
+        },
+        {
+          "level": 1,
+          "title": "Лёгкие",
+          "problems": [
+            {
+              "id": "matrix-l1-1",
+              "slug": "transpose-matrix",
+              "source": {
+                "site": "LeetCode",
+                "title": "Transpose Matrix",
+                "url": "https://leetcode.com/problems/transpose-matrix/",
+                "difficulty": "easy"
+              }
+            },
+            {
+              "id": "matrix-l1-2",
+              "slug": "toeplitz-matrix",
+              "source": {
+                "site": "LeetCode",
+                "title": "Toeplitz Matrix",
+                "url": "https://leetcode.com/problems/toeplitz-matrix/",
+                "difficulty": "easy"
+              }
+            },
+            {
+              "id": "matrix-l1-3",
+              "slug": "reshape-the-matrix",
+              "source": {
+                "site": "LeetCode",
+                "title": "Reshape the Matrix",
+                "url": "https://leetcode.com/problems/reshape-the-matrix/",
+                "difficulty": "easy"
+              }
+            }
+          ]
+        },
+        {
+          "level": 2,
+          "title": "Вход в medium",
+          "problems": [
+            {
+              "id": "matrix-l2-1",
+              "slug": "rotate-image",
+              "source": {
+                "site": "LeetCode",
+                "title": "Rotate Image",
+                "url": "https://leetcode.com/problems/rotate-image/",
+                "difficulty": "medium"
+              }
+            },
+            {
+              "id": "matrix-l2-2",
+              "slug": "set-matrix-zeroes",
+              "source": {
+                "site": "LeetCode",
+                "title": "Set Matrix Zeroes",
+                "url": "https://leetcode.com/problems/set-matrix-zeroes/",
+                "difficulty": "medium"
+              }
+            },
+            {
+              "id": "matrix-l2-3",
+              "slug": "spiral-matrix-ii",
+              "source": {
+                "site": "LeetCode",
+                "title": "Spiral Matrix II",
+                "url": "https://leetcode.com/problems/spiral-matrix-ii/",
+                "difficulty": "medium"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
       "pattern": "hash-map",
       "levels": [
         {

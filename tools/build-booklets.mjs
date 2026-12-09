@@ -89,7 +89,10 @@ async function main() {
     }
     if (conspectuses.length) out.push(...conspectuses, '');
     const ladderLinks = [];
-    for (const pid of new Set(week.problems.flatMap((p) => p.patterns))) {
+    // Patterns of the week's plan problems first, then patterns of this week without plan problems
+    // here (matrix in W0: its plan problem is in W13), so every ladder of the week gets a link.
+    const weekPatterns = [...week.problems.flatMap((p) => p.patterns), ...roadmap.patterns.filter((n) => n.week === week.id).map((n) => n.id)];
+    for (const pid of new Set(weekPatterns)) {
       const node = roadmap.patterns.find((p) => p.id === pid);
       if (node?.week === week.id && ladderReady(pid)) ladderLinks.push(`- [Ступени по желанию: ${node.title}](ladder-${pid}.md)`);
     }

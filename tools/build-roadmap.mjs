@@ -517,6 +517,12 @@ const ladderRows = {
     [L('plus-one', 'Plus One', 'easy'), L('pascals-triangle', "Pascal's Triangle", 'easy'), L('third-maximum-number', 'Third Maximum Number', 'easy'), L('find-all-numbers-disappeared-in-an-array', 'Find All Numbers Disappeared in an Array', 'easy')],
     [L('rotate-array', 'Rotate Array', 'medium'), L('best-time-to-buy-and-sell-stock-ii', 'Best Time to Buy and Sell Stock II', 'medium'), L('find-all-duplicates-in-an-array', 'Find All Duplicates in an Array', 'medium')],
   ],
+  // TASK-004: matrix has no plan problem in W0 (Spiral Matrix is in W13), so its steps start on the first workday.
+  matrix: [
+    [O('grid-basics', 'Grid Basics'), L('matrix-diagonal-sum', 'Matrix Diagonal Sum', 'easy'), L('flipping-an-image', 'Flipping an Image', 'easy')],
+    [L('transpose-matrix', 'Transpose Matrix', 'easy'), L('toeplitz-matrix', 'Toeplitz Matrix', 'easy'), L('reshape-the-matrix', 'Reshape the Matrix', 'easy')],
+    [L('rotate-image', 'Rotate Image', 'medium'), L('set-matrix-zeroes', 'Set Matrix Zeroes', 'medium'), L('spiral-matrix-ii', 'Spiral Matrix II', 'medium')],
+  ],
   'hash-map': [
     [O('most-frequent-word', 'Most Frequent Word'), L('jewels-and-stones', 'Jewels and Stones', 'easy'), L('number-of-good-pairs', 'Number of Good Pairs', 'easy')],
     [L('first-unique-character-in-a-string', 'First Unique Character in a String', 'easy'), L('intersection-of-two-arrays', 'Intersection of Two Arrays', 'easy'), L('isomorphic-strings', 'Isomorphic Strings', 'easy'), L('word-pattern', 'Word Pattern', 'easy')],

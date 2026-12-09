@@ -24,9 +24,12 @@ function editFile(dir: string, rel: string, fn: (text: string) => string) {
 describe('compileAll on the real content', () => {
   const { index, cards, theory } = compileAll(CONTENT);
 
-  it('builds the index, 17 plan cards, 82 ladder cards and 7 theory docs', () => {
-    expect(index.problems).toHaveLength(85 + 82);
-    expect(cards.size).toBe(17 + 82);
+  it('builds the index, 17 plan cards, a card for every ladder step and 7 theory docs', () => {
+    // The ladder grows with every TASK-004 package: count it from the roadmap, not as a literal.
+    const ladder = index.roadmap.ladders.flatMap((l) => l.levels.flatMap((lv) => lv.problems)).length;
+    expect(ladder).toBeGreaterThanOrEqual(91);
+    expect(index.problems).toHaveLength(85 + ladder);
+    expect(cards.size).toBe(17 + ladder);
     expect(theory.size).toBe(7);
     expect(index.theoryIds).toContain('hash-map');
   });

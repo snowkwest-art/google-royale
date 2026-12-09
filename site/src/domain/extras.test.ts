@@ -64,7 +64,7 @@ describe('extrasSchedule (real content)', () => {
     for (const [day, steps] of extrasSchedule.byDay) expect(steps.length, day).toBeLessThanOrEqual(8);
   });
 
-  it('keeps the distribution of the design (TASK-003)', () => {
+  it('keeps the distribution of the design (TASK-003, TASK-004)', () => {
     const shape = Object.fromEntries(
       [...extrasSchedule.byDay].map(([day, steps]) => {
         const counts: Record<string, number> = {};
@@ -74,11 +74,16 @@ describe('extrasSchedule (real content)', () => {
     );
     expect(shape).toMatchInlineSnapshot(`
       {
+        "2026-12-14": {
+          "matrix/L0": 3,
+        },
         "2026-12-15": {
           "big-o/L0": 3,
+          "matrix/L1": 3,
         },
         "2026-12-16": {
           "big-o/L1": 4,
+          "matrix/L2": 3,
         },
         "2026-12-17": {
           "big-o/L2": 3,

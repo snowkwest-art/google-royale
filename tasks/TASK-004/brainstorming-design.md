@@ -83,7 +83,7 @@
 
 | Паттерн | L0 «Разогрев» | L1 «Лёгкие» (easy) | L2 «Вход в medium» |
 |---|---|---|---|
-| matrix (W0) | своё: создать матрицу m×n без общих строк (ловушка `Array(m).fill([])`) и транспонировать её; Matrix Diagonal Sum; Flipping an Image | Transpose Matrix; Toeplitz Matrix; Reshape the Matrix | Rotate Image; Set Matrix Zeroes; Spiral Matrix II |
+| matrix (W0) | своё: «Grid Basics» — построить сетку m×n без общих строк (ловушка `Array(m).fill([])`) и посчитать суммы по строкам и столбцам; Matrix Diagonal Sum; Flipping an Image | Transpose Matrix; Toeplitz Matrix; Reshape the Matrix | Rotate Image; Set Matrix Zeroes; Spiral Matrix II |
 | sliding-window (W5) | своё: суммы всех окон ширины k; Substrings of Size Three with Distinct Characters; Minimum Difference Between Highest and Lowest of K Scores | Minimum Recolors to Get K Consecutive Black Blocks; Find the K-Beauty of a Number; Defuse the Bomb; Longest Even Odd Subarray With Threshold | Max Consecutive Ones III; Minimum Size Subarray Sum; Fruit Into Baskets |
 | intervals (W5) | своё: пересекаются ли два отрезка; Summary Ranges; Teemo Attacking | Determine if Two Events Have Conflict; Points That Intersect With Cars; своё → easy по итогам подбора | Non-overlapping Intervals; Minimum Number of Arrows to Burst Balloons; Interval List Intersections |
 | tree (W6) | своё: дерево из массива и три обхода; Binary Tree Inorder Traversal; Root Equals Sum of Children | Symmetric Tree; Path Sum; Search in a Binary Search Tree; Average of Levels in Binary Tree | Count Good Nodes in Binary Tree; Binary Tree Zigzag Level Order Traversal; Insert into a Binary Search Tree; Path Sum II |

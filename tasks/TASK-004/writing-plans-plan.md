@@ -360,6 +360,8 @@ Expected: `ladder cards built: 9`. Ошибка `check() gives …` — неве
 
 **Step 2:** Run: `npm run build:booklets -w tools` — Expected: появился `content/booklets/ladder-matrix.md`, в `content/booklets/W00.md` добавилась ссылка «Ступени по желанию: Матрицы и симуляция».
 
+> **Сделано по ходу (2026-12-09).** Сборник недели ссылался на ступени только тех паттернов, у которых есть задачи плана в этой неделе, поэтому matrix выпадала. В `tools/build-booklets.mjs` к ним добавлены остальные паттерны недели (после прежних, порядок ссылок у W1–W4 не изменился). Ещё два теста зашивали 82: `site/build/content-core.test.ts` и `site/build/content-plugin.test.ts`; теперь они считают ступени по `roadmap.json`. Документация из Task 4 вошла в коммит matrix.
+
 **Step 3:** Run: `npm test -w site -- src/domain/extras.test.ts` — Expected: PASS (снимок из Task 5 совпал).
 
 **Step 4: Ручная проверка** (`npm run dev`):

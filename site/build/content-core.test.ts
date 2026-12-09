@@ -145,10 +145,13 @@ describe('buildIndex and crossCheck', () => {
     [step.frontmatter.id, step.frontmatter],
   ]));
 
-  it('lists 62 plan, 23 pool and 82 ladder problems', () => {
+  it('lists 62 plan, 23 pool and every ladder step of roadmap.json', () => {
+    // The ladder grows with every TASK-004 package: count it from the roadmap, not as a literal.
+    const steps = roadmap.ladders.flatMap((l) => l.levels.flatMap((lv) => lv.problems));
+    expect(steps.length).toBeGreaterThanOrEqual(91);
     expect(index.filter((p) => p.kind === 'plan')).toHaveLength(62);
     expect(index.filter((p) => p.kind === 'pool')).toHaveLength(23);
-    expect(index.filter((p) => p.kind === 'ladder')).toHaveLength(82);
+    expect(index.filter((p) => p.kind === 'ladder')).toHaveLength(steps.length);
   });
 
   it('puts ladder steps outside the calendar, with their pattern, level and timer', () => {
