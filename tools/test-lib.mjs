@@ -96,6 +96,12 @@ test('generators are deterministic and correct', () => {
   assert.ok(ints.every((x) => x >= -3 && x <= 3) && new Set(ints).size === 7);
 });
 
+test('zip pairs values position by position (intervals, edges)', () => {
+  assert.deepEqual(resolve({ $gen: 'zip', of: [{ $gen: 'range', start: 0, end: 6, step: 2 }, { $gen: 'range', start: 1, end: 7, step: 2 }] }), [[0, 1], [2, 3], [4, 5]]);
+  assert.deepEqual(resolve({ $gen: 'zip', of: [[1, 2, 3], ['a', 'b']] }), [[1, 'a'], [2, 'b']]);
+  assert.deepEqual(resolve({ $gen: 'zip', of: [[], [1]] }), []);
+});
+
 test('repeat as array, cycle', () => {
   assert.deepEqual(resolve({ $gen: 'repeat', value: 'op', count: 3, as: 'array' }), ['op', 'op', 'op']);
   assert.deepEqual(resolve({ $gen: 'cycle', values: [1, -1], n: 5 }), [1, -1, 1, -1, 1]);

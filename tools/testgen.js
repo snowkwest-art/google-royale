@@ -12,6 +12,7 @@
 //   { "$gen": "shuffle", "of": <array|string|generator>, "seed": 3 }
 //   { "$gen": "reverse", "of": <array|string|generator> }
 //   { "$gen": "concat", "parts": [<array|string|generator>, ...] }
+//   { "$gen": "zip", "of": [<array|generator>, ...] }               -> [[a0,b0],[a1,b1],...] (shortest length)
 
 function mulberry32(seed) {
   let a = seed >>> 0;
@@ -67,6 +68,11 @@ const generators = {
     const value = resolve(of);
     if (typeof value === 'string') return [...value].reverse().join('');
     return value.slice().reverse();
+  },
+  zip({ of }) {
+    const columns = of.map(resolve);
+    const n = Math.min(...columns.map((c) => c.length));
+    return Array.from({ length: n }, (_, i) => columns.map((c) => c[i]));
   },
   concat({ parts }) {
     const values = parts.map(resolve);
