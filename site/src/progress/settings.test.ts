@@ -17,7 +17,7 @@ describe('settings store', () => {
     const s = storage(null);
     const store = createSettingsStore(s);
     store.set({ theme: 'dark' });
-    expect(store.getState()).toEqual({ theme: 'dark', sidebarCollapsed: false });
-    expect(JSON.parse(s.data.get(SETTINGS_KEY)!)).toEqual({ theme: 'dark', sidebarCollapsed: false });
+    expect(store.getState()).toEqual({ theme: 'dark', sidebarCollapsed: false, weeksOpen: true });
+    expect(JSON.parse(s.data.get(SETTINGS_KEY)!)).toEqual({ theme: 'dark', sidebarCollapsed: false, weeksOpen: true });
   });
 });

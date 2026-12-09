@@ -1,4 +1,5 @@
-import { act, fireEvent, screen, waitFor } from '@testing-library/react';
+import { act, fireEvent, screen, waitFor, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import { renderApp } from '../test/renderApp';
 
@@ -7,14 +8,34 @@ describe('app shell', () => {
     renderApp('/nope');
     expect(await screen.findByRole('heading', { name: 'Страница не найдена' })).toBeInTheDocument();
     const sections = screen.getByRole('navigation', { name: 'Разделы' });
-    expect(sections).toHaveTextContent('Сегодня');
-    expect(sections).toHaveTextContent('Настройки');
+    expect(within(sections).getAllByRole('link').map((a) => a.getAttribute('aria-label'))).toEqual(
+      ['Сегодня', 'Роадмап', 'Задачи', 'Паттерны'],
+    );
+    expect(screen.getByRole('link', { name: 'Настройки' })).toHaveAttribute('href', '/settings');
   });
 
-  it('lists all 17 weeks in the sidebar tree', async () => {
+  it('marks the current section, weeks included under the roadmap', async () => {
+    renderApp('/weeks/W3');
+    await screen.findByRole('heading', { level: 1, name: /^W3 · / });
+    const sections = screen.getByRole('navigation', { name: 'Разделы' });
+    expect(within(sections).getByRole('link', { name: 'Роадмап' })).toHaveAttribute('aria-current', 'page');
+  });
+
+  it('lists all 17 weeks by phase and folds them away, remembering it', async () => {
     renderApp('/nope');
     const tree = await screen.findByRole('navigation', { name: 'Недели плана' });
-    expect(tree.querySelectorAll('details')).toHaveLength(17);
+    expect(within(tree).getAllByRole('link')).toHaveLength(17);
+    await userEvent.click(within(tree).getByRole('button', { name: 'Все недели', expanded: true }));
+    expect(within(tree).queryAllByRole('link')).toHaveLength(0);
+    expect(localStorage.getItem('gprep.settings')).toContain('"weeksOpen":false');
+  });
+
+  it('goes to a section with g and a letter', async () => {
+    const { router } = renderApp('/nope');
+    await screen.findByRole('heading', { name: 'Страница не найдена' });
+    fireEvent.keyDown(window, { key: 'g' });
+    fireEvent.keyDown(window, { key: 'p' });
+    await waitFor(() => expect(router.state.location.pathname).toBe('/problems'));
   });
 
   it('opens the hotkeys help with ? as a modal dialog and closes it when the dialog closes (Esc)', async () => {

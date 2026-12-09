@@ -12,13 +12,15 @@ describe('WeekPage', () => {
     expect(screen.getByRole('heading', { name: 'Разминка' })).toBeInTheDocument();
     expect(screen.getByText('Не входит в счёт задач плана.')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Хэш-таблицы' })).toHaveAttribute('href', '/patterns/hash-map');
-    expect(screen.getByRole('link', { name: '‹ W0' })).toBeInTheDocument();
+    const neighbours = screen.getByRole('navigation', { name: 'Соседние страницы' });
+    expect(within(neighbours).getByRole('link', { name: /^W0/ })).toHaveAttribute('rel', 'prev');
+    expect(within(neighbours).getByRole('link', { name: /^W2/ })).toHaveAttribute('rel', 'next');
   });
 
   it('shows day rules for a resolve-only week', async () => {
     renderApp('/weeks/W15');
     expect(await screen.findByText(/смешанный прогон/)).toBeInTheDocument();
-    expect(screen.getByText('Пн')).toBeInTheDocument();
+    expect(within(screen.getByRole('main')).getByText('Пн')).toBeInTheDocument();
   });
 
   it('says so for an unknown week', async () => {

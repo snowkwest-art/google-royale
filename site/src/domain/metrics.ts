@@ -10,6 +10,18 @@ export function tally(items: ProblemIndexItem[], statusOf: (id: string) => Statu
   return { done: items.filter((p) => statusOf(p.id) !== 'todo').length, total: items.length };
 }
 
+export interface StatusCounts { clean: number; hint: number; unsolved: number; total: number }
+
+/** How many items have each outcome as their current status (todo is the rest of total). */
+export function countByStatus(items: ProblemIndexItem[], statusOf: (id: string) => Status): StatusCounts {
+  const out: StatusCounts = { clean: 0, hint: 0, unsolved: 0, total: items.length };
+  for (const p of items) {
+    const s = statusOf(p.id);
+    if (s !== 'todo') out[s]++;
+  }
+  return out;
+}
+
 /** Plan problems grouped by a key (week id or phase), with how many have at least one attempt. */
 export function tallyBy(
   items: ProblemIndexItem[],

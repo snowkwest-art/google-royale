@@ -8,7 +8,7 @@ export function RouteError() {
   const stale = isChunkLoadError(error);
   return (
     <section className="page" role="alert">
-      <h1>{stale ? 'Сайт обновился или нет сети' : 'Что-то пошло не так'}</h1>
+      <h1 className="t-h1">{stale ? 'Сайт обновился или нет сети' : 'Что-то пошло не так'}</h1>
       <p>
         {stale
           ? 'Часть страницы не загрузилась. Перезагрузите страницу: отметки сохранены в браузере.'

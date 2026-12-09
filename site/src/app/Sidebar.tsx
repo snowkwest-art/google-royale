@@ -1,85 +1,193 @@
-import { NavLink } from 'react-router';
-import { planProblems, roadmap, weekById } from '../content';
-import { positionOf } from '../domain/calendar';
-import { tally } from '../domain/metrics';
-import { problemsOfWeek } from '../domain/selectors';
+import { Link, NavLink, useLocation } from 'react-router';
+import { planProblems, problemById, roadmap, weekById } from '../content';
+import { dayKey, weekDays } from '../domain/calendar';
+import { countByStatus, tally } from '../domain/metrics';
+import { problemsOn, problemsOfWeek } from '../domain/selectors';
+import { dayLine, focusWeekId, routeModel } from '../features/roadmap/routeModel';
 import { statusOf } from '../progress/schema';
 import { settingsStore, useSettings } from '../progress/settings';
 import { useProgress } from '../progress/store';
-import { StatusDot } from '../ui/Badges';
+import { Kbd, StatusDot, StatusMeter } from '../ui/Badges';
 import { useToday } from '../ui/hooks';
+import { Icon, type IconName } from '../ui/Icon';
+import { DAY_LABEL } from '../ui/labels';
+import { MiniRoute } from '../ui/Route';
 
-const NAV = [
-  { to: '/', label: 'Сегодня', icon: '◎' },
-  { to: '/roadmap', label: 'Роадмап', icon: '☰' },
-  { to: '/problems', label: 'Задачи', icon: '≡' },
-  { to: '/patterns', label: 'Паттерны', icon: '⬡' },
-  { to: '/settings', label: 'Настройки', icon: '⚙' },
+const NAV: { to: string; label: string; icon: IconName; keys: string }[] = [
+  { to: '/', label: 'Сегодня', icon: 'today', keys: 'g t' },
+  { to: '/roadmap', label: 'Роадмап', icon: 'roadmap', keys: 'g r' },
+  { to: '/problems', label: 'Задачи', icon: 'problems', keys: 'g p' },
+  { to: '/patterns', label: 'Паттерны', icon: 'patterns', keys: 'g m' },
 ];
 
-/** FR-006: sections + tree "phase -> week -> problems" with statuses; the current week is open. */
-export function Sidebar() {
+/** The section a path belongs to (TASK-002, navigation rule 2): weeks and checkpoints live under the roadmap. */
+function sectionOf(pathname: string): string {
+  if (pathname === '/') return '/';
+  if (/^\/(roadmap|weeks|checkpoints)/.test(pathname)) return '/roadmap';
+  if (pathname.startsWith('/problems')) return '/problems';
+  if (pathname.startsWith('/patterns')) return '/patterns';
+  return '';
+}
+
+/** The week the open page belongs to, for the context highlight in "All weeks". */
+function contextWeek(pathname: string): string | null {
+  const week = /^\/weeks\/([^/]+)/.exec(pathname)?.[1];
+  if (week) return week;
+  const problem = /^\/problems\/([^/]+)/.exec(pathname)?.[1];
+  return (problem && problemById.get(problem)?.week) || null;
+}
+
+/**
+ * FR-006 + TASK-002 (A-01): mini route and day line, four sections, this week by day,
+ * all weeks one line each, progress and settings at the bottom.
+ */
+export function Sidebar({ onHelp }: { onHelp: () => void }) {
   const progress = useProgress();
-  const { sidebarCollapsed: collapsed } = useSettings();
-  const pos = positionOf(roadmap, useToday());
-  const currentWeek = pos.kind === 'break' ? pos.next.id : pos.kind === 'after' ? pos.last.id : pos.week.id;
+  const { sidebarCollapsed: collapsed, weeksOpen } = useSettings();
+  const { pathname } = useLocation();
+  const today = useToday();
   const status = (id: string) => statusOf(progress, id);
-  const total = tally(planProblems, status);
+  const route = routeModel(today, status);
+  const focusId = focusWeekId(today);
+  const focus = weekById.get(focusId)!;
+  const ctxWeek = contextWeek(pathname);
+  const openProblem = /^\/problems\/([^/]+)/.exec(pathname)?.[1];
+  const section = sectionOf(pathname);
+  const counts = countByStatus(planProblems, status);
+  const done = counts.clean + counts.hint + counts.unsolved;
+  const focusTally = tally(problemsOfWeek(planProblems, focusId), status);
 
   return (
-    <aside className="sidebar">
-      <div className="sidebar__top">
-        <span className="brand">L5 prep</span>
-        <button
-          type="button"
-          className="icon-btn"
-          aria-label={collapsed ? 'Развернуть панель' : 'Свернуть панель'}
-          aria-expanded={!collapsed}
-          onClick={() => settingsStore.set({ sidebarCollapsed: !collapsed })}
-        >
-          {collapsed ? '»' : '«'}
-        </button>
+    <aside className="sidebar" aria-label="Боковая панель">
+      <div className="sidebar__head">
+        <div className="sidebar__brand">
+          <span className="brand">L5<span className="brand__sub">журнал</span></span>
+          <button
+            type="button"
+            className="icon-btn"
+            aria-label={collapsed ? 'Развернуть панель' : 'Свернуть панель'}
+            aria-expanded={!collapsed}
+            onClick={() => settingsStore.set({ sidebarCollapsed: !collapsed })}
+          >
+            <Icon name={collapsed ? 'expand' : 'collapse'} />
+          </button>
+        </div>
+        <MiniRoute stations={route.stations} />
+        <p className="sidebar__day t-label">{dayLine(today)} · {focusId}</p>
       </div>
+
       <nav aria-label="Разделы">
         <ul className="nav">
           {NAV.map((n) => (
             <li key={n.to}>
-              <NavLink to={n.to} end={n.to === '/'} title={n.label}>
-                <span aria-hidden="true" className="nav__icon">{n.icon}</span>
+              <Link
+                to={n.to}
+                title={n.label}
+                aria-label={n.label}
+                aria-keyshortcuts={n.keys}
+                aria-current={section === n.to ? 'page' : undefined}
+                className={section === n.to ? 'is-active' : undefined}
+              >
+                <Icon name={n.icon} />
                 <span className="nav__label">{n.label}</span>
-              </NavLink>
+                <span className="nav__keys"><Kbd>{n.keys}</Kbd></span>
+              </Link>
             </li>
           ))}
         </ul>
       </nav>
-      <nav aria-label="Недели плана" className="tree">
-        {roadmap.phases.map((phase) => (
-          <section key={phase.id}>
-            <h2 className="tree__phase">{phase.title}</h2>
-            {phase.weeks.map((weekId) => {
-              const week = weekById.get(weekId)!;
-              return (
-                <details key={weekId} open={weekId === currentWeek}>
-                  <summary>
-                    <NavLink to={`/weeks/${weekId}`}>{weekId} · {week.topic}</NavLink>
-                  </summary>
-                  <ul>
-                    {problemsOfWeek(planProblems, weekId).map((p) => (
-                      <li key={p.id}>
-                        <StatusDot status={status(p.id)} />
-                        <NavLink to={`/problems/${p.id}`}>{p.title ?? p.source.title}</NavLink>
-                      </li>
-                    ))}
-                  </ul>
-                </details>
-              );
+
+      <nav aria-label="Эта неделя" className="sb-block sb-week">
+        <h2 className="sb-block__head t-label">
+          <NavLink to={`/weeks/${focusId}`}>Эта неделя · {focusId}</NavLink>
+          <span>{focusTally.done}/{focusTally.total}</span>
+        </h2>
+        {focus.mode === 'resolve-only' ? (
+          <p className="sb-note">Только перерешивание: правила дней — на странице недели.</p>
+        ) : (
+          <ul>
+            {weekDays(roadmap, focus).map((d) => {
+              const key = dayKey(d.date);
+              const items = problemsOn(planProblems, d.date);
+              const isToday = d.date === today;
+              const cls = `dayrow${isToday ? ' is-today' : ''}${d.holiday || !items.length ? ' is-off' : ''}`;
+              if (d.holiday || !items.length) {
+                return (
+                  <li key={d.date} className={cls} aria-current={isToday ? 'date' : undefined}>
+                    <span className="dayrow__d">{key ? DAY_LABEL[key] : ''}</span>
+                    <span />
+                    <span className="dayrow__t">{d.holiday ? 'праздник' : 'без новых задач'}</span>
+                  </li>
+                );
+              }
+              return items.map((p, i) => (
+                <li key={p.id} className={cls} aria-current={isToday ? 'date' : undefined}>
+                  <span className="dayrow__d">{i === 0 && key ? DAY_LABEL[key] : ''}</span>
+                  <StatusDot status={status(p.id)} />
+                  <NavLink
+                    to={`/problems/${p.id}`}
+                    className={openProblem === p.id ? 'dayrow__t is-open' : 'dayrow__t'}
+                    title={p.title ?? p.source.title}
+                  >
+                    {p.title ?? p.source.title}
+                  </NavLink>
+                </li>
+              ));
             })}
+          </ul>
+        )}
+      </nav>
+
+      <nav aria-label="Недели плана" className="sb-block sb-weeks">
+        <h2 className="sb-block__head t-label">
+          <button
+            type="button"
+            className="sb-toggle"
+            aria-expanded={weeksOpen}
+            onClick={() => settingsStore.set({ weeksOpen: !weeksOpen })}
+          >
+            Все недели
+            <Icon name="chevron" className={weeksOpen ? 'is-open' : undefined} />
+          </button>
+        </h2>
+        {weeksOpen && roadmap.phases.map((phase) => (
+          <section key={phase.id} aria-label={`Фаза ${phase.id} · ${phase.title}`}>
+            <h3 className="sb-phase t-label">{phase.id} · {phase.title}</h3>
+            <ul>
+              {phase.weeks.map((weekId) => {
+                const week = weekById.get(weekId)!;
+                const t = tally(problemsOfWeek(planProblems, weekId), status);
+                const cls = `weekrow${weekId === focusId ? ' is-now' : ''}${weekId === ctxWeek ? ' is-context' : ''}`;
+                return (
+                  <li key={weekId}>
+                    <NavLink to={`/weeks/${weekId}`} className={cls} title={`${weekId} · ${week.topic}`}>
+                      <span className="weekrow__w">{weekId}</span>
+                      <span className="weekrow__t">{week.topic}</span>
+                      <span className="weekrow__n">{week.mode === 'resolve-only' ? '↺' : `${t.done}/${t.total}`}</span>
+                    </NavLink>
+                  </li>
+                );
+              })}
+            </ul>
           </section>
         ))}
       </nav>
-      <p className="sidebar__progress" title="Задач плана с попыткой">
-        {total.done} / {total.total}
-      </p>
+
+      <div className="sidebar__foot">
+        <p className="sidebar__progress" title="Задач плана с попыткой">
+          <span>Прогресс плана</span>
+          <span className="mono">{done}/{counts.total}</span>
+        </p>
+        <StatusMeter counts={counts} label="Прогресс плана" />
+        <div className="sidebar__links">
+          <NavLink to="/settings" className="sidebar__settings" title="Настройки" aria-label="Настройки">
+            <Icon name="settings" /><span className="nav__label">Настройки</span>
+          </NavLink>
+          <button type="button" className="sidebar__help" onClick={onHelp} aria-keyshortcuts="?" aria-label="Горячие клавиши">
+            <Kbd>?</Kbd><span className="nav__label">клавиши</span>
+          </button>
+        </div>
+      </div>
     </aside>
   );
 }

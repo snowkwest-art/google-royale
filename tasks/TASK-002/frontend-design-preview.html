@@ -1,0 +1,666 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=1440" />
+<title>«Полевой журнал» — превью дизайн-системы L5 prep (TASK-002)</title>
+<!-- Только для превью. На сайте шрифты самохостятся через @fontsource (CSP: default-src 'self'). -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Source+Serif+4:opsz,wght@8..60,600&display=swap&subset=cyrillic" rel="stylesheet" />
+<style>
+/* =====================================================================
+   TOKENS — канон для site/src/styles/tokens.css
+   ===================================================================== */
+:root {
+  /* бумага и чернила */
+  --paper: #F4F1E8;          /* фон страницы */
+  --paper-raised: #FBFAF5;   /* карточки, панели, сайдбар */
+  --paper-sunken: #EAE5D8;   /* код, колодцы, трек прогресса */
+  --ink: #1C1B18;            /* основной текст */
+  --ink-2: #55524A;          /* вторичный текст */
+  --ink-3: #65615A;          /* мета, подписи (AA на всех трёх фонах) */
+  --rule: #D8D2C4;           /* линейки, рамки карточек */
+  --rule-strong: #827C6D;    /* рамки контролов (≥3:1) */
+  /* инструменты */
+  --pen: #2A44A0;            /* синяя ручка: ссылки, фокус, выбранное */
+  --pen-wash: #E3E7F4;       /* фон выбранного фильтра */
+  --marker: #FFE14D;         /* жёлтый маркер: «здесь и сейчас» */
+  --marker-ink: #1C1B18;
+  /* статусы: форма + цвет */
+  --st-clean: #1B6E40;
+  --st-hint: #875600;
+  --st-unsolved: #B2301D;
+  --st-todo: #65615A;
+  --danger: #B2301D;
+  /* тинты фаз (только фоны) */
+  --phase-1: #E8DFC8; --phase-2: #D9E3D2; --phase-3: #D6DCE7; --phase-4: #EBD7CC;
+  /* типографика */
+  --font-display: 'Source Serif 4', 'Source Serif Pro', Georgia, serif;
+  --font-ui: 'Golos Text', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Cascadia Code', Consolas, monospace;
+  /* ритм */
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 20px; --s-6: 24px; --s-8: 32px; --s-10: 40px; --s-12: 48px; --s-16: 64px;
+  --r-xs: 3px; --r-sm: 6px; --r-md: 10px; --r-pill: 999px;
+  --shadow-pop: 0 1px 0 var(--rule), 0 12px 32px rgb(28 27 24 / .14);
+  --ease-out: cubic-bezier(.2,.7,.2,1);
+  --t-fast: 120ms; --t-base: 200ms; --t-slow: 420ms;
+  --sidebar-w: 272px; --rail-w: 300px; --prose: 68ch; --bar-h: 52px;
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  color-scheme: light;
+}
+:root[data-theme='dark'] {
+  --paper: #161512; --paper-raised: #1F1E1A; --paper-sunken: #0F0E0C;
+  --ink: #ECE7DA; --ink-2: #B5AFA1; --ink-3: #958F81;
+  --rule: #36332C; --rule-strong: #6F6A5E;
+  --pen: #93AAFF; --pen-wash: #232A44;
+  --marker: #E6C93B; --marker-ink: #161512;
+  --st-clean: #5DC98B; --st-hint: #E2AA3D; --st-unsolved: #FF7C66; --st-todo: #958F81; --danger: #FF7C66;
+  --phase-1: #2B271C; --phase-2: #1F2A21; --phase-3: #1F2532; --phase-4: #2F221D;
+  --shadow-pop: 0 1px 0 var(--rule), 0 12px 32px rgb(0 0 0 / .5);
+  color-scheme: dark;
+}
+
+/* ===================================================================== base */
+* { box-sizing: border-box; }
+html { background: var(--paper) var(--grain); color: var(--ink); font: 400 15px/22px var(--font-ui); -webkit-font-smoothing: antialiased; }
+body { margin: 0; min-width: 1024px; }
+a { color: var(--pen); text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--pen); outline-offset: 2px; border-radius: 2px; }
+.mono { font-family: var(--font-mono); }
+.t-label { font: 500 11px/16px var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
+.t-id { font: 500 13px/18px var(--font-mono); color: var(--ink-2); }
+.t-h1 { font: 600 34px/40px var(--font-display); letter-spacing: -.01em; margin: 0; }
+.t-h2 { font: 600 22px/28px var(--font-display); margin: 0; }
+.t-h3 { font: 600 16px/22px var(--font-ui); margin: 0; }
+.t-small { font-size: 13px; line-height: 18px; }
+.muted { color: var(--ink-2); }
+.meta { color: var(--ink-3); }
+.mark { background: linear-gradient(transparent 12%, var(--marker) 12%, var(--marker) 88%, transparent 88%); color: var(--marker-ink); padding: 0 .2em; border-radius: 2px; }
+kbd { font: 500 11px/16px var(--font-mono); padding: 0 5px; border: 1px solid var(--rule-strong); border-bottom-width: 2px; border-radius: var(--r-xs); color: var(--ink-2); background: var(--paper-raised); }
+
+/* ===================================================================== shell */
+.shell { display: grid; grid-template-columns: var(--sidebar-w) minmax(0,1fr); min-height: 900px; border-bottom: 1px solid var(--rule); }
+.sb { background: var(--paper-raised); border-right: 1px solid var(--rule); display: flex; flex-direction: column; padding: var(--s-4) var(--s-3); gap: var(--s-5); }
+.sb__brand { display: flex; align-items: baseline; justify-content: space-between; padding: 0 var(--s-2); }
+.sb__logo { font: 600 19px/24px var(--font-display); }
+.sb__logo span { font: 500 11px var(--font-mono); color: var(--ink-3); letter-spacing: .06em; margin-left: 6px; }
+.miniroute { display: grid; grid-template-columns: repeat(17, 1fr); gap: 2px; padding: 0 var(--s-2); margin-top: var(--s-2); }
+.miniroute i { height: 6px; border-radius: 1px; background: var(--paper-sunken); position: relative; }
+.miniroute i.done { background: var(--ink-3); }
+.miniroute i.part { background: linear-gradient(90deg, var(--ink-3) 33%, var(--paper-sunken) 33%); }
+.miniroute i.now { outline: 2px solid var(--marker); outline-offset: 1px; }
+.miniroute i.kt::after { content: ''; position: absolute; left: 50%; top: -5px; width: 5px; height: 5px; background: var(--ink); transform: translateX(-50%) rotate(45deg); }
+.sb__day { padding: 0 var(--s-2); margin-top: 6px; }
+.nav { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.nav a { display: flex; align-items: center; gap: 10px; padding: 7px var(--s-2); border-radius: var(--r-sm); color: var(--ink); font-weight: 500; }
+.nav a:hover { background: var(--paper-sunken); text-decoration: none; }
+.nav a[aria-current] { background: var(--ink); color: var(--paper); }
+.nav a[aria-current] svg { stroke: var(--paper); }
+.nav svg { width: 18px; height: 18px; fill: none; stroke: var(--ink-2); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.nav .kbdhint { margin-left: auto; opacity: 0; }
+.nav a:hover .kbdhint { opacity: 1; }
+.sb__block { display: grid; gap: 4px; }
+.sb__block h2 { padding: 0 var(--s-2); margin: 0 0 4px; display: flex; justify-content: space-between; }
+.dayrow { display: grid; grid-template-columns: 26px 14px minmax(0,1fr); align-items: center; gap: 6px; padding: 4px var(--s-2); border-radius: var(--r-sm); font-size: 13px; color: var(--ink); }
+.dayrow .d { font: 500 11px var(--font-mono); color: var(--ink-3); }
+.dayrow .t { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dayrow.is-today { background: var(--marker); color: var(--marker-ink); }
+.dayrow.is-today .d { color: var(--marker-ink); }
+.dayrow.is-off { color: var(--ink-3); font-style: italic; }
+.weekrow { display: grid; grid-template-columns: 34px minmax(0,1fr) 30px; gap: 6px; padding: 3px var(--s-2); font-size: 13px; border-radius: var(--r-sm); color: var(--ink); align-items: center; }
+.weekrow .w { font: 500 12px var(--font-mono); color: var(--ink-2); }
+.weekrow .t { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.weekrow .n { font: 500 11px var(--font-mono); color: var(--ink-3); text-align: right; }
+.weekrow.is-now { box-shadow: inset 3px 0 0 var(--marker); }
+.phasehead { padding: var(--s-2) var(--s-2) 2px; }
+.sb__foot { margin-top: auto; border-top: 1px solid var(--rule); padding: var(--s-3) var(--s-2) 0; display: grid; gap: var(--s-2); }
+.sb__foot .row { display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: var(--ink-2); }
+
+.main { padding: 0 var(--s-10) var(--s-16); min-width: 0; }
+.ctxbar { height: var(--bar-h); display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--rule); margin: 0 calc(-1 * var(--s-10)) var(--s-8); padding: 0 var(--s-10); position: sticky; top: 0; background: color-mix(in srgb, var(--paper) 92%, transparent); backdrop-filter: blur(6px); z-index: 20; }
+.crumbs { display: flex; gap: 8px; font-size: 13px; color: var(--ink-3); }
+.crumbs a { color: var(--ink-2); }
+.crumbs span + span::before { content: '/'; margin-right: 8px; color: var(--rule-strong); }
+.pn { display: flex; gap: var(--s-2); }
+.pn a { display: inline-flex; align-items: center; gap: 8px; padding: 5px 10px; border: 1px solid var(--rule); border-radius: var(--r-sm); font-size: 13px; color: var(--ink); background: var(--paper-raised); max-width: 260px; }
+.pn a:hover { border-color: var(--rule-strong); text-decoration: none; }
+.pn .t-id { white-space: nowrap; }
+.pn .ttl { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* ===================================================================== components */
+.btn { font: 500 14px/20px var(--font-ui); white-space: nowrap; display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px; border-radius: var(--r-sm); border: 1px solid var(--rule-strong); background: var(--paper-raised); color: var(--ink); cursor: pointer; transition: background var(--t-fast), border-color var(--t-fast), transform var(--t-fast); }
+.btn:hover { background: var(--paper-sunken); }
+.btn:active { transform: translateY(1px); }
+.btn--primary { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.btn--primary:hover { background: var(--ink-2); border-color: var(--ink-2); }
+.btn--ghost { border-color: transparent; background: transparent; color: var(--pen); padding: 0 8px; }
+.btn--ghost:hover { background: var(--pen-wash); }
+.btn--danger { color: var(--danger); border-color: var(--danger); }
+.btn--sm { height: 28px; padding: 0 10px; font-size: 13px; }
+.btn kbd { margin-left: 2px; }
+.btn--primary kbd { background: transparent; color: var(--paper); border-color: color-mix(in srgb, var(--paper) 50%, transparent); }
+.btn[disabled] { opacity: .45; cursor: not-allowed; }
+
+.card { background: var(--paper-raised); border: 1px solid var(--rule); border-radius: var(--r-md); padding: var(--s-5); }
+.card__head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: var(--s-3); }
+.sec { display: flex; align-items: center; gap: var(--s-3); margin: var(--s-10) 0 var(--s-4); }
+.sec::after { content: ''; flex: 1; border-top: 1px solid var(--rule); }
+
+/* StatusMark: форма кодирует статус (WCAG 1.4.1) */
+.sm { width: 14px; height: 14px; flex: none; display: inline-grid; place-items: center; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--st-todo); vertical-align: -2px; }
+.sm svg { width: 10px; height: 10px; stroke: var(--paper-raised); stroke-width: 2.4; fill: none; stroke-linecap: round; }
+.sm--clean { background: var(--st-clean); box-shadow: none; }
+.sm--hint { background: linear-gradient(90deg, var(--st-hint) 50%, transparent 50%); box-shadow: inset 0 0 0 1.5px var(--st-hint); }
+.sm--unsolved { background: var(--st-unsolved); box-shadow: none; border-radius: 3px; }
+.dayrow.is-today .sm--todo { box-shadow: inset 0 0 0 1.5px var(--marker-ink); }
+
+.tag { display: inline-flex; align-items: center; gap: 4px; font: 500 12px/18px var(--font-ui); padding: 0 7px; border-radius: var(--r-xs); background: var(--paper-sunken); color: var(--ink-2); white-space: nowrap; }
+.tag svg { width: 12px; height: 12px; stroke: currentColor; fill: none; stroke-width: 1.8; }
+.diff { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--ink-2); white-space: nowrap; }
+.diff i { display: inline-flex; gap: 2px; align-items: flex-end; }
+.diff b { width: 3px; background: var(--rule-strong); border-radius: 1px; }
+.diff b:nth-child(1) { height: 5px; } .diff b:nth-child(2) { height: 8px; } .diff b:nth-child(3) { height: 11px; }
+.diff--easy b:nth-child(1), .diff--medium b:nth-child(-n+2), .diff--hard b { background: var(--ink); }
+.chip { font: 500 13px/20px var(--font-ui); display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: var(--r-pill); border: 1px solid var(--rule); background: var(--paper-raised); color: var(--ink); cursor: pointer; }
+.chip:hover { border-color: var(--rule-strong); text-decoration: none; }
+.chip[aria-pressed='true'] { background: var(--pen-wash); border-color: var(--pen); color: var(--pen); }
+.chip .x { font-size: 15px; line-height: 1; color: var(--ink-3); }
+.chip--pattern::before { content: ''; width: 6px; height: 6px; border-radius: 1px; background: var(--ink-2); transform: rotate(45deg); }
+
+.seg { justify-self: start; display: inline-flex; border: 1px solid var(--rule-strong); border-radius: var(--r-sm); padding: 2px; gap: 2px; background: var(--paper-raised); }
+.seg button { font: 500 13px/20px var(--font-ui); border: 0; background: none; color: var(--ink-2); padding: 4px 12px; border-radius: 4px; cursor: pointer; display: inline-flex; gap: 6px; align-items: center; }
+.seg button[aria-pressed='true'] { background: var(--ink); color: var(--paper); }
+.seg .n { font: 500 11px var(--font-mono); opacity: .7; }
+
+.meter { display: flex; height: 8px; border-radius: 2px; overflow: hidden; background: var(--paper-sunken); }
+.meter span { display: block; }
+.meter .c { background: var(--st-clean); } .meter .h { background: repeating-linear-gradient(135deg, var(--st-hint) 0 3px, color-mix(in srgb, var(--st-hint) 55%, transparent) 3px 6px); } .meter .u { background: var(--st-unsolved); }
+
+/* ===================================================================== Route — запоминающийся элемент */
+.route { position: relative; padding: 34px 0 8px; margin-top: var(--s-6); }
+.route__phases { display: grid; grid-template-columns: 5fr 6fr 4fr 2fr; gap: 6px; margin-bottom: 8px; }
+.route__phase { border-top: 3px solid var(--rule-strong); padding-top: 6px; }
+.route__phase.p1 { border-color: color-mix(in srgb, var(--ink) 80%, transparent); }
+.route__track { display: grid; grid-template-columns: repeat(17, 1fr); gap: 6px; position: relative; }
+.st { position: relative; height: 54px; border-radius: var(--r-sm); background: var(--paper-raised); border: 1px solid var(--rule); display: flex; flex-direction: column; justify-content: space-between; padding: 5px 6px; overflow: hidden; color: var(--ink); }
+.st:hover { border-color: var(--rule-strong); text-decoration: none; }
+.st .w { font: 600 12px var(--font-mono); position: relative; z-index: 1; }
+.st .n { font: 500 10px var(--font-mono); color: var(--ink-3); position: relative; z-index: 1; }
+.st .fill { position: absolute; left: 0; right: 0; bottom: 0; background: var(--paper-sunken); }
+.st.p1 .fill { background: var(--phase-1); } .st.p2 .fill { background: var(--phase-2); } .st.p3 .fill { background: var(--phase-3); } .st.p4 .fill { background: var(--phase-4); }
+.st.is-now { border: 2px solid var(--ink); }
+.st.kt::after { content: ''; position: absolute; right: 6px; top: 7px; width: 7px; height: 7px; background: var(--ink); transform: rotate(45deg); }
+.route__pin { position: absolute; top: 0; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.route__pin b { font: 500 11px/16px var(--font-mono); background: var(--marker); color: var(--marker-ink); padding: 1px 6px; border-radius: 2px; white-space: nowrap; letter-spacing: .04em; }
+.route__pin i { width: 2px; height: 12px; background: var(--ink); }
+@media (prefers-reduced-motion: no-preference) {
+  .route__pin { animation: pin var(--t-slow) var(--ease-out) both 200ms; }
+  .mark--draw { background-size: 0% 100%; background-repeat: no-repeat; background-image: linear-gradient(var(--marker), var(--marker)); animation: draw 520ms var(--ease-out) forwards 300ms; }
+}
+@keyframes pin { from { opacity: 0; transform: translate(-50%, -6px); } }
+@keyframes draw { to { background-size: 100% 100%; } }
+
+/* ===================================================================== Today */
+.today { display: grid; grid-template-columns: minmax(0,1fr) 340px; gap: var(--s-6); align-items: start; }
+.hero { padding: var(--s-6); }
+.hero__task { display: grid; grid-template-columns: 1fr auto; gap: var(--s-4); align-items: center; padding: var(--s-4) 0; border-top: 1px solid var(--rule); }
+.hero__task:first-of-type { border-top: 0; }
+.hero__title { font: 600 24px/30px var(--font-display); color: var(--ink); }
+.hero__meta { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; margin-top: 6px; font-size: 13px; color: var(--ink-2); }
+.dot-sep::before { content: '·'; margin-right: 12px; color: var(--rule-strong); }
+.weekstrip { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+.wd { border: 1px solid var(--rule); border-radius: var(--r-sm); padding: 8px 10px; min-height: 84px; display: flex; flex-direction: column; gap: 6px; background: var(--paper-raised); }
+.wd.is-today { border: 2px solid var(--ink); }
+.wd.is-off { background: repeating-linear-gradient(135deg, transparent 0 6px, var(--paper-sunken) 6px 7px); }
+.wd__h { display: flex; justify-content: space-between; font: 500 11px var(--font-mono); color: var(--ink-3); text-transform: uppercase; letter-spacing: .06em; }
+.wd a { display: flex; align-items: center; gap: 6px; font: 500 12px var(--font-mono); color: var(--ink); }
+.countdown { display: flex; align-items: baseline; gap: 8px; }
+.countdown b { font: 600 44px/44px var(--font-display); }
+.list { list-style: none; margin: 0; padding: 0; }
+.list li { display: flex; align-items: center; gap: 10px; padding: 7px 0; border-top: 1px solid var(--rule); font-size: 14px; }
+.list li:first-child { border-top: 0; }
+.list .grow { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ladder { display: flex; gap: 4px; }
+.ladder i { width: 18px; height: 6px; border-radius: 1px; background: var(--paper-sunken); box-shadow: inset 0 0 0 1px var(--rule-strong); }
+.ladder i.on { background: var(--ink); box-shadow: none; }
+
+/* ===================================================================== Problem */
+.problem { display: grid; grid-template-columns: minmax(0, var(--prose)) var(--rail-w); gap: var(--s-10); align-items: start; }
+.prose { font-size: 16px; line-height: 26px; }
+.prose p { margin: 0 0 14px; }
+.prose code, .sig code { font: 400 13.5px/20px var(--font-mono); background: var(--paper-sunken); padding: 1px 5px; border-radius: var(--r-xs); }
+.sig { background: var(--paper-sunken); border-radius: var(--r-sm); padding: 10px 14px; font: 400 13.5px/20px var(--font-mono); margin: var(--s-5) 0 0; border-left: 0; }
+.h-sec { font: 600 22px/28px var(--font-display); margin: var(--s-10) 0 var(--s-3); display: flex; align-items: baseline; gap: var(--s-3); }
+.h-sec .t-label { font-family: var(--font-mono); }
+.hints { display: grid; gap: 10px; }
+.hint { border: 1px solid var(--rule); border-radius: var(--r-md); background: var(--paper-raised); padding: 14px 16px; }
+.hint__h { display: flex; gap: 10px; align-items: center; margin-bottom: 6px; }
+.hint__n { font: 700 11px var(--font-mono); width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: var(--ink); color: var(--paper); }
+.pips { display: inline-flex; gap: 4px; }
+.pips i { width: 8px; height: 8px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--ink-2); }
+.pips i.on { background: var(--ink); box-shadow: none; }
+.lock { position: relative; border: 1px dashed var(--rule-strong); border-radius: var(--r-md); padding: var(--s-6); background: repeating-linear-gradient(135deg, transparent 0 10px, color-mix(in srgb, var(--paper-sunken) 70%, transparent) 10px 11px); display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); }
+.rail { position: sticky; top: calc(var(--bar-h) + var(--s-4)); max-height: calc(100vh - var(--bar-h) - var(--s-8)); overflow: auto; display: grid; gap: var(--s-4); }
+.timer { display: grid; gap: 10px; }
+.timer__face { font: 500 46px/48px var(--font-mono); font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+.timer__line { height: 3px; background: var(--paper-sunken); border-radius: 2px; overflow: hidden; }
+.timer__line span { display: block; height: 100%; background: var(--ink); width: 38%; }
+.outcome { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.oc { font: 500 13px/18px var(--font-ui); display: grid; justify-items: center; gap: 6px; padding: 10px 4px; border-radius: var(--r-sm); border: 1px solid var(--rule-strong); background: var(--paper-raised); color: var(--ink); cursor: pointer; }
+.oc .sm { width: 16px; height: 16px; }
+.oc[aria-pressed='true'].oc--clean { border: 2px solid var(--st-clean); color: var(--st-clean); background: color-mix(in srgb, var(--st-clean) 9%, var(--paper-raised)); }
+.oc[aria-pressed='true'].oc--hint { border: 2px solid var(--st-hint); color: var(--st-hint); background: color-mix(in srgb, var(--st-hint) 9%, var(--paper-raised)); }
+.oc[aria-pressed='true'].oc--unsolved { border: 2px solid var(--st-unsolved); color: var(--st-unsolved); background: color-mix(in srgb, var(--st-unsolved) 9%, var(--paper-raised)); }
+.oc[disabled] { opacity: .45; cursor: not-allowed; }
+.toc { list-style: none; margin: 0; padding: 0; display: grid; }
+.toc li { display: flex; justify-content: space-between; align-items: center; padding: 4px 0 4px 12px; border-left: 2px solid var(--rule); font-size: 13px; color: var(--ink-2); }
+.toc li.on { border-color: var(--ink); color: var(--ink); font-weight: 600; }
+.toc .meta { font: 500 11px var(--font-mono); }
+textarea { font: inherit; width: 100%; border: 1px solid var(--rule-strong); border-radius: var(--r-sm); background: var(--paper); color: var(--ink); padding: 8px 10px; resize: vertical; }
+
+/* ===================================================================== Problems list */
+.toolbar { display: grid; gap: var(--s-3); margin-bottom: var(--s-4); }
+.toolbar__row { display: flex; gap: var(--s-2); align-items: center; flex-wrap: wrap; }
+.search { display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 10px; border: 1px solid var(--rule-strong); border-radius: var(--r-sm); background: var(--paper-raised); width: 380px; }
+.search input { border: 0; outline: 0; background: none; font: inherit; color: var(--ink); flex: 1; }
+.search svg { width: 16px; height: 16px; stroke: var(--ink-3); fill: none; stroke-width: 1.8; }
+.fbtn { font: 500 13px/20px var(--font-ui); display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 10px; border-radius: var(--r-sm); border: 1px solid var(--rule); background: var(--paper-raised); color: var(--ink); cursor: pointer; }
+.fbtn .count { font: 600 11px var(--font-mono); background: var(--pen); color: var(--paper-raised); border-radius: var(--r-pill); padding: 0 6px; }
+.fbtn.on { border-color: var(--pen); }
+.fbtn::after { content: ''; width: 6px; height: 6px; border-right: 1.5px solid var(--ink-3); border-bottom: 1.5px solid var(--ink-3); transform: rotate(45deg) translate(-2px,-2px); margin-left: 2px; }
+.pop { position: absolute; z-index: 30; margin-top: 6px; background: var(--paper-raised); border: 1px solid var(--rule); border-radius: var(--r-md); box-shadow: var(--shadow-pop); padding: 8px; width: 280px; }
+.pop label { display: flex; align-items: center; gap: 10px; padding: 6px 8px; border-radius: var(--r-sm); font-size: 14px; }
+.pop label:hover { background: var(--paper-sunken); }
+.pop input { accent-color: var(--pen); width: 16px; height: 16px; }
+.pop .n { margin-left: auto; font: 500 11px var(--font-mono); color: var(--ink-3); }
+table.t { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 14px; }
+.t th { position: sticky; top: var(--bar-h); background: var(--paper); text-align: left; font: 500 11px/16px var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); padding: 10px 10px; border-bottom: 1px solid var(--ink); white-space: nowrap; }
+.t td { padding: 10px; border-bottom: 1px solid var(--rule); vertical-align: middle; }
+.t tr:hover td { background: var(--paper-raised); }
+.t tr.is-today td { background: color-mix(in srgb, var(--marker) 22%, transparent); }
+.t .ttl a { color: var(--ink); font-weight: 500; }
+.t .src { font-size: 12px; color: var(--ink-3); margin-top: 2px; }
+.t .src a { color: var(--ink-3); }
+.t td.num { font: 500 13px var(--font-mono); color: var(--ink-2); white-space: nowrap; }
+
+/* ===================================================================== preview chrome */
+.pv { max-width: 1440px; margin: 0 auto; }
+.pv-head { padding: 40px 48px 8px; display: flex; justify-content: space-between; align-items: end; }
+.pv-sec { padding: 8px 48px 56px; }
+.pv-title { font: 600 42px/48px var(--font-display); margin: 6px 0 0; letter-spacing: -.015em; }
+.frame { border: 1px solid var(--rule); border-radius: var(--r-md); overflow: hidden; margin-top: var(--s-4); background: var(--paper); }
+.grid-tokens { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
+.sw { border: 1px solid var(--rule); border-radius: var(--r-md); overflow: hidden; background: var(--paper-raised); }
+.sw div { height: 56px; border-bottom: 1px solid var(--rule); }
+.sw p { margin: 0; padding: 8px 10px; font-size: 12px; line-height: 16px; }
+.sw code { font: 500 11px var(--font-mono); color: var(--ink-2); }
+.typerow { display: grid; grid-template-columns: 220px 1fr; gap: 24px; align-items: baseline; padding: 12px 0; border-top: 1px solid var(--rule); }
+.comp-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.comp-grid .card { display: grid; gap: 12px; align-content: start; }
+.row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+</style>
+</head>
+<body>
+<div class="pv">
+
+<header class="pv-head">
+  <div>
+    <p class="t-label">TASK-002 · дизайн-система · превью</p>
+    <h1 class="pv-title">Полевой журнал</h1>
+    <p class="muted" style="max-width:720px;margin:8px 0 0">Бумага, синяя ручка, жёлтый маркер, красный карандаш. Маршрут из 17 станций показывает, где вы в плане. Маркер всегда означает «здесь и сейчас», цвет статуса всегда идёт вместе с формой знака.</p>
+  </div>
+  <div class="seg" role="group" aria-label="Тема превью">
+    <button type="button" aria-pressed="true" data-theme-btn="light">Светлая</button>
+    <button type="button" aria-pressed="false" data-theme-btn="dark">Тёмная</button>
+  </div>
+</header>
+
+<!-- ================================================================== SCREEN: TODAY -->
+<section class="pv-sec">
+  <p class="t-label">Экран 1 · Сегодня (вт 05.01.2027, W1) · 1440×900</p>
+  <div class="frame">
+    <div class="shell">
+      <aside class="sb" aria-label="Боковая панель">
+        <div>
+          <div class="sb__brand"><span class="sb__logo">L5<span>ЖУРНАЛ</span></span><button class="btn btn--ghost btn--sm" aria-label="Свернуть панель">«</button></div>
+          <div class="miniroute" aria-label="Маршрут: W1 из W0–W16">
+            <i class="done"></i><i class="part now"></i><i></i><i></i><i class="kt"></i><i></i><i></i><i></i><i></i><i></i><i class="kt"></i><i></i><i></i><i></i><i class="kt"></i><i></i><i></i>
+          </div>
+          <p class="sb__day t-label">день 7 из 74 · W1</p>
+        </div>
+        <ul class="nav">
+          <li><a href="#" aria-current="page"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>Сегодня<kbd class="kbdhint">g t</kbd></a></li>
+          <li><a href="#"><svg viewBox="0 0 24 24"><path d="M3 17h4l3-10 4 10 3-6h4"/></svg>Роадмап<kbd class="kbdhint">g r</kbd></a></li>
+          <li><a href="#"><svg viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg>Задачи<kbd class="kbdhint">g p</kbd></a></li>
+          <li><a href="#"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="7" height="5" rx="1"/><rect x="14" y="15" width="7" height="5" rx="1"/><rect x="14" y="4" width="7" height="5" rx="1"/><path d="M10 6.5h4M17.5 9v6"/></svg>Паттерны<kbd class="kbdhint">g m</kbd></a></li>
+        </ul>
+        <div class="sb__block">
+          <h2 class="t-label"><span>Эта неделя · W1</span><span>1/3</span></h2>
+          <a class="dayrow" href="#"><span class="d">ПН</span><span class="sm sm--unsolved" role="img" aria-label="не решил"></span><span class="t">Pair With Target Sum</span></a>
+          <a class="dayrow is-today" href="#"><span class="d">ВТ</span><span class="sm sm--todo" role="img" aria-label="не начата"></span><span class="t">Tile Rearrangement Check</span></a>
+          <span class="dayrow is-off"><span class="d">СР</span><span></span><span class="t">праздник</span></span>
+          <a class="dayrow" href="#"><span class="d">ЧТ</span><span class="sm sm--todo" role="img" aria-label="не начата"></span><span class="t">Sticker Slogan</span></a>
+          <span class="dayrow is-off"><span class="d">ПТ</span><span></span><span class="t">реализация HashMap</span></span>
+        </div>
+        <div class="sb__block">
+          <h2 class="t-label"><span>Все недели</span><span>▾</span></h2>
+          <div class="phasehead t-label">1 · Фундамент</div>
+          <a class="weekrow" href="#"><span class="w">W0</span><span class="t">Big-O, массивы и строки в JS</span><span class="n">2/2</span></a>
+          <a class="weekrow is-now" href="#"><span class="w">W1</span><span class="t">Big-O на практике, хэш-таблицы</span><span class="n">1/3</span></a>
+          <a class="weekrow" href="#"><span class="w">W2</span><span class="t">два указателя, сортировки и компаратор</span><span class="n">0/4</span></a>
+          <a class="weekrow" href="#"><span class="w">W3</span><span class="t">стек, очередь, связный список</span><span class="n">0/4</span></a>
+          <a class="weekrow" href="#"><span class="w">W4</span><span class="t">бинарный поиск, рекурсия ◆</span><span class="n">0/4</span></a>
+          <div class="phasehead t-label">2 · Паттерны</div>
+          <a class="weekrow" href="#"><span class="w">W5</span><span class="t">скользящее окно, интервалы</span><span class="n">0/5</span></a>
+          <a class="weekrow" href="#"><span class="w">W6</span><span class="t">деревья: DFS, BFS, BST</span><span class="n">0/5</span></a>
+          <a class="weekrow" href="#"><span class="w">W7</span><span class="t">куча и top-K, своя MinHeap</span><span class="n">0/5</span></a>
+        </div>
+        <div class="sb__foot">
+          <div class="row"><span>Прогресс плана</span><span class="mono">3/62</span></div>
+          <div class="meter" aria-hidden="true"><span class="c" style="width:1.6%"></span><span class="h" style="width:1.6%"></span><span class="u" style="width:1.6%"></span></div>
+          <div class="row"><a href="#">Настройки</a><span><kbd>?</kbd> клавиши</span></div>
+        </div>
+      </aside>
+
+      <main class="main">
+        <div class="ctxbar">
+          <nav class="crumbs" aria-label="Путь"><span>Фаза 1 · Фундамент</span><span><a href="#">W1</a></span></nav>
+          <div class="pn"><span class="t-small meta">Сегодня можно перейти к задаче клавишей <kbd>Enter</kbd></span></div>
+        </div>
+
+        <p class="t-label">Вторник, 5 января · день 7 из 74</p>
+        <h1 class="t-h1" style="margin-top:6px"><span class="mark mark--draw">W1</span> · Big-O на практике, хэш-таблицы: Map и Set</h1>
+
+        <div class="route" aria-label="Маршрут плана">
+          <div class="route__phases">
+            <div class="route__phase p1"><span class="t-label">1 · Фундамент</span></div>
+            <div class="route__phase"><span class="t-label">2 · Паттерны</span></div>
+            <div class="route__phase"><span class="t-label">3 · Режим интервью</span></div>
+            <div class="route__phase"><span class="t-label">4 · Шлифовка</span></div>
+          </div>
+          <div class="route__pin" style="left: calc((100% - 96px) / 17 * 1.4 + 6px * 1.4)"><b>ВЫ ЗДЕСЬ</b><i></i></div>
+          <div class="route__track">
+            <a class="st p1" href="#"><span class="fill" style="height:100%"></span><span class="w">W0</span><span class="n">2/2</span></a>
+            <a class="st p1 is-now" href="#"><span class="fill" style="height:33%"></span><span class="w">W1</span><span class="n">1/3</span></a>
+            <a class="st p1" href="#"><span class="fill" style="height:0"></span><span class="w">W2</span><span class="n">0/4</span></a>
+            <a class="st p1" href="#"><span class="fill" style="height:0"></span><span class="w">W3</span><span class="n">0/4</span></a>
+            <a class="st p1 kt" href="#"><span class="fill" style="height:0"></span><span class="w">W4</span><span class="n">КТ1</span></a>
+            <a class="st p2" href="#"><span class="w">W5</span><span class="n">0/5</span></a>
+            <a class="st p2" href="#"><span class="w">W6</span><span class="n">0/5</span></a>
+            <a class="st p2" href="#"><span class="w">W7</span><span class="n">0/5</span></a>
+            <a class="st p2" href="#"><span class="w">W8</span><span class="n">0/5</span></a>
+            <a class="st p2" href="#"><span class="w">W9</span><span class="n">0/5</span></a>
+            <a class="st p2 kt" href="#"><span class="w">W10</span><span class="n">КТ2</span></a>
+            <a class="st p3" href="#"><span class="w">W11</span><span class="n">0/4</span></a>
+            <a class="st p3" href="#"><span class="w">W12</span><span class="n">0/4</span></a>
+            <a class="st p3" href="#"><span class="w">W13</span><span class="n">0/3</span></a>
+            <a class="st p3 kt" href="#"><span class="w">W14</span><span class="n">КТ3</span></a>
+            <a class="st p4" href="#"><span class="w">W15</span><span class="n">повтор</span></a>
+            <a class="st p4" href="#"><span class="w">W16</span><span class="n">повтор</span></a>
+          </div>
+        </div>
+
+        <div class="today" style="margin-top:24px">
+          <div style="display:grid;gap:24px">
+            <section class="card hero" aria-labelledby="h-today">
+              <div class="card__head"><h2 id="h-today" class="t-label">Задача на сегодня</h2><span class="tag"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 19c0-3 3-5 6-5s6 2 6 5M15 14c3 0 6 1.5 6 4.5"/></svg>группа · статус не выше «с подсказкой»</span></div>
+              <div class="hero__task">
+                <div>
+                  <div class="row"><span class="sm sm--todo" role="img" aria-label="не начата"></span><span class="t-id">w01-02</span></div>
+                  <a class="hero__title" href="#">Tile Rearrangement Check</a>
+                  <div class="hero__meta"><span>Valid Anagram · LeetCode ↗</span><span class="dot-sep diff diff--easy"><i><b></b><b></b><b></b></i>easy</span><span class="dot-sep">⏱ 25 мин</span></div><div class="row" style="margin-top:10px"><a class="chip chip--pattern" href="#">Хэш-таблицы</a></div>
+                </div>
+                <a class="btn btn--primary" href="#">Открыть задачу <kbd>Enter</kbd></a>
+              </div>
+            </section>
+
+            <section aria-labelledby="h-week">
+              <div class="card__head"><h2 id="h-week" class="t-label">Неделя W1 · 04–08.01</h2><a href="#" class="t-small">Вся неделя →</a></div>
+              <div class="weekstrip">
+                <div class="wd"><div class="wd__h"><span>пн</span><span>04</span></div><a href="#"><span class="sm sm--unsolved"></span>w01-01</a></div>
+                <div class="wd is-today"><div class="wd__h"><span class="mark">сегодня</span><span>05</span></div><a href="#"><span class="sm sm--todo"></span>w01-02</a></div>
+                <div class="wd is-off"><div class="wd__h"><span>ср</span><span>06</span></div><span class="t-small meta">праздник</span></div>
+                <div class="wd"><div class="wd__h"><span>чт</span><span>07</span></div><a href="#"><span class="sm sm--todo"></span>w01-03</a></div>
+                <div class="wd"><div class="wd__h"><span>пт</span><span>08</span></div><span class="t-small meta">реализация HashMap</span></div>
+              </div>
+            </section>
+
+            <section class="card" aria-labelledby="h-resolve">
+              <div class="card__head"><h2 id="h-resolve" class="t-label">Повтор по графику</h2><span class="t-small meta">из плана, для справки</span></div>
+              <ul class="list">
+                <li><span class="sm sm--clean"><svg viewBox="0 0 12 12"><path d="M2.5 6.2l2.2 2.2 4.8-4.8"/></svg></span><span class="t-id">w00-01</span><a class="grow" href="#">Best Single Flip</a><span class="t-small meta">чисто · 15.12</span></li>
+                <li><span class="sm sm--hint"></span><span class="t-id">w00-02</span><a class="grow" href="#">Repeated Badge Scan</a><span class="t-small meta">с подсказкой · 16.12</span></li>
+              </ul>
+            </section>
+          </div>
+
+          <div style="display:grid;gap:16px">
+            <section class="card" aria-labelledby="h-kt">
+              <h2 id="h-kt" class="t-label" style="margin:0 0 10px">Ближайшая КТ</h2>
+              <div class="countdown"><b>24</b><span class="muted">дня до КТ 1</span></div>
+              <p style="margin:8px 0 0"><a href="#">КТ 1 — фундамент</a> <span class="meta t-small">· пт 29.01 · W4</span></p>
+            </section>
+            <section class="card" aria-labelledby="h-prog">
+              <div class="card__head"><h2 id="h-prog" class="t-label">Прогресс плана</h2><span class="mono t-small">3 / 62</span></div>
+              <div class="meter" style="height:10px"><span class="c" style="width:12%"></span><span class="h" style="width:12%"></span><span class="u" style="width:12%"></span></div>
+              <div class="row t-small muted" style="margin-top:10px;gap:14px"><span class="row" style="gap:6px"><span class="sm sm--clean"><svg viewBox="0 0 12 12"><path d="M2.5 6.2l2.2 2.2 4.8-4.8"/></svg></span>1 чисто</span><span class="row" style="gap:6px"><span class="sm sm--hint"></span>1 с подск.</span><span class="row" style="gap:6px"><span class="sm sm--unsolved"></span>1 не решил</span></div>
+            </section>
+            <section class="card" aria-labelledby="h-lad">
+              <div class="card__head"><h2 id="h-lad" class="t-label">Ступени · Хэш-таблицы</h2><span class="t-small meta">необязательно</span></div>
+              <div class="row" style="justify-content:space-between"><span class="t-small">Разогрев 1/3</span><span class="ladder" aria-label="Уровни: разогрев открыт"><i class="on"></i><i></i><i></i></span></div>
+              <p class="t-small" style="margin:10px 0 0">Следующая: <a href="#">Jewels and Stones</a> <span class="meta">· 10 мин</span></p>
+            </section>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================== SCREEN: PROBLEM -->
+<section class="pv-sec">
+  <p class="t-label">Экран 2 · Карточка задачи · правая колонка «Сессия» прокручивается сама</p>
+  <div class="frame">
+    <div class="shell" style="min-height:860px">
+      <aside class="sb" aria-label="Боковая панель (свёрнуто для превью)">
+        <div class="sb__brand"><span class="sb__logo">L5<span>ЖУРНАЛ</span></span></div>
+        <ul class="nav">
+          <li><a href="#"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>Сегодня</a></li>
+          <li><a href="#"><svg viewBox="0 0 24 24"><path d="M3 17h4l3-10 4 10 3-6h4"/></svg>Роадмап</a></li>
+          <li><a href="#" aria-current="page"><svg viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg>Задачи</a></li>
+          <li><a href="#"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="7" height="5" rx="1"/><rect x="14" y="15" width="7" height="5" rx="1"/><rect x="14" y="4" width="7" height="5" rx="1"/><path d="M10 6.5h4M17.5 9v6"/></svg>Паттерны</a></li>
+        </ul>
+        <div class="sb__block">
+          <h2 class="t-label"><span>Эта неделя · W1</span><span>1/3</span></h2>
+          <a class="dayrow" href="#" style="background:var(--paper-sunken)"><span class="d">ПН</span><span class="sm sm--unsolved"></span><span class="t"><b>Pair With Target Sum</b></span></a>
+          <a class="dayrow is-today" href="#"><span class="d">ВТ</span><span class="sm sm--todo"></span><span class="t">Tile Rearrangement Check</span></a>
+          <span class="dayrow is-off"><span class="d">СР</span><span></span><span class="t">праздник</span></span>
+          <a class="dayrow" href="#"><span class="d">ЧТ</span><span class="sm sm--todo"></span><span class="t">Sticker Slogan</span></a>
+        </div>
+      </aside>
+      <main class="main">
+        <div class="ctxbar">
+          <nav class="crumbs" aria-label="Путь"><span><a href="#">Фаза 1 · Фундамент</a></span><span><a href="#">W1</a></span><span class="mono">w01-01</span></nav>
+          <nav class="pn" aria-label="Соседние задачи">
+            <a href="#" rel="prev"><kbd>k</kbd><span class="t-id">w00-02</span><span class="ttl">Repeated Badge Scan</span></a>
+            <a href="#" rel="next"><span class="t-id">w01-02</span><span class="ttl">Tile Rearrangement Check</span><kbd>j</kbd></a>
+          </nav>
+        </div>
+        <div class="problem">
+          <article>
+            <p class="t-label">Пн 04.01 · W1 · соло</p>
+            <h1 class="t-h1" style="margin-top:6px">Pair With Target Sum</h1>
+            <div class="hero__meta" style="font-size:14px;margin-top:10px"><a href="#">Two Sum · LeetCode ↗</a><span class="dot-sep diff diff--easy"><i><b></b><b></b><b></b></i>easy</span><span class="dot-sep">⏱ 40 мин</span></div><div class="row" style="margin-top:10px"><a class="chip chip--pattern" href="#">Хэш-таблицы</a><span class="meta t-small">после: Big-O и проход по массиву</span></div>
+            <pre class="sig">pairWithTargetSum(nums: number[], target: number): [number, number]</pre>
+            <h2 class="h-sec">Условие</h2>
+            <div class="prose">
+              <p>A hiking app stores the elevation change of every trail segment in <code>nums</code>: positive values are climbs, negative values are descents.</p>
+              <p>A route planner wants two different segments whose changes add up to exactly <code>target</code>. Give back the indices of those two segments.</p>
+            </div>
+            <h2 class="h-sec">Подсказки <span class="pips" aria-label="открыто 2 из 3"><i class="on"></i><i class="on"></i><i></i></span></h2>
+            <div class="hints">
+              <div class="hint"><div class="hint__h"><span class="hint__n">1</span><b>Направление</b></div><div class="prose" style="font-size:15px;line-height:24px">Ты стоишь на элементе x. Какое ровно значение должно найтись среди остальных, чтобы пара сложилась?</div></div>
+              <div class="hint"><div class="hint__h"><span class="hint__n">2</span><b>Структура данных или паттерн</b></div><div class="prose" style="font-size:15px;line-height:24px">Хэш-таблица «значение → индекс» отвечает на вопрос «встречалось ли такое значение» за O(1).</div></div>
+              <div><button class="btn">Подсказка 3 из 3 <kbd>h</kbd></button></div>
+            </div>
+            <h2 class="h-sec">Решение</h2>
+            <div class="lock">
+              <div><b>Решение скрыто</b><p class="muted t-small" style="margin:4px 0 0">Сначала отметьте попытку справа — так статус будет честным.</p></div>
+              <button class="btn">Показать решение <kbd>s</kbd></button>
+            </div>
+          </article>
+
+          <aside class="rail" aria-label="Сессия">
+            <section class="card">
+              <h2 class="t-label" style="margin:0 0 8px">Таймер</h2>
+              <div class="timer">
+                <div class="timer__face" role="timer">24:51</div>
+                <div class="timer__line"><span></span></div>
+                <div class="row"><button class="btn btn--primary btn--sm">Пауза <kbd>t</kbd></button><button class="btn btn--sm">Сбросить</button></div>
+              </div>
+            </section>
+            <section class="card">
+              <div class="card__head" style="margin-bottom:10px"><h2 class="t-label">Исход попытки</h2><button class="btn btn--ghost btn--sm">Отменить</button></div>
+              <div class="outcome" role="group" aria-label="Исход попытки">
+                <button class="oc oc--clean" aria-pressed="false"><span class="sm sm--clean"><svg viewBox="0 0 12 12"><path d="M2.5 6.2l2.2 2.2 4.8-4.8"/></svg></span>Чисто</button>
+                <button class="oc oc--hint" aria-pressed="false"><span class="sm sm--hint"></span>С подсказкой</button>
+                <button class="oc oc--unsolved" aria-pressed="true"><span class="sm sm--unsolved"></span>Не решил</button>
+              </div>
+              <p class="t-small meta" style="margin:10px 0 0">04.01, 19:00 — не решил · <a href="#">история (1)</a></p>
+            </section>
+            <section class="card">
+              <h2 class="t-label" style="margin:0 0 8px">Оглавление</h2>
+              <ul class="toc">
+                <li class="on">Условие</li><li>Примеры</li><li>Ограничения</li><li>Стартовый код</li>
+                <li>Подсказки <span class="meta">2/3</span></li><li>Решение <span class="meta">скрыто</span></li><li>Follow-ups</li><li>Чек-лист</li>
+              </ul>
+            </section>
+            <section class="card">
+              <label class="t-label" for="note" style="display:block;margin-bottom:8px">Заметка</label>
+              <textarea id="note" rows="3" placeholder="Что запомнить на перерешивание"></textarea>
+            </section>
+          </aside>
+        </div>
+      </main>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================== SCREEN: PROBLEMS -->
+<section class="pv-sec">
+  <p class="t-label">Экран 3 · Список задач · таблица начинается в первом экране</p>
+  <div class="frame" style="padding:0 40px 32px">
+    <div class="ctxbar" style="margin:0 -40px 24px;padding:0 40px"><nav class="crumbs"><span>Задачи</span></nav><span class="t-small meta"><kbd>/</kbd> поиск</span></div>
+    <h1 class="t-h1">Задачи</h1>
+    <div class="toolbar" style="margin-top:16px">
+      <div class="toolbar__row">
+        <label class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg><input placeholder="Название, оригинал или id: two sum, w02-04" aria-label="Поиск" /><kbd>/</kbd></label>
+        <div class="seg" role="group" aria-label="Набор">
+          <button aria-pressed="true">План и пул <span class="n">85</span></button>
+          <button aria-pressed="false">План <span class="n">62</span></button>
+          <button aria-pressed="false">Пул <span class="n">23</span></button>
+          <button aria-pressed="false">Ступени <span class="n">82</span></button>
+        </div>
+      </div>
+      <div class="toolbar__row" style="position:relative">
+        <button class="fbtn on">Неделя <span class="count">2</span></button>
+        <span style="position:relative"><button class="fbtn on" aria-expanded="true">Паттерн <span class="count">1</span></button>
+          <div class="pop" role="dialog" aria-label="Паттерн">
+            <label><input type="checkbox" />Big-O и проход по массиву<span class="n">9</span></label>
+            <label><input type="checkbox" checked />Хэш-таблицы<span class="n">7</span></label>
+            <label><input type="checkbox" />Два указателя<span class="n">6</span></label>
+            <label><input type="checkbox" />Префиксные суммы<span class="n">3</span></label>
+          </div></span>
+        <button class="fbtn">Формат</button>
+        <button class="fbtn">Сложность</button>
+        <button class="fbtn">Статус</button>
+        <button class="fbtn">Ещё</button>
+        <span style="width:1px;height:20px;background:var(--rule);margin:0 4px"></span>
+        <button class="chip" aria-pressed="true">W1 <span class="x" aria-label="убрать">×</span></button>
+        <button class="chip" aria-pressed="true">W2 <span class="x">×</span></button>
+        <button class="chip" aria-pressed="true">Хэш-таблицы <span class="x">×</span></button>
+        <button class="btn btn--ghost btn--sm">Сбросить всё</button>
+      </div>
+    </div>
+    <p class="t-small meta" role="status" style="margin:0 0 8px">Показано 4 из 85</p>
+    <table class="t">
+      <thead><tr><th style="width:28px"><span style="position:absolute;clip:rect(0 0 0 0)">Статус</span></th><th>ID ↑</th><th>Задача</th><th>Паттерн</th><th>Неделя · дата</th><th>Формат</th><th>Сложность</th><th>G75</th></tr></thead>
+      <tbody>
+        <tr><td><span class="sm sm--unsolved"></span></td><td class="num">w01-01</td><td><div class="ttl"><a href="#">Pair With Target Sum</a></div><div class="src"><a href="#">Two Sum · LeetCode ↗</a></div></td><td><span class="chip chip--pattern">Хэш-таблицы</span></td><td class="num">W1 · 04.01</td><td><span class="tag">соло</span></td><td><span class="diff diff--easy"><i><b></b><b></b><b></b></i>easy</span></td><td>★</td></tr>
+        <tr class="is-today"><td><span class="sm sm--todo"></span></td><td class="num">w01-02</td><td><div class="ttl"><a href="#">Tile Rearrangement Check</a> <span class="mark t-small">сегодня</span></div><div class="src"><a href="#">Valid Anagram · LeetCode ↗</a></div></td><td><span class="chip chip--pattern">Хэш-таблицы</span></td><td class="num">W1 · 05.01</td><td><span class="tag">группа</span></td><td><span class="diff diff--easy"><i><b></b><b></b><b></b></i>easy</span></td><td>★</td></tr>
+        <tr><td><span class="sm sm--todo"></span></td><td class="num">w01-03</td><td><div class="ttl"><a href="#">Sticker Slogan</a></div><div class="src"><a href="#">Ransom Note · LeetCode ↗</a></div></td><td><span class="chip chip--pattern">Хэш-таблицы</span></td><td class="num">W1 · 07.01</td><td><span class="tag">группа</span></td><td><span class="diff diff--easy"><i><b></b><b></b><b></b></i>easy</span></td><td>★</td></tr>
+        <tr><td><span class="sm sm--todo"></span></td><td class="num">w02-04</td><td><div class="ttl"><a href="#">Level Ledger</a> <span class="tag">карточка готовится</span></div><div class="src"><a href="#">Range Sum Query · LeetCode ↗</a></div></td><td><span class="chip chip--pattern">Префиксные суммы</span></td><td class="num">W2 · 15.01</td><td><span class="tag">⏱ на таймер</span></td><td><span class="diff diff--medium"><i><b></b><b></b><b></b></i>medium</span></td><td></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ================================================================== TOKENS -->
+<section class="pv-sec">
+  <div class="sec"><span class="t-label">Цвет · семантика инструментов</span></div>
+  <div class="grid-tokens">
+    <div class="sw"><div style="background:var(--paper)"></div><p><b>Бумага</b><br><code>--paper</code></p></div>
+    <div class="sw"><div style="background:var(--paper-raised)"></div><p><b>Лист</b><br><code>--paper-raised</code></p></div>
+    <div class="sw"><div style="background:var(--paper-sunken)"></div><p><b>Колодец</b><br><code>--paper-sunken</code></p></div>
+    <div class="sw"><div style="background:var(--ink)"></div><p><b>Чернила</b><br><code>--ink</code></p></div>
+    <div class="sw"><div style="background:var(--ink-2)"></div><p><b>Графит</b><br><code>--ink-2</code></p></div>
+    <div class="sw"><div style="background:var(--rule)"></div><p><b>Линейка</b><br><code>--rule</code></p></div>
+    <div class="sw"><div style="background:var(--pen)"></div><p><b>Синяя ручка</b> — ссылки, выбор, фокус<br><code>--pen</code></p></div>
+    <div class="sw"><div style="background:var(--marker)"></div><p><b>Маркер</b> — только «здесь и сейчас»<br><code>--marker</code></p></div>
+    <div class="sw"><div style="background:var(--st-clean)"></div><p><b>Чисто</b> ✓ круг<br><code>--st-clean</code></p></div>
+    <div class="sw"><div style="background:var(--st-hint)"></div><p><b>С подсказкой</b> ◐<br><code>--st-hint</code></p></div>
+    <div class="sw"><div style="background:var(--st-unsolved)"></div><p><b>Не решил</b> ■ квадрат<br><code>--st-unsolved</code></p></div>
+    <div class="sw"><div style="display:grid;grid-template-columns:repeat(4,1fr);height:56px"><span style="background:var(--phase-1)"></span><span style="background:var(--phase-2)"></span><span style="background:var(--phase-3)"></span><span style="background:var(--phase-4)"></span></div><p><b>Фазы 1–4</b> — только фоны<br><code>--phase-1…4</code></p></div>
+  </div>
+
+  <div class="sec"><span class="t-label">Типографика</span></div>
+  <div>
+    <div class="typerow"><span class="t-label">display / h1 · Source Serif 4 600 · 34/40</span><span class="t-h1">Big-O на практике, хэш-таблицы</span></div>
+    <div class="typerow"><span class="t-label">h2 · Source Serif 4 600 · 22/28</span><span class="t-h2">Подсказки и решение</span></div>
+    <div class="typerow"><span class="t-label">h3 · Golos Text 600 · 16/22</span><span class="t-h3">Групповой созвон</span></div>
+    <div class="typerow"><span class="t-label">prose · Golos Text 400 · 16/26</span><span class="prose">A route planner wants two different segments whose changes add up to exactly <code>target</code>.</span></div>
+    <div class="typerow"><span class="t-label">ui · Golos Text 400 · 15/22</span><span>Отметки по 3 задачам, обновлено 04.01, 19:00.</span></div>
+    <div class="typerow"><span class="t-label">label · JetBrains Mono 500 · 11/16 · caps</span><span class="t-label" style="color:var(--ink)">Задача на сегодня</span></div>
+    <div class="typerow"><span class="t-label">id · JetBrains Mono 500 · 13/18</span><span class="t-id">w01-02 · W1 · КТ1</span></div>
+    <div class="typerow"><span class="t-label">timer · JetBrains Mono 500 · 46/48</span><span class="timer__face">24:51</span></div>
+  </div>
+
+  <div class="sec"><span class="t-label">Компоненты</span></div>
+  <div class="comp-grid">
+    <div class="card"><span class="t-label">Button</span>
+      <div class="row"><button class="btn btn--primary">Открыть задачу <kbd>Enter</kbd></button><button class="btn">Вторичная</button></div>
+      <div class="row"><button class="btn btn--ghost">Отменить отметку</button><button class="btn btn--danger">Сбросить прогресс</button><button class="btn" disabled>Недоступно</button></div>
+    </div>
+    <div class="card"><span class="t-label">StatusMark · форма + цвет</span>
+      <div class="row" style="gap:16px"><span class="row" style="gap:6px"><span class="sm sm--todo"></span>не начата</span><span class="row" style="gap:6px"><span class="sm sm--clean"><svg viewBox="0 0 12 12"><path d="M2.5 6.2l2.2 2.2 4.8-4.8"/></svg></span>чисто</span><span class="row" style="gap:6px"><span class="sm sm--hint"></span>с подсказкой</span><span class="row" style="gap:6px"><span class="sm sm--unsolved"></span>не решил</span></div>
+      <div class="meter"><span class="c" style="width:30%"></span><span class="h" style="width:20%"></span><span class="u" style="width:10%"></span></div>
+    </div>
+    <div class="card"><span class="t-label">Chip · Tag · Difficulty</span>
+      <div class="row"><button class="chip" aria-pressed="true">W1 <span class="x">×</span></button><button class="chip">W2</button><a class="chip chip--pattern" href="#">Хэш-таблицы</a></div>
+      <div class="row"><span class="tag">соло</span><span class="tag">группа</span><span class="tag">⏱ на таймер</span><span class="diff diff--easy"><i><b></b><b></b><b></b></i>easy</span><span class="diff diff--medium"><i><b></b><b></b><b></b></i>medium</span><span class="diff diff--hard"><i><b></b><b></b><b></b></i>hard</span></div>
+    </div>
+    <div class="card"><span class="t-label">Segmented · тема</span>
+      <div class="seg"><button aria-pressed="true">Как в системе</button><button aria-pressed="false">Светлая</button><button aria-pressed="false">Тёмная</button></div>
+      <span class="t-label">Kbd</span><div class="row t-small muted"><kbd>j</kbd>/<kbd>k</kbd> задачи · <kbd>h</kbd> подсказка · <kbd>s</kbd> решение · <kbd>t</kbd> таймер · <kbd>?</kbd> справка</div>
+    </div>
+    <div class="card"><span class="t-label">Ступени (ladder)</span>
+      <div class="row" style="justify-content:space-between"><span>Разогрев</span><span class="t-small meta">2/3</span></div><div class="ladder"><i class="on"></i><i class="on"></i><i></i></div>
+      <div class="row" style="justify-content:space-between"><span>Лёгкие</span><span class="t-small meta">открыто · 0/4</span></div>
+      <div class="row" style="justify-content:space-between;color:var(--ink-3)"><span>Вход в medium</span><span class="t-small">после 2 лёгких</span></div>
+    </div>
+    <div class="card"><span class="t-label">Banner</span>
+      <div style="border:1px solid var(--st-hint);background:color-mix(in srgb,var(--st-hint) 8%,var(--paper-raised));border-radius:var(--r-sm);padding:10px 12px;font-size:14px">Отметки не сохранятся: браузер не даёт писать в localStorage. <a href="#">Экспорт</a></div>
+    </div>
+  </div>
+</section>
+</div>
+<script>
+  document.querySelectorAll('[data-theme-btn]').forEach((b) => b.addEventListener('click', () => {
+    document.documentElement.dataset.theme = b.dataset.themeBtn;
+    document.querySelectorAll('[data-theme-btn]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+  }));
+</script>
+</body>
+</html>

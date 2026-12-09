@@ -26,6 +26,6 @@ HTMLDialogElement.prototype.close ??= function close(this: HTMLDialogElement) {
 afterEach(() => {
   cleanup();
   progressStore.replace(emptyProgress());
-  settingsStore.set({ theme: 'system', sidebarCollapsed: false });
+  settingsStore.set({ theme: 'system', sidebarCollapsed: false, weeksOpen: true });
   localStorage.clear();
 });

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Kbd } from './Badges';
 import { useHotkey } from './hooks';
 
 const mmss = (ms: number) => {
@@ -39,12 +40,15 @@ export function Timer({ minutes, hotkey = false }: { minutes: number; hotkey?: b
 
   const done = left === 0;
   return (
-    <div className={`timer${done ? ' timer--done' : ''}`}>
+    <div className={`timer${done ? ' timer--done' : ''}${running ? ' is-running' : ''}`}>
       <span className="timer__time" role="timer" aria-label="Осталось времени">{mmss(left)}</span>
-      <button type="button" className="btn btn--small" onClick={toggle} disabled={done}>
-        {running ? 'Пауза' : 'Старт'}
-      </button>
-      <button type="button" className="btn btn--small" onClick={reset}>Сбросить</button>
+      <span className="timer__bar" aria-hidden="true"><i style={{ width: `${(left / total) * 100}%` }} /></span>
+      <div className="timer__actions">
+        <button type="button" className={`btn btn--small${running ? '' : ' btn--primary'}`} onClick={toggle} disabled={done} aria-keyshortcuts={hotkey ? 't' : undefined}>
+          {running ? 'Пауза' : 'Старт'}{hotkey && <Kbd>t</Kbd>}
+        </button>
+        <button type="button" className="btn btn--small btn--ghost" onClick={reset}>Сбросить</button>
+      </div>
       {/* Always rendered: a live region inserted together with its text is often not announced. */}
       <span role="status">{done ? 'Время вышло' : ''}</span>
     </div>

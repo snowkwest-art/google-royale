@@ -1,9 +1,4 @@
-/* Minimal highlight.js theme on top of the tokens, so it follows light/dark automatically. */
-:root { --hl-keyword: #a626a4; --hl-string: #50a14f; --hl-number: #986801; --hl-comment: #8a8f98; --hl-title: #4078f2; --hl-attr: #c18401; }
-:root[data-theme='dark'] { --hl-keyword: #c678dd; --hl-string: #98c379; --hl-number: #d19a66; --hl-comment: #9aa1ad; --hl-title: #61afef; --hl-attr: #e5c07b; }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) { --hl-keyword: #c678dd; --hl-string: #98c379; --hl-number: #d19a66; --hl-comment: #9aa1ad; --hl-title: #61afef; --hl-attr: #e5c07b; }
-}
+/* Minimal highlight.js theme: colours come from --hl-* in tokens.css, so it follows light/dark automatically. */
 .hljs-keyword, .hljs-built_in, .hljs-literal { color: var(--hl-keyword); }
 .hljs-string, .hljs-regexp { color: var(--hl-string); }
 .hljs-number { color: var(--hl-number); }

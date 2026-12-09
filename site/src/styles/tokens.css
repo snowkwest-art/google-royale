@@ -1,57 +1,151 @@
-/* Design tokens. Light by default; dark from the OS unless the user picked light; or picked dark (NFR-008). */
+/*
+ * Design tokens — «Полевой журнал» (specs/frontend-design-spec.md, TASK-002).
+ * Light by default; dark from the OS unless the user picked light, or when the user picked dark (NFR-008).
+ * Every colour has one job: ink for text, pen for links and selection, marker for "here and now",
+ * three status colours that always come with a shape. Contrast is checked for both themes (AA).
+ */
 :root {
-  --bg: #fbfaf7;
-  --surface: #ffffff;
-  --text: #1d1f23;
-  --muted: #646a73;
-  --border: #e3e1db;
-  --accent: #2f5bd3;
-  --accent-soft: #e6ecfb;
-  --warn: #9a5b00;
-  --danger: #b42318;
-  --st-clean: #17703d;
-  --st-hint: #8a6100;
-  --st-unsolved: #c2410c;
-  --code-bg: #f4f2ee;
-  --radius: 8px;
-  --sidebar-w: 264px;
-  --font: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --mono: 'JetBrains Mono', ui-monospace, 'Cascadia Code', Consolas, monospace;
+  /* paper and ink */
+  --paper: #f4f1e8;
+  --paper-raised: #fbfaf5;
+  --paper-sunken: #eae5d8;
+  --ink: #1c1b18;
+  --ink-2: #55524a;
+  --ink-3: #65615a;
+  --rule: #d8d2c4;
+  --rule-strong: #827c6d;
+  /* tools */
+  --pen: #2a44a0;
+  --pen-wash: #e3e7f4;
+  --marker: #ffe14d;
+  --marker-ink: #1c1b18;
+  /* statuses: colour + shape */
+  --st-clean: #1b6e40;
+  --st-hint: #875600;
+  --st-unsolved: #b2301d;
+  --st-todo: var(--ink-3);
+  --danger: var(--st-unsolved);
+  --on-status: #ffffff;
+  /* phase tints: backgrounds only */
+  --phase-1: #e8dfc8;
+  --phase-2: #d9e3d2;
+  --phase-3: #d6dce7;
+  --phase-4: #ebd7cc;
+  /* code */
+  --hl-keyword: var(--pen);
+  --hl-string: var(--st-clean);
+  --hl-number: var(--st-hint);
+  --hl-comment: var(--ink-3);
+  --hl-title: var(--ink);
+  --hl-attr: #7a3e9d;
+  --shadow-pop: 0 1px 0 var(--rule), 0 12px 32px rgb(28 27 24 / 0.14);
+  --backdrop: rgb(0 0 0 / 0.35);
+  --grain-alpha: 0.05;
   color-scheme: light;
+
+  /* type */
+  --font-display: 'Source Serif 4', 'Source Serif Pro', Georgia, serif;
+  --font-ui: 'Golos Text Variable', 'Golos Text', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace;
+
+  /* rhythm (4 px step) */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 20px;
+  --s-6: 24px;
+  --s-8: 32px;
+  --s-10: 40px;
+  --s-12: 48px;
+  --s-16: 64px;
+  --r-xs: 3px;
+  --r-sm: 6px;
+  --r-md: 10px;
+  --r-pill: 999px;
+
+  /* layers and frame */
+  --z-bar: 20;
+  --z-pop: 30;
+  --z-dialog: 40;
+  --sidebar-w: 272px;
+  --sidebar-w-collapsed: 56px;
+  --rail-w: 300px;
+  --bar-h: 52px;
+  --prose: 68ch;
+  --page-max: 1120px;
+
+  /* motion */
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --t-fast: 120ms;
+  --t-base: 200ms;
+  --t-slow: 420ms;
+
+  /* textures (data: URIs are allowed by the CSP: img-src 'self' data:) */
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --hatch: repeating-linear-gradient(135deg, transparent 0 7px, var(--paper-sunken) 7px 8px);
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
-    --bg: #15171a;
-    --surface: #1d2024;
-    --text: #e7e8ea;
-    --muted: #9aa1ab;
-    --border: #2e3238;
-    --accent: #7b9cff;
-    --accent-soft: #232c45;
-    --warn: #f0b44c;
-    --danger: #ff7b6b;
-    --st-clean: #4cc27a;
-    --st-hint: #d29a00;
-    --st-unsolved: #ff8a4c;
-    --code-bg: #23262b;
+    --paper: #161512;
+    --paper-raised: #1f1e1a;
+    --paper-sunken: #0f0e0c;
+    --ink: #ece7da;
+    --ink-2: #b5afa1;
+    --ink-3: #958f81;
+    --rule: #36332c;
+    --rule-strong: #6f6a5e;
+    --pen: #93aaff;
+    --pen-wash: #232a44;
+    --marker: #e6c93b;
+    --marker-ink: #161512;
+    --st-clean: #5dc98b;
+    --st-hint: #e2aa3d;
+    --st-unsolved: #ff7c66;
+    --on-status: #161512;
+    --phase-1: #2b271c;
+    --phase-2: #1f2a21;
+    --phase-3: #1f2532;
+    --phase-4: #2f221d;
+    --hl-attr: #d7a6f2;
+    --shadow-pop: 0 1px 0 var(--rule), 0 12px 32px rgb(0 0 0 / 0.5);
+    --backdrop: rgb(0 0 0 / 0.6);
     color-scheme: dark;
   }
 }
 
 :root[data-theme='dark'] {
-  --bg: #15171a;
-  --surface: #1d2024;
-  --text: #e7e8ea;
-  --muted: #9aa1ab;
-  --border: #2e3238;
-  --accent: #7b9cff;
-  --accent-soft: #232c45;
-  --warn: #f0b44c;
-  --danger: #ff7b6b;
-  --st-clean: #4cc27a;
-  --st-hint: #d29a00;
-  --st-unsolved: #ff8a4c;
-  --code-bg: #23262b;
+  --paper: #161512;
+  --paper-raised: #1f1e1a;
+  --paper-sunken: #0f0e0c;
+  --ink: #ece7da;
+  --ink-2: #b5afa1;
+  --ink-3: #958f81;
+  --rule: #36332c;
+  --rule-strong: #6f6a5e;
+  --pen: #93aaff;
+  --pen-wash: #232a44;
+  --marker: #e6c93b;
+  --marker-ink: #161512;
+  --st-clean: #5dc98b;
+  --st-hint: #e2aa3d;
+  --st-unsolved: #ff7c66;
+  --on-status: #161512;
+  --phase-1: #2b271c;
+  --phase-2: #1f2a21;
+  --phase-3: #1f2532;
+  --phase-4: #2f221d;
+  --hl-attr: #d7a6f2;
+  --shadow-pop: 0 1px 0 var(--rule), 0 12px 32px rgb(0 0 0 / 0.5);
+  --backdrop: rgb(0 0 0 / 0.6);
   color-scheme: dark;
+}
+
+/* Users who ask for more contrast get firm rules and no textures. */
+@media (prefers-contrast: more) {
+  :root {
+    --rule: var(--rule-strong);
+    --grain: none;
+  }
 }

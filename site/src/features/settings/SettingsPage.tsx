@@ -44,12 +44,31 @@ export default function SettingsPage() {
 
   const count = Object.keys(progress.problems).length;
   return (
-    <section className="page">
-      <h1>Настройки</h1>
+    <section className="page page--narrow">
+      <header className="page__head">
+        <h1 className="t-h1">Настройки</h1>
+      </header>
 
-      <section className="panel" aria-labelledby="export-h">
-        <h2 id="export-h">Экспорт</h2>
-        <p>Отметки по {problemsWord(count)}, обновлено {formatStamp(progress.updatedAt)}.</p>
+      <section className="card" aria-labelledby="theme-h">
+        <h2 id="theme-h" className="t-label card__title">Тема</h2>
+        <div className="seg" role="group" aria-labelledby="theme-h">
+          {THEMES.map(([value, label]) => (
+            <button
+              key={value}
+              type="button"
+              className="seg__btn"
+              aria-pressed={settings.theme === value}
+              onClick={() => settingsStore.set({ theme: value })}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+      </section>
+
+      <section className="card" aria-labelledby="export-h">
+        <h2 id="export-h" className="t-label card__title">Экспорт</h2>
+        <p>Отметки по {problemsWord(count)}, обновлено <span className="mono">{formatStamp(progress.updatedAt)}</span>.</p>
         <button
           type="button"
           className="btn"
@@ -62,11 +81,12 @@ export default function SettingsPage() {
         </button>
       </section>
 
-      <section className="panel" aria-labelledby="import-h">
-        <h2 id="import-h">Импорт</h2>
-        <label className="field">
-          <span>Файл прогресса</span>
-          <input type="file" accept="application/json,.json" onChange={onFile} />
+      <section className="card" aria-labelledby="import-h">
+        <h2 id="import-h" className="t-label card__title">Импорт</h2>
+        <p className="t-small meta">Файл, скачанный кнопкой «Скачать прогресс». Перед заменой покажем, что в нём.</p>
+        <label className="filebtn">
+          <input type="file" accept="application/json,.json" onChange={onFile} aria-label="Файл прогресса" />
+          <span className="btn" aria-hidden="true">Выбрать файл…</span>
         </label>
         {error && <p role="alert" className="error">{error}</p>}
         {pending && (
@@ -76,62 +96,49 @@ export default function SettingsPage() {
               {pending.dropped.length > 0 && ` Неизвестные задачи будут пропущены: ${pending.dropped.join(', ')}.`}
               {' '}Текущие отметки будут заменены.
             </p>
-            <button
-              type="button"
-              className="btn"
-              onClick={() => {
-                progressActions.replace(pending.progress);
-                setPending(null);
-                setMessage('Прогресс загружен.');
-              }}
-            >
-              Заменить
-            </button>{' '}
-            <button type="button" className="btn btn--link" onClick={() => setPending(null)}>Отмена</button>
+            <div className="confirm__actions">
+              <button
+                type="button"
+                className="btn btn--primary"
+                onClick={() => {
+                  progressActions.replace(pending.progress);
+                  setPending(null);
+                  setMessage('Прогресс загружен.');
+                }}
+              >
+                Заменить
+              </button>
+              <button type="button" className="btn btn--ghost" onClick={() => setPending(null)}>Отмена</button>
+            </div>
           </div>
         )}
       </section>
 
-      <section className="panel" aria-labelledby="reset-h">
-        <h2 id="reset-h">Сброс</h2>
-        <label className="field">
-          <span>Чтобы сбросить все отметки, введите «сбросить»</span>
-          <input value={confirmText} onChange={(e) => setConfirmText(e.target.value)} />
-        </label>
-        <button
-          type="button"
-          className="btn btn--danger"
-          disabled={confirmText.trim().toLowerCase() !== 'сбросить'}
-          onClick={() => {
-            progressActions.reset();
-            setConfirmText('');
-            setMessage('Прогресс сброшен.');
-          }}
-        >
-          Сбросить прогресс
-        </button>
-      </section>
+      {message && <p role="status" className="note-ok">{message}</p>}
 
-      <section className="panel" aria-labelledby="theme-h">
-        <h2 id="theme-h">Тема</h2>
-        <fieldset className="radios">
-          <legend className="sr-only">Тема</legend>
-          {THEMES.map(([value, label]) => (
-            <label key={value}>
-              <input
-                type="radio"
-                name="theme"
-                value={value}
-                checked={settings.theme === value}
-                onChange={() => settingsStore.set({ theme: value })}
-              />{' '}
-              {label}
-            </label>
-          ))}
-        </fieldset>
+      <section className="danger-zone" aria-labelledby="reset-h">
+        <h2 id="reset-h" className="t-label">Опасная зона</h2>
+        <div className="card card--danger">
+          <h3 className="t-h3">Сбросить все отметки</h3>
+          <p className="t-small meta">Попытки, заметки, открытые подсказки и отметки КТ удалятся. Сначала скачайте прогресс.</p>
+          <label className="field">
+            <span>Чтобы сбросить все отметки, введите «сбросить»</span>
+            <input value={confirmText} onChange={(e) => setConfirmText(e.target.value)} />
+          </label>
+          <button
+            type="button"
+            className="btn btn--danger"
+            disabled={confirmText.trim().toLowerCase() !== 'сбросить'}
+            onClick={() => {
+              progressActions.reset();
+              setConfirmText('');
+              setMessage('Прогресс сброшен.');
+            }}
+          >
+            Сбросить прогресс
+          </button>
+        </div>
       </section>
-
-      {message && <p role="status">{message}</p>}
     </section>
   );
 }

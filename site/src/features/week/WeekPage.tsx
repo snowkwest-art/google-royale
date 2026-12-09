@@ -2,13 +2,15 @@ import { Link, useParams } from 'react-router';
 import { checkpointById, hasTheory, phaseTitle, planProblems, roadmap, weekById } from '../../content';
 import type { Resource } from '../../content/types';
 import { weekDays, type DayKey } from '../../domain/calendar';
+import { tally } from '../../domain/metrics';
 import { problemsOfWeek } from '../../domain/selectors';
 import { statusOf } from '../../progress/schema';
 import { useProgress } from '../../progress/store';
-import { ExternalLink } from '../../ui/Badges';
+import { ExternalLink, StatusDot } from '../../ui/Badges';
 import { formatDay, formatRange } from '../../ui/format';
+import { useToday } from '../../ui/hooks';
 import { DAY_LABEL, MODE_LABEL } from '../../ui/labels';
-import { Breadcrumbs, NotFound, PrevNext } from '../../ui/Nav';
+import { ContextBar, NotFound, SectionHeader } from '../../ui/Nav';
 import { ProblemRow } from '../../ui/ProblemRow';
 
 /** A resource without a real URL (null or the generic BFE page) is plain text, not a dead-looking link. */
@@ -25,13 +27,14 @@ function ResourceItem({ r }: { r: Resource }) {
   );
 }
 
+/** A titled list inside the «Учить» card or under «Справка»: no frame of its own (D-02). */
 function Resources({ title, items, note }: { title: string; items: Resource[]; note?: string }) {
   if (!items.length) return null;
   return (
-    <section className="panel">
-      <h2>{title}</h2>
-      {note && <p className="muted">{note}</p>}
-      <ul>{items.map((r) => <ResourceItem key={`${r.title}${r.timecode ?? ''}`} r={r} />)}</ul>
+    <section className="ref">
+      <h3 className="ref__title">{title}</h3>
+      {note && <p className="ref__note">{note}</p>}
+      <ul className="ref__list">{items.map((r) => <ResourceItem key={`${r.title}${r.timecode ?? ''}`} r={r} />)}</ul>
     </section>
   );
 }
@@ -40,6 +43,7 @@ function Resources({ title, items, note }: { title: string; items: Resource[]; n
 export default function WeekPage() {
   const { weekId = '' } = useParams();
   const progress = useProgress();
+  const today = useToday();
   const week = weekById.get(weekId);
   if (!week) return <NotFound title="Неделя не найдена" />;
 
@@ -47,25 +51,36 @@ export default function WeekPage() {
   const prev = roadmap.weeks[i - 1];
   const next = roadmap.weeks[i + 1];
   const items = problemsOfWeek(planProblems, week.id);
+  const status = (id: string) => statusOf(progress, id);
+  const t = tally(items, status);
   const conspectuses = roadmap.patterns.filter((p) => p.week === week.id && hasTheory(p.id));
   const checkpoint = week.checkpoint ? checkpointById.get(week.checkpoint) : undefined;
+  const hasStudy = week.theory.length > 0 || conspectuses.length > 0 || week.implement.length > 0;
+  const hasRef = week.warmups.length > 0 || week.js_notes.length > 0 || week.group || checkpoint;
 
   return (
     <section className="page">
-      <Breadcrumbs items={[{ label: 'Роадмап', to: '/roadmap' }, { label: `Фаза ${week.phase} · ${phaseTitle(week.phase)}` }, { label: week.id }]} />
+      <ContextBar
+        crumbs={[
+          { label: 'Роадмап', to: '/roadmap' },
+          { label: `Фаза ${week.phase} · ${phaseTitle(week.phase)}`, to: '/roadmap' },
+          { label: week.id, mono: true },
+        ]}
+        prev={prev ? { to: `/weeks/${prev.id}`, id: prev.id, title: prev.topic } : null}
+        next={next ? { to: `/weeks/${next.id}`, id: next.id, title: next.topic } : null}
+      />
       <header className="page__head">
-        <h1>{week.id} · {week.topic}</h1>
-        <p className="muted">
-          {formatRange(week.start, week.end)} · {MODE_LABEL[week.mode]} · рабочих дней: {week.workdays.length}
+        <h1 className="t-h1">{week.id} · {week.topic}</h1>
+        <p className="meta-line mono">
+          <span>{formatRange(week.start, week.end)}</span>
+          <span>{MODE_LABEL[week.mode]}</span>
+          <span>рабочих дней: {week.workdays.length}</span>
+          {items.length > 0 && <span>с попыткой {t.done}/{t.total}</span>}
         </p>
-        <PrevNext
-          prev={prev ? { to: `/weeks/${prev.id}`, label: prev.id } : null}
-          next={next ? { to: `/weeks/${next.id}`, label: next.id } : null}
-        />
       </header>
       <div className="split">
         <section aria-labelledby="week-days">
-          <h2 id="week-days">По дням</h2>
+          <SectionHeader id="week-days">По дням</SectionHeader>
           {week.mode === 'resolve-only' && week.day_rules ? (
             <dl className="day-rules">
               {(Object.keys(DAY_LABEL) as DayKey[]).map((k) => (
@@ -77,50 +92,73 @@ export default function WeekPage() {
             </dl>
           ) : (
             <ol className="days">
-              {weekDays(roadmap, week).map((d) => (
-                <li key={d.date} className={d.holiday ? 'day is-off' : 'day'}>
-                  <h3>{formatDay(d.date)}{d.holiday && ' · праздник'}</h3>
-                  {items.filter((p) => p.date === d.date).map((p) => (
-                    <ProblemRow key={p.id} item={p} status={statusOf(progress, p.id)} />
-                  ))}
-                </li>
-              ))}
+              {weekDays(roadmap, week).map((d) => {
+                const isToday = d.date === today;
+                return (
+                  <li
+                    key={d.date}
+                    className={`day${d.holiday ? ' is-off' : ''}${isToday ? ' is-today' : ''}`}
+                    aria-current={isToday ? 'date' : undefined}
+                  >
+                    <h3 className="day__head">
+                      {formatDay(d.date)}{d.holiday && ' · праздник'}
+                    </h3>
+                    {isToday && <span className="mark day__today">сегодня</span>}
+                    {items.filter((p) => p.date === d.date).map((p) => (
+                      <ProblemRow key={p.id} item={p} status={status(p.id)} today={isToday} />
+                    ))}
+                  </li>
+                );
+              })}
             </ol>
           )}
           {week.resolve_hint.length > 0 && (
-            <p className="muted">
-              Повтор по графику (из плана): {week.resolve_hint.map((id, n) => (
-                <span key={id}>{n > 0 && ', '}<Link to={`/problems/${id}`}>{id}</Link></span>
-              ))}
-            </p>
+            <section className="ref" aria-labelledby="week-resolve">
+              <h3 id="week-resolve" className="ref__title">Повтор по графику <span className="tag">из плана</span></h3>
+              <ul className="ref__list ref__list--inline">
+                {week.resolve_hint.map((id) => (
+                  <li key={id}><StatusDot status={status(id)} /><Link to={`/problems/${id}`} className="mono">{id}</Link></li>
+                ))}
+              </ul>
+            </section>
           )}
         </section>
         <aside className="stack">
-          <Resources title="Теория" items={week.theory} />
-          {conspectuses.length > 0 && (
-            <section className="panel">
-              <h2>Конспекты</h2>
-              <ul>{conspectuses.map((p) => <li key={p.id}><Link to={`/patterns/${p.id}`}>{p.title}</Link></li>)}</ul>
+          {hasStudy && (
+            <section className="card" aria-labelledby="week-study">
+              <h2 id="week-study" className="t-label card__title">Учить</h2>
+              <Resources title="Теория" items={week.theory} />
+              {conspectuses.length > 0 && (
+                <section className="ref">
+                  <h3 className="ref__title">Конспекты</h3>
+                  <ul className="ref__list">{conspectuses.map((p) => <li key={p.id}><Link to={`/patterns/${p.id}`}>{p.title}</Link></li>)}</ul>
+                </section>
+              )}
+              <Resources title="Реализация с нуля" items={week.implement} />
             </section>
           )}
-          <Resources title="Реализация с нуля" items={week.implement} />
-          <Resources title="Разминка" items={week.warmups} note="Не входит в счёт задач плана." />
-          {week.js_notes.length > 0 && (
-            <section className="panel">
-              <h2>Важно для JS</h2>
-              <ul>{week.js_notes.map((n) => <li key={n}>{n}</li>)}</ul>
-            </section>
-          )}
-          {week.group && (
-            <section className="panel">
-              <h2>Групповой созвон</h2>
-              <p>{week.group}</p>
-            </section>
-          )}
-          {checkpoint && (
-            <section className="panel">
-              <h2>Контрольная точка</h2>
-              <Link to={`/checkpoints/${checkpoint.id}`}>{checkpoint.title}</Link>
+          {hasRef && (
+            <section aria-labelledby="week-ref">
+              <SectionHeader id="week-ref">Справка</SectionHeader>
+              <Resources title="Разминка" items={week.warmups} note="Не входит в счёт задач плана." />
+              {week.js_notes.length > 0 && (
+                <section className="ref">
+                  <h3 className="ref__title">Важно для JS</h3>
+                  <ul className="ref__list">{week.js_notes.map((n) => <li key={n}>{n}</li>)}</ul>
+                </section>
+              )}
+              {week.group && (
+                <section className="ref">
+                  <h3 className="ref__title">Групповой созвон</h3>
+                  <p>{week.group}</p>
+                </section>
+              )}
+              {checkpoint && (
+                <section className="ref">
+                  <h3 className="ref__title">Контрольная точка</h3>
+                  <Link to={`/checkpoints/${checkpoint.id}`}>{checkpoint.title}</Link>
+                </section>
+              )}
             </section>
           )}
         </aside>

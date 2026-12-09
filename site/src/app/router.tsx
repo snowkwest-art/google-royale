@@ -1,11 +1,18 @@
 import type { ComponentType } from 'react';
 import { createHashRouter, type RouteObject } from 'react-router';
 import { NotFound } from '../ui/Nav';
-import { Layout } from './Layout';
+import { Layout, PageSkeleton } from './Layout';
 import { RouteError } from './RouteError';
 
-/** Each page is its own chunk; the page module default-exports the component. */
-const page = (load: () => Promise<{ default: ComponentType }>) => async () => ({ Component: (await load()).default });
+/**
+ * Each page is its own chunk; the page module default-exports the component.
+ * A module without one (a stale dev-server transform, a wrong export) throws, so RouteError shows instead of a blank page.
+ */
+export const page = (load: () => Promise<{ default?: ComponentType }>) => async () => {
+  const { default: Component } = await load();
+  if (!Component) throw new Error('Модуль страницы загрузился без компонента (нет default export)');
+  return { Component };
+};
 
 export const routes: RouteObject[] = [
   {
@@ -15,6 +22,7 @@ export const routes: RouteObject[] = [
     children: [
       {
         errorElement: <RouteError />, // a page failed: keep the sidebar
+        HydrateFallback: PageSkeleton, // first load: the sidebar renders at once, the page chunk fills in
         children: [
           { index: true, lazy: page(() => import('../features/today/TodayPage')) },
           { path: 'roadmap', lazy: page(() => import('../features/roadmap/RoadmapPage')) },

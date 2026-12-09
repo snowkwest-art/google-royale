@@ -1,6 +1,7 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { RouterProvider } from 'react-router';
+import '../styles/fonts.css';
 import '../styles/tokens.css';
 import '../styles/app.css';
 import '../styles/hljs.css';

@@ -1,0 +1,9 @@
+/*
+ * Self-hosted fonts (CSP allows only 'self'). Each package ships woff2 files split by unicode-range,
+ * so a page loads only the Latin and Cyrillic subsets it actually uses; font-display: swap.
+ * Golos Text — interface and prose; Source Serif 4 600 — page and section headings; JetBrains Mono — ids, code, timer.
+ */
+@import '@fontsource-variable/golos-text/wght.css';
+@import '@fontsource-variable/jetbrains-mono/wght.css';
+@import '@fontsource/source-serif-4/latin-600.css';
+@import '@fontsource/source-serif-4/cyrillic-600.css';

@@ -3,7 +3,7 @@ import type { ProblemIndexItem } from '../../content/types';
 import type { Outcome, Status } from '../../domain/types';
 import { NOTE_MAX } from '../../progress/schema';
 import { progressActions, useProblemProgress } from '../../progress/store';
-import { StatusBadge } from '../../ui/Badges';
+import { StatusBadge, StatusDot } from '../../ui/Badges';
 import { formatStamp } from '../../ui/format';
 import { useToday } from '../../ui/hooks';
 import { OUTCOME_BUTTON, STATUS_LABEL } from '../../ui/labels';
@@ -37,40 +37,43 @@ export function OutcomePanel({ item }: { item: ProblemIndexItem }) {
   const revealedToday = pp?.reveal?.date === today && (pp.reveal.hints > 0 || pp.reveal.solution);
 
   return (
-    <section className="panel outcome" aria-labelledby="outcome-title">
-      <h2 id="outcome-title">Попытка</h2>
-      <p>Статус: <StatusBadge status={status} /></p>
-      <div className="outcome__buttons" role="group" aria-label="Исход попытки">
+    <section className="rail__block outcome" aria-labelledby="outcome-title">
+      <div className="rail__head">
+        <h2 id="outcome-title" className="t-label">Попытка</h2>
+        <StatusBadge status={status} />
+      </div>
+      <div className="seg-out" role="group" aria-label="Исход попытки">
         {OUTCOMES.map((o) => {
           const capped = o === 'clean' && groupCap;
           return (
             <button
               key={o}
               type="button"
-              className="btn"
+              className={`seg-out__btn seg-out__btn--${o}`}
               aria-pressed={status === o}
               disabled={capped}
               title={capped ? 'Групповую задачу нельзя отметить «чисто»' : undefined}
               onClick={() => progressActions.setOutcome(item.id, o, item.format)}
             >
+              <StatusDot status={o} decorative />
               {OUTCOME_BUTTON[o]}
             </button>
           );
         })}
       </div>
-      {groupCap && <p className="muted small">Групповая задача: статус не выше «с подсказкой».</p>}
+      {groupCap && <p className="t-small meta">Групповая задача: статус не выше «с подсказкой».</p>}
       {revealedToday && !groupCap && (
-        <p className="warn small">Сегодня открывались подсказки или решение — «чисто» здесь вряд ли честно.</p>
+        <p className="warn t-small">Сегодня открывались подсказки или решение — «чисто» здесь вряд ли честно.</p>
       )}
       {attempts.length > 0 && (
         <>
           <button type="button" className="btn btn--link" onClick={() => progressActions.undoLastAttempt(item.id)}>
             Отменить последнюю отметку
           </button>
-          <h3>История</h3>
+          <h3 className="t-label rail__sub">История</h3>
           <ol className="history">
             {attempts.slice(-5).reverse().map((a) => (
-              <li key={a.at}>{formatStamp(a.at)} — {STATUS_LABEL[a.outcome]}</li>
+              <li key={a.at}><StatusDot status={a.outcome} decorative /><span className="mono">{formatStamp(a.at)}</span> {STATUS_LABEL[a.outcome]}</li>
             ))}
           </ol>
         </>

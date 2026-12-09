@@ -1,12 +1,12 @@
-// UI preferences (theme, collapsed sidebar). Separate key, not part of the progress export (ADR-004).
+// UI preferences (theme, collapsed sidebar, the "All weeks" block). Separate key, not part of the progress export (ADR-004).
 import { useSyncExternalStore } from 'react';
 import { browserStorage, type KeyValueStorage } from './store';
 
 export type Theme = 'system' | 'light' | 'dark';
-export interface Settings { theme: Theme; sidebarCollapsed: boolean }
+export interface Settings { theme: Theme; sidebarCollapsed: boolean; weeksOpen: boolean }
 
 export const SETTINGS_KEY = 'gprep.settings';
-export const DEFAULT_SETTINGS: Settings = { theme: 'system', sidebarCollapsed: false };
+export const DEFAULT_SETTINGS: Settings = { theme: 'system', sidebarCollapsed: false, weeksOpen: true };
 
 function parse(raw: string | null): Settings {
   try {
@@ -14,6 +14,7 @@ function parse(raw: string | null): Settings {
     return {
       theme: x.theme === 'light' || x.theme === 'dark' ? x.theme : 'system',
       sidebarCollapsed: x.sidebarCollapsed === true,
+      weeksOpen: x.weeksOpen !== false,
     };
   } catch {
     return DEFAULT_SETTINGS;

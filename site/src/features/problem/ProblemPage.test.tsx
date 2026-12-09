@@ -39,6 +39,36 @@ describe('ProblemPage: card', () => {
     expect(within(solution).getByText(/Полный перебор/)).toBeInTheDocument();
   });
 
+  it('asks inline before showing the solution with s, and «Отмена» keeps it hidden', async () => {
+    await open('/problems/w01-01', 'Pair With Target Sum');
+    const solution = screen.getByRole('region', { name: 'Решение' });
+    fireEvent.keyDown(window, { key: 's' });
+    const ask = within(solution).getByRole('group', { name: 'Показать решение?' });
+    expect(within(ask).getByRole('button', { name: 'Да, показать' })).toHaveFocus();
+    await userEvent.click(within(ask).getByRole('button', { name: 'Отмена' }));
+    expect(within(solution).queryByText(/Полный перебор/)).not.toBeInTheDocument();
+    fireEvent.keyDown(window, { key: 's' });
+    await userEvent.click(within(solution).getByRole('button', { name: 'Да, показать' }));
+    expect(within(solution).getByText(/Полный перебор/)).toBeInTheDocument();
+  });
+
+  it('hides hints and solution again from the hints header', async () => {
+    await open('/problems/w01-01', 'Pair With Target Sum');
+    const hints = screen.getByRole('region', { name: 'Подсказки' });
+    await userEvent.click(within(hints).getByRole('button', { name: 'Открыть подсказку 1 из 3' }));
+    await userEvent.click(within(hints).getByRole('button', { name: 'Скрыть снова' }));
+    expect(within(hints).queryByText('Подсказка 1 · направление')).not.toBeInTheDocument();
+    expect(within(hints).getByRole('button', { name: 'Открыть подсказку 1 из 3' })).toBeInTheDocument();
+  });
+
+  it('names the neighbours with id, title and key', async () => {
+    await open('/problems/w01-01', 'Pair With Target Sum');
+    const links = within(screen.getByRole('navigation', { name: 'Соседние страницы' })).getAllByRole('link');
+    const next = links.find((a) => a.getAttribute('rel') === 'next')!;
+    expect(next).toHaveAttribute('aria-keyshortcuts', 'j');
+    expect(next).toHaveTextContent('w01-02Tile Rearrangement Check');
+  });
+
   it('renders a class problem', async () => {
     await open('/problems/w02-04', 'Level Ledger');
     expect(document.querySelector('.signature')).toHaveTextContent('new LevelLedger(changes: number[])');

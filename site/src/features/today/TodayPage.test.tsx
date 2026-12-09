@@ -1,4 +1,4 @@
-import { screen } from '@testing-library/react';
+import { fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { renderApp } from '../../test/renderApp';
 
@@ -18,6 +18,23 @@ describe('TodayPage', () => {
     const tasks = screen.getByRole('region', { name: 'Задачи на сегодня' });
     expect(tasks).toHaveTextContent('Pair With Target Sum');
     expect(screen.getByRole('region', { name: 'Ближайшая КТ' })).toHaveTextContent('КТ 1');
+  });
+
+  it('opens the first untried problem of the day with Enter', async () => {
+    at('2027-01-04');
+    const { router } = renderApp('/');
+    const tasks = await screen.findByRole('region', { name: 'Задачи на сегодня' });
+    expect(within(tasks).getByRole('link', { name: 'Открыть задачу' })).toHaveAttribute('aria-keyshortcuts', 'Enter');
+    fireEvent.keyDown(document.body, { key: 'Enter' });
+    await waitFor(() => expect(router.state.location.pathname).toBe('/problems/w01-01'));
+  });
+
+  it('ignores Enter on a focused control, so links and buttons keep their own Enter', async () => {
+    at('2027-01-04');
+    const { router } = renderApp('/');
+    await screen.findByRole('region', { name: 'Задачи на сегодня' });
+    fireEvent.keyDown(screen.getByRole('link', { name: 'Сегодня' }), { key: 'Enter' });
+    expect(router.state.location.pathname).toBe('/');
   });
 
   it('on a holiday points to the next workday', async () => {
