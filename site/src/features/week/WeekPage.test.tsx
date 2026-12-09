@@ -23,6 +23,24 @@ describe('WeekPage', () => {
     expect(within(screen.getByRole('main')).getByText('Пн')).toBeInTheDocument();
   });
 
+  it('lists the ladder steps of a day under its plan problems as extras (TASK-003)', async () => {
+    renderApp('/weeks/W2');
+    await screen.findByRole('heading', { level: 1, name: /^W2 · / });
+    expect(screen.getByText('доп. 0/20')).toBeInTheDocument();
+    const mon = screen.getByRole('heading', { name: 'пн, 11 января' }).closest('li')!;
+    expect(within(mon).getByRole('link', { name: /^Главная: / })).toHaveAttribute('href', '/problems/w02-01');
+    const extras = within(mon).getByRole('region', { name: /^Дополнительно · 3 · ~30 мин$/ });
+    expect(within(extras).getAllByText('доп.')).toHaveLength(3);
+    expect(within(extras).getAllByText(/^Разогрев · /)).toHaveLength(3);
+  });
+
+  it('has no extras in a week without ladder steps', async () => {
+    renderApp('/weeks/W8');
+    await screen.findByRole('heading', { level: 1, name: /^W8 · / });
+    expect(screen.queryByRole('region', { name: /^Дополнительно/ })).not.toBeInTheDocument();
+    expect(screen.queryByText(/^доп\. /)).not.toBeInTheDocument();
+  });
+
   it('says so for an unknown week', async () => {
     renderApp('/weeks/W99');
     expect(await screen.findByRole('heading', { name: 'Неделя не найдена' })).toBeInTheDocument();

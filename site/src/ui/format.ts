@@ -17,6 +17,13 @@ export const formatRange = (from: ISODate, to: ISODate) => `${formatShort(from)}
 /** Attempt timestamp in Warsaw time: "04.01, 10:00" */
 export const formatStamp = (isoTimestamp: string) => stampFmt.format(new Date(isoTimestamp));
 
+/** "~1 ч 50 мин", "~30 мин": a rough total, so always with a tilde. */
+export function formatMinutes(min: number): string {
+  const h = Math.floor(min / 60);
+  const m = min % 60;
+  return `~${h ? `${h} ч` : ''}${h && m ? ' ' : ''}${m || !h ? `${m} мин` : ''}`;
+}
+
 /** plural(5, 'день', 'дня', 'дней') -> 'дней' */
 export function plural(n: number, one: string, few: string, many: string): string {
   const mod10 = n % 10;

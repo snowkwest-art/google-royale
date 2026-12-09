@@ -25,9 +25,9 @@
 
 | Документ | Назначение | Last Updated |
 |---|---|---|
-| [architect-architecture.md](architect-architecture.md) | Архитектура: слои, правила зависимостей, ADR, сущности, ступени, дизайн-система | 2026-12-09 (разделы 11–12: ступени, TASK-002) |
+| [architect-architecture.md](architect-architecture.md) | Архитектура: слои, правила зависимостей, ADR, сущности, ступени, дизайн-система | 2026-12-09 (разделы 11–13: ступени, TASK-002, TASK-003) |
 | [../tasks/TASK-001/writing-plans-plan.md](../tasks/TASK-001/writing-plans-plan.md) | План реализации TASK-001 (31 задача, TDD) | 2026-12-08 |
-| [frontend-design-spec.md](frontend-design-spec.md) | Дизайн-система «Полевой журнал»: токены, типографика, навигация, компоненты, экраны | 2026-12-09 (TASK-002) |
+| [frontend-design-spec.md](frontend-design-spec.md) | Дизайн-система «Полевой журнал»: токены, типографика, навигация, компоненты, экраны | 2026-12-09 (TASK-002, TASK-003) |
 | [../tasks/TASK-002/frontend-design-audit.md](../tasks/TASK-002/frontend-design-audit.md) | Аудит дизайна: навигация, UX, визуальная система (35 находок) | 2026-12-09 |
 
 Шаблон `spec-desc.md`, на который ссылается навык `architect`, в репозитории отсутствует. Структура `architect-architecture.md` задана в его вступлении.
@@ -44,6 +44,7 @@
 | LF во всём репозитории (`.gitattributes`) | ADR-006 | TASK-001 |
 | Деплой через GitHub Actions с гейтами контента и тестов | ADR-007 | TASK-001 |
 | Ступени по желанию: вне плана и КТ, все уровни открыты, «Пропустить» ничего не отмечает | architect-architecture.md §11 | TASK-001 |
+| Ступени в календаре как «доп.»: предложенный день по правилу (`domain/extras.ts`), не дата плана; главные задачи с чернильной полосой | architect-architecture.md §13 | TASK-003 |
 | Дизайн-система «Полевой журнал»: у каждого цвета одна роль (ручка, маркер, статусы), статус = форма + цвет | frontend-design-spec.md | TASK-002 |
 | Самохостинг шрифтов: Golos Text, Source Serif 4, JetBrains Mono (`@fontsource`) | frontend-design-spec.md | TASK-002 |
 | Навигация: «Эта неделя» + «Все недели» вместо полного дерева, единая ContextBar, маршрут из 17 станций | frontend-design-spec.md | TASK-002 |
@@ -63,3 +64,4 @@
 |---|---|---|
 | TASK-001 · Сайт подготовки | Реализовано (+ ступени по желанию внутри паттернов) | `tasks/TASK-001/requirements-analyst-requirements.md`, `tasks/TASK-001/brainstorming-design.md`, `specs/architect-architecture.md#task-001` |
 | TASK-002 · Аудит и дизайн-система | Внедрено в `site/`, код-ревью пройдено, готово к деплою | `tasks/TASK-002/frontend-design-audit.md`, `tasks/TASK-002/frontend-design-preview.html`, `specs/frontend-design-spec.md`, `tasks/TASK-002/code-reviewer-report.md` |
+| TASK-003 · Доп. задачи в календаре и роадмапе | Реализовано | `tasks/TASK-003/brainstorming-design.md`, `specs/architect-architecture.md#13-task-003-дополнительные-задачи-в-календаре-и-роадмапе-выделение-главных-2026-12-09` |

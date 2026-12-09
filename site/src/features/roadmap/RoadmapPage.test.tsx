@@ -13,6 +13,15 @@ describe('RoadmapPage', () => {
     expect(within(screen.getByRole('main')).getAllByRole('heading', { level: 2 })).toHaveLength(4);
   });
 
+  it('counts the extras of a week next to its plan progress (TASK-003)', async () => {
+    renderApp('/roadmap');
+    await screen.findByRole('heading', { name: 'Роадмап' });
+    const row = (id: string) => within(screen.getByRole('main')).getAllByRole('listitem').find((li) => li.querySelector('.wtable__id')?.textContent === id)!;
+    expect(row('W2')).toHaveTextContent('0 из 4');
+    expect(within(row('W2')).getByText('доп. 0/20')).toBeInTheDocument();
+    expect(row('W8')).not.toHaveTextContent('доп.');
+  });
+
   it('marks the current week and links checkpoints', async () => {
     vi.useFakeTimers({ toFake: ['Date'] });
     vi.setSystemTime(new Date('2027-01-12T09:00:00Z'));

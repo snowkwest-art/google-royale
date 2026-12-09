@@ -18,7 +18,7 @@ export default function RoadmapPage() {
   const route = routeModel(today, status);
   const current = route.stations.find((s) => s.current)?.id ?? null;
   const focus = focusWeekId(today);
-  const { byWeek } = route;
+  const { byWeek, extrasByWeek } = route;
 
   return (
     <section className="page">
@@ -34,6 +34,7 @@ export default function RoadmapPage() {
             {phase.weeks.map((id) => {
               const w = weekById.get(id)!;
               const t = byWeek.get(id) ?? { done: 0, total: 0 };
+              const te = extrasByWeek.get(id);
               const cp = w.checkpoint ? checkpointById.get(w.checkpoint) : undefined;
               const isCurrent = id === current;
               return (
@@ -44,16 +45,23 @@ export default function RoadmapPage() {
                     {w.topic}
                     {isCurrent && <span className="mark wtable__now">сейчас</span>}
                   </span>
-                  {w.problems.length ? (
-                    <span className="wtable__prog">
-                      <span className="minibar" aria-hidden="true">
-                        <i style={{ '--fill': `${t.total ? (t.done / t.total) * 100 : 0}%` } as CSSProperties} />
+                  <span className="wtable__cell">
+                    {w.problems.length ? (
+                      <span className="wtable__prog">
+                        <span className="minibar" aria-hidden="true">
+                          <i style={{ '--fill': `${t.total ? (t.done / t.total) * 100 : 0}%` } as CSSProperties} />
+                        </span>
+                        <span>{t.done} из {t.total}</span>
                       </span>
-                      <span>{t.done} из {t.total}</span>
-                    </span>
-                  ) : (
-                    <span className="wtable__prog meta">{MODE_LABEL[w.mode]}</span>
-                  )}
+                    ) : (
+                      <span className="wtable__prog meta">{MODE_LABEL[w.mode]}</span>
+                    )}
+                    {te && (
+                      <span className="wtable__extra" title="Дополнительные задачи недели: не входят в план, КТ и прогресс">
+                        доп. {te.done}/{te.total}
+                      </span>
+                    )}
+                  </span>
                   <span className="wtable__kt">
                     {cp && (
                       <Link to={`/checkpoints/${cp.id}`} className="kt-link">

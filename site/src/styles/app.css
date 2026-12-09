@@ -105,6 +105,9 @@ kbd {
 .dayrow.is-today .dayrow__d, .dayrow.is-today .dayrow__t { color: var(--marker-ink); }
 .dayrow.is-today .sm--todo { box-shadow: inset 0 0 0 1.5px var(--marker-ink); }
 .dayrow.is-off .dayrow__t { color: var(--ink-3); font-style: italic; }
+.dayrow:not(.is-off):not(.dayrow--extra) .dayrow__t { font-weight: 500; }
+.dayrow--extra .dayrow__t { font: 500 12px var(--font-mono); color: var(--ink-3); }
+.dayrow--extra .dayrow__t:hover { text-decoration: underline; }
 .sb-toggle { display: inline-flex; align-items: center; gap: 4px; min-height: 24px; padding: 0; border: 0; background: none; cursor: pointer; font: inherit; letter-spacing: inherit; text-transform: inherit; color: inherit; }
 .sb-toggle:hover { color: var(--ink); }
 .sb-toggle .icon { width: 14px; height: 14px; transform: rotate(-90deg); transition: transform var(--t-fast); }
@@ -363,8 +366,10 @@ textarea { width: 100%; resize: vertical; }
 .wd.is-off { background: var(--hatch), var(--paper-raised); }
 .wd__head { display: flex; justify-content: space-between; font: 500 11px var(--font-mono); color: var(--ink-3); text-transform: uppercase; letter-spacing: .06em; }
 .wd__head .mark { text-transform: none; letter-spacing: 0; }
-.wd__item { display: flex; align-items: center; gap: 6px; font: 500 12px var(--font-mono); color: var(--ink); min-height: 24px; }
+.wd__item { display: flex; align-items: center; gap: 6px; font: 600 12px var(--font-mono); color: var(--ink); min-height: 24px; }
 .wd__note { font-size: 12px; color: var(--ink-3); font-style: italic; }
+.wd__extra { font: 500 11px var(--font-mono); color: var(--ink-3); }
+.wd__extra:hover { text-decoration: underline; }
 .countdown { display: flex; align-items: baseline; gap: 8px; margin: 0 0 var(--s-2); }
 .countdown b { font: 600 44px/44px var(--font-display); }
 .list { list-style: none; padding: 0; }
@@ -387,6 +392,16 @@ textarea { width: 100%; resize: vertical; }
 .prow__src { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--ink-3); min-width: 0; }
 .prow__src a { color: var(--ink-3); }
 .prow__min { font: 500 12px var(--font-mono); color: var(--ink-3); text-align: right; }
+/* TASK-003: a plan problem in the calendar carries an ink bar; a ladder step is compact and muted. */
+.prow--main { box-shadow: inset 3px 0 0 var(--ink); padding-left: 12px; }
+.prow--extra { min-height: 36px; padding-left: 12px; border-top-style: dashed; }
+.prow--extra .prow__title { color: var(--ink-2); font-weight: 400; font-size: 14px; }
+/* Ladder ids (two-pointers-l0-1) do not fit the id column; the level and "доп." say enough, titles stay aligned. */
+.prow--extra .prow__id { visibility: hidden; }
+.prow--extra .prow__src { white-space: nowrap; overflow: hidden; }
+.extras { margin-top: var(--s-2); }
+.extras__head { margin: 0; padding: 6px 0 6px 12px; color: var(--ink-3); border-top: 1px solid var(--rule); }
+.extras__head .mono { font-family: var(--font-mono); letter-spacing: 0; text-transform: none; }
 
 /* ===================================================================== roadmap */
 .phase .sec-head { margin-top: var(--s-8); }
@@ -399,6 +414,8 @@ textarea { width: 100%; resize: vertical; }
 .wtable__topic { min-width: 0; }
 .wtable__now { margin-left: 8px; font-size: 12px; }
 .wtable__prog { display: inline-flex; align-items: center; gap: 10px; font: 500 12px var(--font-mono); color: var(--ink-2); }
+.wtable__cell { display: grid; gap: 2px; }
+.wtable__extra { font: 500 11px var(--font-mono); color: var(--ink-3); }
 
 /* ===================================================================== week */
 .days { list-style: none; padding: 0; display: grid; gap: var(--s-2); }
@@ -409,6 +426,7 @@ textarea { width: 100%; resize: vertical; }
 .day.is-today { background: var(--paper-raised); box-shadow: inset 3px 0 0 var(--marker); }
 .day__today { position: absolute; right: var(--s-3); top: var(--s-3); font-size: 12px; }
 .day .prow { padding-inline: 0; }
+.day .prow--main, .day .prow--extra { padding-left: 12px; }
 .day-rules { display: grid; gap: var(--s-2); margin: 0; }
 .day-rules div { display: grid; grid-template-columns: 40px 1fr; gap: var(--s-3); padding: var(--s-2) 0; border-top: 1px solid var(--rule); }
 .day-rules dt { font: 600 12px var(--font-mono); color: var(--ink-2); }

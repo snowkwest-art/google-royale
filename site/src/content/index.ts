@@ -1,5 +1,6 @@
 // Static content compiled at build time, plus lookups. Imported by features and app.
 import index from 'virtual:content-index';
+import { buildExtrasSchedule } from '../domain/extras';
 import type { Checkpoint, LadderLevel, PatternNode, ProblemIndexItem, Week } from './types';
 
 export const roadmap = index.roadmap;
@@ -7,6 +8,8 @@ export const problems: ProblemIndexItem[] = index.problems;
 export const planProblems = problems.filter((p) => p.kind === 'plan');
 /** Optional ladder steps: outside the plan, checkpoints and re-solving. */
 export const ladderProblems = problems.filter((p) => p.kind === 'ladder');
+/** TASK-003: a suggested day for each ladder step, built once; the calendar shows them as "доп.". */
+export const extrasSchedule = buildExtrasSchedule(roadmap, planProblems, ladderProblems);
 
 export const problemById = new Map(problems.map((p) => [p.id, p]));
 export const weekById = new Map<string, Week>(roadmap.weeks.map((w) => [w.id, w]));

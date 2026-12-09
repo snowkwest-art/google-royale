@@ -1,6 +1,7 @@
 import { Link, NavLink, useLocation } from 'react-router';
-import { planProblems, problemById, roadmap, weekById } from '../content';
+import { extrasSchedule, planProblems, problemById, roadmap, weekById } from '../content';
 import { dayKey, weekDays } from '../domain/calendar';
+import { extrasOn } from '../domain/extras';
 import { countByStatus, tally } from '../domain/metrics';
 import { problemsOn, problemsOfWeek } from '../domain/selectors';
 import { dayLine, focusWeekId, routeModel } from '../features/roadmap/routeModel';
@@ -109,19 +110,31 @@ export function Sidebar({ onHelp }: { onHelp: () => void }) {
             {weekDays(roadmap, focus).map((d) => {
               const key = dayKey(d.date);
               const items = problemsOn(planProblems, d.date);
+              const extras = extrasOn(extrasSchedule, d.date);
               const isToday = d.date === today;
               const cls = `dayrow${isToday ? ' is-today' : ''}${d.holiday || !items.length ? ' is-off' : ''}`;
-              if (d.holiday || !items.length) {
+              const current = isToday ? 'date' : undefined;
+              // TASK-003: one muted line per day for the ladder steps, linking to the week where they are listed.
+              const extraRow = extras.length > 0 && (
+                <li key={`${d.date}-extra`} className={`dayrow dayrow--extra${isToday ? ' is-today' : ''}`} aria-current={current}>
+                  <span className="dayrow__d">{!items.length && key ? DAY_LABEL[key] : ''}</span>
+                  <span />
+                  <Link to={`/weeks/${focusId}`} className="dayrow__t" title="Дополнительные задачи дня: не входят в план">
+                    +{extras.length} доп.
+                  </Link>
+                </li>
+              );
+              if (d.holiday || (!items.length && !extras.length)) {
                 return (
-                  <li key={d.date} className={cls} aria-current={isToday ? 'date' : undefined}>
+                  <li key={d.date} className={cls} aria-current={current}>
                     <span className="dayrow__d">{key ? DAY_LABEL[key] : ''}</span>
                     <span />
                     <span className="dayrow__t">{d.holiday ? 'праздник' : 'без новых задач'}</span>
                   </li>
                 );
               }
-              return items.map((p, i) => (
-                <li key={p.id} className={cls} aria-current={isToday ? 'date' : undefined}>
+              return [...items.map((p, i) => (
+                <li key={p.id} className={cls} aria-current={current}>
                   <span className="dayrow__d">{i === 0 && key ? DAY_LABEL[key] : ''}</span>
                   <StatusDot status={status(p.id)} />
                   <NavLink
@@ -132,7 +145,7 @@ export function Sidebar({ onHelp }: { onHelp: () => void }) {
                     {p.title ?? p.source.title}
                   </NavLink>
                 </li>
-              ));
+              )), extraRow];
             })}
           </ul>
         )}

@@ -1,8 +1,9 @@
 // Data for the Route (ui/Route.tsx) and the "day N of M" line: shared by Today, Roadmap and the sidebar.
-import { planProblems, roadmap } from '../../content';
+import { extrasSchedule, planProblems, roadmap } from '../../content';
 import type { ISODate } from '../../content/types';
 import { daysBetween, positionOf } from '../../domain/calendar';
-import { tallyBy } from '../../domain/metrics';
+import { extrasOfWeek } from '../../domain/extras';
+import { tally, tallyBy, type Tally } from '../../domain/metrics';
 import type { Status } from '../../domain/types';
 import type { RoutePhase, RoutePin, RouteStation } from '../../ui/Route';
 
@@ -53,7 +54,13 @@ export function routeModel(today: ISODate, statusOf: (id: string) => Status) {
     const passed = days.filter((d) => d <= today).length;
     pin = i + Math.min(0.85, Math.max(0.15, days.length ? (passed - 0.5) / days.length : 0.5));
   }
-  return { stations, phases, pin, byWeek };
+  // TASK-003: ladder steps per week, shown as "доп. n/m" in the roadmap table; the route stays plan-only.
+  const extrasByWeek = new Map<string, Tally>();
+  for (const w of roadmap.weeks) {
+    const extras = extrasOfWeek(extrasSchedule, w);
+    if (extras.length) extrasByWeek.set(w.id, tally(extras, statusOf));
+  }
+  return { stations, phases, pin, byWeek, extrasByWeek };
 }
 
 /** "день 7 из 74" inside the plan; a countdown before it; a closing line after it. */

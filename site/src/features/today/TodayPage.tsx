@@ -1,8 +1,9 @@
 import type { ReactNode } from 'react';
 import { Link, useNavigate } from 'react-router';
-import { ladderLevelTitle, ladderProblems, patternTitle, phaseTitle, planProblems, problemById, roadmap } from '../../content';
+import { extrasSchedule, ladderLevelTitle, ladderProblems, patternTitle, phaseTitle, planProblems, problemById, roadmap } from '../../content';
 import type { ISODate, ProblemIndexItem, Week } from '../../content/types';
 import { dayKey, daysBetween, isHoliday, nextWorkday, positionOf, weekDays, type Position } from '../../domain/calendar';
+import { extrasOn } from '../../domain/extras';
 import { countByStatus, tally } from '../../domain/metrics';
 import { problemsOn, problemsOfWeek } from '../../domain/selectors';
 import type { Status } from '../../domain/types';
@@ -139,6 +140,7 @@ function WeekStrip({ week, status, today }: { week: Week; status: StatusFn; toda
       {weekDays(roadmap, week).map((d) => {
         const key = dayKey(d.date);
         const items = problemsOn(planProblems, d.date);
+        const extras = extrasOn(extrasSchedule, d.date);
         const isToday = d.date === today;
         return (
           <li
@@ -152,12 +154,19 @@ function WeekStrip({ week, status, today }: { week: Week; status: StatusFn; toda
             </span>
             {d.holiday ? (
               <span className="wd__note">праздник</span>
-            ) : items.length ? (
-              items.map((p) => (
-                <Link key={p.id} to={`/problems/${p.id}`} className="wd__item" title={p.title ?? p.source.title}>
-                  <StatusDot status={status(p.id)} />{p.id}
-                </Link>
-              ))
+            ) : items.length || extras.length ? (
+              <>
+                {items.map((p) => (
+                  <Link key={p.id} to={`/problems/${p.id}`} className="wd__item" title={p.title ?? p.source.title}>
+                    <StatusDot status={status(p.id)} />{p.id}
+                  </Link>
+                ))}
+                {extras.length > 0 && (
+                  <Link to={`/weeks/${week.id}`} className="wd__extra" title="Дополнительные задачи дня: не входят в план">
+                    +{extras.length} доп.
+                  </Link>
+                )}
+              </>
             ) : (
               <span className="wd__note">без новых задач</span>
             )}
@@ -168,19 +177,20 @@ function WeekStrip({ week, status, today }: { week: Week; status: StatusFn; toda
   );
 }
 
-/** Optional ladder of the week's patterns: per-level pips and the next step to try (A-02). */
-function LadderCard({ weekId, status }: { weekId: string; status: StatusFn }) {
+/** Optional ladder of the week's patterns: per-level pips and the next step to try (A-02); today's steps first (TASK-003). */
+function LadderCard({ weekId, status, today }: { weekId: string; status: StatusFn; today: ISODate }) {
   const patterns = roadmap.patterns.filter((p) => p.week === weekId && ladderProblems.some((s) => s.patterns[0] === p.id));
   if (!patterns.length) return null;
   return (
     <section className="card" aria-labelledby="today-ladder">
       <div className="card__head">
         <h2 id="today-ladder" className="t-label">Ступени</h2>
-        <span className="t-small meta">необязательно</span>
+        <span className="t-small meta">доп.</span>
       </div>
       {patterns.map((pattern) => {
         const steps = ladderProblems.filter((s) => s.patterns[0] === pattern.id);
-        const next = steps.find((s) => status(s.id) === 'todo');
+        const todays = extrasOn(extrasSchedule, today).filter((s) => s.patterns[0] === pattern.id);
+        const next = todays.find((s) => status(s.id) === 'todo') ?? steps.find((s) => status(s.id) === 'todo');
         return (
           <div key={pattern.id} className="ladder-mini">
             <Link to={`/patterns/${pattern.id}`} className="ladder-mini__title">{pattern.title}</Link>
@@ -312,7 +322,7 @@ export default function TodayPage() {
             <p className="t-small meta">задач плана с попыткой</p>
           </section>
 
-          {focusWeek && <LadderCard weekId={focusWeek.id} status={status} />}
+          {focusWeek && <LadderCard weekId={focusWeek.id} status={status} today={today} />}
         </div>
       </div>
     </section>

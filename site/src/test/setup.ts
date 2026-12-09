@@ -7,7 +7,7 @@ import { progressStore } from '../progress/store';
 
 // The first visit to a page in a run compiles the content index and lazy chunks on demand; with every
 // worker doing so at once, that can exceed the default 1 s of findBy*/waitFor.
-configure({ asyncUtilTimeout: 5000 });
+configure({ asyncUtilTimeout: 10_000 }); // below the 15 s testTimeout of the app project
 
 // jsdom does not implement layout APIs.
 window.scrollTo = vi.fn() as unknown as typeof window.scrollTo;

@@ -35,7 +35,7 @@ function Ladder({ steps, progress }: { steps: ProblemIndexItem[]; progress: Prog
   const levels = roadmap.ladder_rules.levels.map((l) => ({ ...l, steps: steps.filter((p) => p.level === l.level) }));
   return (
     <section aria-labelledby="ladder-h" className="ladder">
-      <SectionHeader id="ladder-h" aside={<span className="tag">необязательно</span>}>Ступени по желанию</SectionHeader>
+      <SectionHeader id="ladder-h" aside={<span className="tag" title="Дополнительные: не входят в план, КТ и прогресс">доп.</span>}>Ступени по желанию</SectionHeader>
       <p className="t-small meta">Не входят в план и КТ, не перерешиваются. Любую задачу можно пропустить.</p>
       {levels.filter((l) => l.steps.length).map((l) => {
         const t = tally(l.steps, status);

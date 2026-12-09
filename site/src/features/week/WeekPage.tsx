@@ -1,17 +1,19 @@
 import { Link, useParams } from 'react-router';
-import { checkpointById, hasTheory, phaseTitle, planProblems, roadmap, weekById } from '../../content';
-import type { Resource } from '../../content/types';
+import { checkpointById, extrasSchedule, hasTheory, ladderLevelTitle, phaseTitle, planProblems, roadmap, weekById } from '../../content';
+import type { ProblemIndexItem, Resource } from '../../content/types';
 import { weekDays, type DayKey } from '../../domain/calendar';
+import { extrasOfWeek, extrasOn, totalMinutes } from '../../domain/extras';
 import { tally } from '../../domain/metrics';
 import { problemsOfWeek } from '../../domain/selectors';
 import { statusOf } from '../../progress/schema';
 import { useProgress } from '../../progress/store';
 import { ExternalLink, StatusDot } from '../../ui/Badges';
-import { formatDay, formatRange } from '../../ui/format';
+import { formatDay, formatMinutes, formatRange } from '../../ui/format';
 import { useToday } from '../../ui/hooks';
 import { DAY_LABEL, MODE_LABEL } from '../../ui/labels';
 import { ContextBar, NotFound, SectionHeader } from '../../ui/Nav';
 import { ProblemRow } from '../../ui/ProblemRow';
+import type { Status } from '../../domain/types';
 
 /** A resource without a real URL (null or the generic BFE page) is plain text, not a dead-looking link. */
 const GENERIC_URLS = new Set(['https://bigfrontend.dev/problem']);
@@ -39,6 +41,22 @@ function Resources({ title, items, note }: { title: string; items: Resource[]; n
   );
 }
 
+/** TASK-003: the day's ladder steps under its plan problems; always open, so no state. */
+function DayExtras({ date, items, status, today }: { date: string; items: readonly ProblemIndexItem[]; status: (id: string) => Status; today: boolean }) {
+  if (!items.length) return null;
+  const id = `extras-${date}`;
+  return (
+    <section className="extras" aria-labelledby={id}>
+      <h4 id={id} className="extras__head t-label">
+        Дополнительно <span className="mono">· {items.length} · {formatMinutes(totalMinutes(items))}</span>
+      </h4>
+      {items.map((p) => (
+        <ProblemRow key={p.id} item={p} status={status(p.id)} today={today} variant="extra" note={ladderLevelTitle(p.level ?? 0)} />
+      ))}
+    </section>
+  );
+}
+
 /** FR-002: everything about one week. */
 export default function WeekPage() {
   const { weekId = '' } = useParams();
@@ -53,6 +71,8 @@ export default function WeekPage() {
   const items = problemsOfWeek(planProblems, week.id);
   const status = (id: string) => statusOf(progress, id);
   const t = tally(items, status);
+  const extras = extrasOfWeek(extrasSchedule, week);
+  const te = tally(extras, status);
   const conspectuses = roadmap.patterns.filter((p) => p.week === week.id && hasTheory(p.id));
   const checkpoint = week.checkpoint ? checkpointById.get(week.checkpoint) : undefined;
   const hasStudy = week.theory.length > 0 || conspectuses.length > 0 || week.implement.length > 0;
@@ -76,6 +96,7 @@ export default function WeekPage() {
           <span>{MODE_LABEL[week.mode]}</span>
           <span>рабочих дней: {week.workdays.length}</span>
           {items.length > 0 && <span>с попыткой {t.done}/{t.total}</span>}
+          {extras.length > 0 && <span className="meta" title="Дополнительные задачи: не входят в план, КТ и прогресс">доп. {te.done}/{te.total}</span>}
         </p>
       </header>
       <div className="split">
@@ -105,8 +126,9 @@ export default function WeekPage() {
                     </h3>
                     {isToday && <span className="mark day__today">сегодня</span>}
                     {items.filter((p) => p.date === d.date).map((p) => (
-                      <ProblemRow key={p.id} item={p} status={status(p.id)} today={isToday} />
+                      <ProblemRow key={p.id} item={p} status={status(p.id)} today={isToday} variant="main" />
                     ))}
+                    <DayExtras date={d.date} items={extrasOn(extrasSchedule, d.date)} status={status} today={isToday} />
                   </li>
                 );
               })}
