@@ -94,6 +94,8 @@ while (fast && fast.next) {
 
 Дальше в плане: Container With Most Water (W5), 3Sum и Longest Palindromic Substring (W12), Trapping Rain Water (W14).
 
+Дополнительные ступени темы, по желанию: [разогрев, лёгкие и вход в medium](../booklets/ladder-two-pointers.md).
+
 ## Теория из плана
 
 - [Видео Фатина, 0:40 — два указателя](https://www.youtube.com/watch?v=cpuRbnWEPio&t=40s)

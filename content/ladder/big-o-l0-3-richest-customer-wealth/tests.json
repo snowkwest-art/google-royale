@@ -1,0 +1,122 @@
+{
+  "function": "maxWealth",
+  "compare": "exact",
+  "cases": [
+    {
+      "name": "example-three-customers",
+      "example": true,
+      "args": [
+        [
+          [
+            3,
+            5
+          ],
+          [
+            9,
+            1
+          ],
+          [
+            2,
+            2
+          ]
+        ]
+      ],
+      "expected": 10
+    },
+    {
+      "name": "example-single",
+      "example": true,
+      "args": [
+        [
+          [
+            7
+          ]
+        ]
+      ],
+      "expected": 7
+    },
+    {
+      "name": "single-row",
+      "args": [
+        [
+          [
+            2,
+            3,
+            4
+          ]
+        ]
+      ],
+      "expected": 9
+    },
+    {
+      "name": "single-column",
+      "args": [
+        [
+          [
+            4
+          ],
+          [
+            9
+          ],
+          [
+            1
+          ]
+        ]
+      ],
+      "expected": 9
+    },
+    {
+      "name": "tie",
+      "args": [
+        [
+          [
+            5,
+            5
+          ],
+          [
+            1,
+            9
+          ]
+        ]
+      ],
+      "expected": 10
+    },
+    {
+      "name": "last-is-richest",
+      "args": [
+        [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            3
+          ]
+        ]
+      ],
+      "expected": 6
+    },
+    {
+      "name": "perf-1000x1000",
+      "perf": true,
+      "timeLimitMs": 250,
+      "args": [
+        {
+          "$gen": "repeat",
+          "value": {
+            "$gen": "repeat",
+            "value": 1000,
+            "count": 1000
+          },
+          "count": 1000
+        }
+      ],
+      "expected": 1000000
+    }
+  ]
+}

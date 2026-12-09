@@ -40,11 +40,13 @@ const generators = {
     return out;
   },
   repeat({ value, count, as }) {
-    if (typeof value === 'string' && as !== 'array') return value.repeat(count);
-    return Array.from({ length: count }, () => structuredClone(value));
+    const v = resolve(value);
+    if (typeof v === 'string' && as !== 'array') return v.repeat(count);
+    return Array.from({ length: count }, () => structuredClone(v));
   },
   cycle({ values, n }) {
-    return Array.from({ length: n }, (_, i) => structuredClone(values[i % values.length]));
+    const vs = resolve(values);
+    return Array.from({ length: n }, (_, i) => structuredClone(vs[i % vs.length]));
   },
   randomInts({ n, min, max, seed = 1 }) {
     const rnd = mulberry32(seed);

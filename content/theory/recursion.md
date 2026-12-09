@@ -88,6 +88,8 @@ while (stack.length) {
 - [w03-03 Reverse Undo History](../problems/w03-03-reverse-undo-history/problem.md) — рекурсивный разворот в follow-up и его цена по стеку.
 - Дальше в плане: Invert Binary Tree (W6), Subsets (W9), House Robber (W10).
 
+Дополнительные ступени темы, по желанию: [разогрев, лёгкие и вход в medium](../booklets/ladder-recursion.md).
+
 ## Теория из плана
 
 - [Tech Interview Handbook: Recursion](https://www.techinterviewhandbook.org/algorithms/recursion/)

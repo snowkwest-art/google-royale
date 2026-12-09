@@ -2265,7 +2265,7 @@
       "title": "КТ 2 — решение о подаче",
       "date": "2027-03-12",
       "week": "W10",
-      "boss": "Куратор даёт каждому три незнакомые medium из Grind 169, которых нет в плане и среди разминок. На каждую 5 минут: назвать паттерн и ожидаемую сложность. Одну из трёх решаем на таймер 45 минут.",
+      "boss": "Куратор даёт каждому три незнакомые medium из Grind 169, которых нет в плане, среди разминок и в ступенях. На каждую 5 минут: назвать паттерн и ожидаемую сложность. Одну из трёх решаем на таймер 45 минут.",
       "criteria": [
         {
           "id": "recognition",
@@ -2755,6 +2755,1043 @@
       }
     ]
   },
+  "ladder_rules": {
+    "optional": true,
+    "counts_toward_plan": false,
+    "resolve": "none",
+    "skip_allowed": true,
+    "levels": [
+      {
+        "level": 0,
+        "title": "Разогрев",
+        "opens": "когда открыт узел паттерна: пройдены предпосылки или началась его неделя, что раньше"
+      },
+      {
+        "level": 1,
+        "title": "Лёгкие",
+        "opens": "после 2 решённых задач разогрева",
+        "after": {
+          "level": 0,
+          "solved": 2
+        }
+      },
+      {
+        "level": 2,
+        "title": "Вход в medium",
+        "opens": "после 2 решённых лёгких задач",
+        "after": {
+          "level": 1,
+          "solved": 2
+        }
+      }
+    ]
+  },
+  "ladders": [
+    {
+      "pattern": "big-o",
+      "levels": [
+        {
+          "level": 0,
+          "title": "Разогрев",
+          "problems": [
+            {
+              "id": "big-o-l0-1",
+              "slug": "min-max-sum",
+              "source": {
+                "site": "Original",
+                "title": "Min, Max and Sum",
+                "url": null,
+                "difficulty": "easy"
+              }
+            },
+            {
+              "id": "big-o-l0-2",
+              "slug": "concatenation-of-array",
+              "source": {
+                "site": "LeetCode",
+                "title": "Concatenation of Array",
+                "url": "https://leetcode.com/problems/concatenation-of-array/",
+                "difficulty": "easy"
+              }
+            },
+            {
+              "id": "big-o-l0-3",
+              "slug": "richest-customer-wealth",
+              "source": {
+                "site": "LeetCode",
+                "title": "Richest Customer Wealth",
+                "url": "https://leetcode.com/problems/richest-customer-wealth/",
+                "difficulty": "easy"
+              }
+            }
+          ]
+        },
+        {
+          "level": 1,
+          "title": "Лёгкие",
+          "problems": [
+            {
+              "id": "big-o-l1-1",
+              "slug": "plus-one",
+              "source": {
+                "site": "LeetCode",
+                "title": "Plus One",
+                "url": "https://leetcode.com/problems/plus-one/",
+                "difficulty": "easy"
+              }
+            },
+            {
+              "id": "big-o-l1-2",
+              "slug": "pascals-triangle",
+              "source": {
+                "site": "LeetCode",
+                "title": "Pascal's Triangle",
+                "url": "https://leetcode.com/problems/pascals-triangle/",
+                "difficulty": "easy"
+              }
+            },
+            {
+              "id": "big-o-l1-3",
+              "slug": "third-maximum-number",
+              "source": {
+                "site": "LeetCode",
+                "title": "Third Maximum Number",
+                "url": "https://leetcode.com/problems/third-maximum-number/",
+                "difficulty": "easy"
+              }
+            },
+            {
+              "id": "big-o-l1-4",
+              "slug": "find-all-numbers-disappeared-in-an-array",
+              "source": {
+                "site": "LeetCode",
+                "title": "Find All Numbers Disappeared in an Array",
+                "url": "https://leetcode.com/problems/find-all-numbers-disappeared-in-an-array/",
+                "difficulty": "easy"
+              }
+            }
+          ]
+        },
+        {
+          "level": 2,
+          "title": "Вход в medium",
+          "problems": [
+            {
+              "id": "big-o-l2-1",
+              "slug": "rotate-array",
+              "source": {
+                "site": "LeetCode",
+                "title": "Rotate Array",
+                "url": "https://leetcode.com/problems/rotate-array/",
+                "difficulty": "medium"
+              }
+            },
+            {
+              "id": "big-o-l2-2",
+              "slug": "best-time-to-buy-and-sell-stock-ii",
+              "source": {
+                "site": "LeetCode",
+                "title": "Best Time to Buy and Sell Stock II",
+                "url": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock-ii/",
+                "difficulty": "medium"
+              }
+            },
+            {
+              "id": "big-o-l2-3",
+              "slug": "find-all-duplicates-in-an-array",
+              "source": {
+                "site": "LeetCode",
+                "title": "Find All Duplicates in an Array",
+                "url": "https://leetcode.com/problems/find-all-duplicates-in-an-array/",
+                "difficulty": "medium"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "pattern": "hash-map",
+      "levels": [
+        {
+          "level": 0,
+          "title": "Разогрев",
+          "problems": [
+            {
+              "id": "hash-map-l0-1",
+              "slug": "most-frequent-word",
+              "source": {
+                "site": "Original",
+                "title": "Most Frequent Word",
+                "url": null,
+                "difficulty": "easy"
+              }
+            },
+            {
+              "id": "hash-map-l0-2",
+              "slug": "jewels-and-stones",
+              "source": {
+                "site": "LeetCode",
+                "title": "Jewels and Stones",
+                "url": "https://leetcode.com/problems/jewels-and-stones/",
+                "difficulty": "easy"
+              }
+            },
+            {
+              "id": "hash-map-l0-3",
+              "slug": "number-of-good-pairs",
+              "source": {
+                "site": "LeetCode",
+                "title": "Number of Good Pairs",
+                "url": "https://leetcode.com/problems/number-of-good-pairs/",
+                "difficulty": "easy"
+              }
+            }
+          ]
+        },
+        {
+          "level": 1,
+          "title": "Лёгкие",
+          "problems": [
+            {
+              "id": "hash-map-l1-1",
+              "slug": "first-unique-character-in-a-string",
+              "source": {
+                "site": "LeetCode",
+                "title": "First Unique Character in a String",
+                "url": "https://leetcode.com/problems/first-unique-character-in-a-string/",
+                "difficulty": "easy"
+              }
+            },
+            {
+              "id": "hash-map-l1-2",
+              "slug": "intersection-of-two-arrays",
+              "source": {
+                "site": "LeetCode",
+                "title": "Intersection of Two Arrays",
+                "url": "https://leetcode.com/problems/intersection-of-two-arrays/",
+                "difficulty": "easy"
+              }
+            },
+            {
+              "id": "hash-map-l1-3",
+              "slug": "isomorphic-strings",
+              "source": {
+                "site": "LeetCode",
+                "title": "Isomorphic Strings",
+                "url": "https://leetcode.com/problems/isomorphic-strings/",
+                "difficulty": "easy"
+              }
+            },
+            {
+              "id": "hash-map-l1-4",
+              "slug": "word-pattern",
+              "source": {
+                "site": "LeetCode",
+                "title": "Word Pattern",
+                "url": "https://leetcode.com/problems/word-pattern/",
+                "difficulty": "easy"
+              }
+            }
+          ]
+        },
+        {
+          "level": 2,
+          "title": "Вход в medium",
+          "problems": [
+            {
+              "id": "hash-map-l2-1",
+              "slug": "group-anagrams",
+              "source": {
+                "site": "LeetCode",
+                "title": "Group Anagrams",
+                "url": "https://leetcode.com/problems/group-anagrams/",
+                "difficulty": "medium"
+              }
+            },
+            {
+              "id": "hash-map-l2-2",
+              "slug": "longest-consecutive-sequence",
+              "source": {
+                "site": "LeetCode",
+                "title": "Longest Consecutive Sequence",
+                "url": "https://leetcode.com/problems/longest-consecutive-sequence/",
+                "difficulty": "medium"
+              }
+            },
+            {
+              "id": "hash-map-l2-3",
+              "slug": "insert-delete-getrandom-o1",
+              "source": {
+                "site": "LeetCode",
+                "title": "Insert Delete GetRandom O(1)",
+                "url": "https://leetcode.com/problems/insert-delete-getrandom-o1/",
+                "difficulty": "medium"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "pattern": "two-pointers",
+      "levels": [
+        {
+          "level": 0,
+          "title": "Разогрев",
+          "problems": [
+            {
+              "id": "two-pointers-l0-1",
+              "slug": "sorted-pair-exists",
+              "source": {
+                "site": "Original",
+                "title": "Sorted Pair Exists",
+                "url": null,
+                "difficulty": "easy"
+              }
+            },
+            {
+              "id": "two-pointers-l0-2",
+              "slug": "reverse-string",
+              "source": {
+                "site": "LeetCode",
+                "title": "Reverse String",
+                "url": "https://leetcode.com/problems/reverse-string/",
+                "difficulty": "easy"
+              }
+            },
+            {
+              "id": "two-pointers-l0-3",
+              "slug": "sort-array-by-parity",
+              "source": {
+                "site": "LeetCode",
+                "title": "Sort Array By Parity",
+                "url": "https://leetcode.com/problems/sort-array-by-parity/",
+                "difficulty": "easy"
+              }
+            }
+          ]
+        },
+        {
+          "level": 1,
+          "title": "Лёгкие",
+          "problems": [
+            {
+              "id": "two-pointers-l1-1",
+              "slug": "move-zeroes",
+              "source": {
+                "site": "LeetCode",
+                "title": "Move Zeroes",
+                "url": "https://leetcode.com/problems/move-zeroes/",
+                "difficulty": "easy"
+              }
+            },
+            {
+              "id": "two-pointers-l1-2",
+              "slug": "merge-sorted-array",
+              "source": {
+                "site": "LeetCode",
+                "title": "Merge Sorted Array",
+                "url": "https://leetcode.com/problems/merge-sorted-array/",
+                "difficulty": "easy"
+              }
+            },
+            {
+              "id": "two-pointers-l1-3",
+              "slug": "remove-duplicates-from-sorted-array",
+              "source": {
+                "site": "LeetCode",
+                "title": "Remove Duplicates from Sorted Array",
+                "url": "https://leetcode.com/problems/remove-duplicates-from-sorted-array/",
+                "difficulty": "easy"
+              }
+            },
+            {
+              "id": "two-pointers-l1-4",
+              "slug": "is-subsequence",
+              "source": {
+                "site": "LeetCode",
+                "title": "Is Subsequence",
+                "url": "https://leetcode.com/problems/is-subsequence/",
+                "difficulty": "easy"
+              }
+            }
+          ]
+        },
+        {
+          "level": 2,
+          "title": "Вход в medium",
+          "problems": [
+            {
+              "id": "two-pointers-l2-1",
+              "slug": "two-sum-ii-input-array-is-sorted",
+              "source": {
+                "site": "LeetCode",
+                "title": "Two Sum II - Input Array Is Sorted",
+                "url": "https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/",
+                "difficulty": "medium"
+              }
+            },
+            {
+              "id": "two-pointers-l2-2",
+              "slug": "boats-to-save-people",
+              "source": {
+                "site": "LeetCode",
+                "title": "Boats to Save People",
+                "url": "https://leetcode.com/problems/boats-to-save-people/",
+                "difficulty": "medium"
+              }
+            },
+            {
+              "id": "two-pointers-l2-3",
+              "slug": "remove-duplicates-from-sorted-array-ii",
+              "source": {
+                "site": "LeetCode",
+                "title": "Remove Duplicates from Sorted Array II",
+                "url": "https://leetcode.com/problems/remove-duplicates-from-sorted-array-ii/",
+                "difficulty": "medium"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "pattern": "prefix-sum",
+      "levels": [
+        {
+          "level": 0,
+          "title": "Разогрев",
+          "problems": [
+            {
+              "id": "prefix-sum-l0-1",
+              "slug": "prefix-array",
+              "source": {
+                "site": "Original",
+                "title": "Prefix Array",
+                "url": null,
+                "difficulty": "easy"
+              }
+            },
+            {
+              "id": "prefix-sum-l0-2",
+              "slug": "running-sum-of-1d-array",
+              "source": {
+                "site": "LeetCode",
+                "title": "Running Sum of 1d Array",
+                "url": "https://leetcode.com/problems/running-sum-of-1d-array/",
+                "difficulty": "easy"
+              }
+            },
+            {
+              "id": "prefix-sum-l0-3",
+              "slug": "find-the-highest-altitude",
+              "source": {
+                "site": "LeetCode",
+                "title": "Find the Highest Altitude",
+                "url": "https://leetcode.com/problems/find-the-highest-altitude/",
+                "difficulty": "easy"
+              }
+            }
+          ]
+        },
+        {
+          "level": 1,
+          "title": "Лёгкие",
+          "problems": [
+            {
+              "id": "prefix-sum-l1-1",
+              "slug": "find-pivot-index",
+              "source": {
+                "site": "LeetCode",
+                "title": "Find Pivot Index",
+                "url": "https://leetcode.com/problems/find-pivot-index/",
+                "difficulty": "easy"
+              }
+            },
+            {
+              "id": "prefix-sum-l1-2",
+              "slug": "minimum-value-to-get-positive-step-by-step-sum",
+              "source": {
+                "site": "LeetCode",
+                "title": "Minimum Value to Get Positive Step by Step Sum",
+                "url": "https://leetcode.com/problems/minimum-value-to-get-positive-step-by-step-sum/",
+                "difficulty": "easy"
+              }
+            },
+            {
+              "id": "prefix-sum-l1-3",
+              "slug": "sum-of-all-odd-length-subarrays",
+              "source": {
+                "site": "LeetCode",
+                "title": "Sum of All Odd Length Subarrays",
+                "url": "https://leetcode.com/problems/sum-of-all-odd-length-subarrays/",
+                "difficulty": "easy"
+              }
+            },
+            {
+              "id": "prefix-sum-l1-4",
+              "slug": "left-and-right-sum-differences",
+              "source": {
+                "site": "LeetCode",
+                "title": "Left and Right Sum Differences",
+                "url": "https://leetcode.com/problems/left-and-right-sum-differences/",
+                "difficulty": "easy"
+              }
+            }
+          ]
+        },
+        {
+          "level": 2,
+          "title": "Вход в medium",
+          "problems": [
+            {
+              "id": "prefix-sum-l2-1",
+              "slug": "contiguous-array",
+              "source": {
+                "site": "LeetCode",
+                "title": "Contiguous Array",
+                "url": "https://leetcode.com/problems/contiguous-array/",
+                "difficulty": "medium"
+              }
+            },
+            {
+              "id": "prefix-sum-l2-2",
+              "slug": "subarray-sums-divisible-by-k",
+              "source": {
+                "site": "LeetCode",
+                "title": "Subarray Sums Divisible by K",
+                "url": "https://leetcode.com/problems/subarray-sums-divisible-by-k/",
+                "difficulty": "medium"
+              }
+            },
+            {
+              "id": "prefix-sum-l2-3",
+              "slug": "continuous-subarray-sum",
+              "source": {
+                "site": "LeetCode",
+                "title": "Continuous Subarray Sum",
+                "url": "https://leetcode.com/problems/continuous-subarray-sum/",
+                "difficulty": "medium"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "pattern": "stack",
+      "levels": [
+        {
+          "level": 0,
+          "title": "Разогрев",
+          "problems": [
+            {
+              "id": "stack-l0-1",
+              "slug": "stack-and-queue",
+              "source": {
+                "site": "Original",
+                "title": "Stack and Queue Basics",
+                "url": null,
+                "difficulty": "easy"
+              }
+            },
+            {
+              "id": "stack-l0-2",
+              "slug": "remove-all-adjacent-duplicates-in-string",
+              "source": {
+                "site": "LeetCode",
+                "title": "Remove All Adjacent Duplicates In String",
+                "url": "https://leetcode.com/problems/remove-all-adjacent-duplicates-in-string/",
+                "difficulty": "easy"
+              }
+            },
+            {
+              "id": "stack-l0-3",
+              "slug": "maximum-nesting-depth-of-the-parentheses",
+              "source": {
+                "site": "LeetCode",
+                "title": "Maximum Nesting Depth of the Parentheses",
+                "url": "https://leetcode.com/problems/maximum-nesting-depth-of-the-parentheses/",
+                "difficulty": "easy"
+              }
+            }
+          ]
+        },
+        {
+          "level": 1,
+          "title": "Лёгкие",
+          "problems": [
+            {
+              "id": "stack-l1-1",
+              "slug": "next-greater-element-i",
+              "source": {
+                "site": "LeetCode",
+                "title": "Next Greater Element I",
+                "url": "https://leetcode.com/problems/next-greater-element-i/",
+                "difficulty": "easy"
+              }
+            },
+            {
+              "id": "stack-l1-2",
+              "slug": "implement-stack-using-queues",
+              "source": {
+                "site": "LeetCode",
+                "title": "Implement Stack using Queues",
+                "url": "https://leetcode.com/problems/implement-stack-using-queues/",
+                "difficulty": "easy"
+              }
+            },
+            {
+              "id": "stack-l1-3",
+              "slug": "remove-outermost-parentheses",
+              "source": {
+                "site": "LeetCode",
+                "title": "Remove Outermost Parentheses",
+                "url": "https://leetcode.com/problems/remove-outermost-parentheses/",
+                "difficulty": "easy"
+              }
+            },
+            {
+              "id": "stack-l1-4",
+              "slug": "backspace-string-compare",
+              "source": {
+                "site": "LeetCode",
+                "title": "Backspace String Compare",
+                "url": "https://leetcode.com/problems/backspace-string-compare/",
+                "difficulty": "easy"
+              }
+            }
+          ]
+        },
+        {
+          "level": 2,
+          "title": "Вход в medium",
+          "problems": [
+            {
+              "id": "stack-l2-1",
+              "slug": "daily-temperatures",
+              "source": {
+                "site": "LeetCode",
+                "title": "Daily Temperatures",
+                "url": "https://leetcode.com/problems/daily-temperatures/",
+                "difficulty": "medium"
+              }
+            },
+            {
+              "id": "stack-l2-2",
+              "slug": "decode-string",
+              "source": {
+                "site": "LeetCode",
+                "title": "Decode String",
+                "url": "https://leetcode.com/problems/decode-string/",
+                "difficulty": "medium"
+              }
+            },
+            {
+              "id": "stack-l2-3",
+              "slug": "asteroid-collision",
+              "source": {
+                "site": "LeetCode",
+                "title": "Asteroid Collision",
+                "url": "https://leetcode.com/problems/asteroid-collision/",
+                "difficulty": "medium"
+              }
+            },
+            {
+              "id": "stack-l2-4",
+              "slug": "simplify-path",
+              "source": {
+                "site": "LeetCode",
+                "title": "Simplify Path",
+                "url": "https://leetcode.com/problems/simplify-path/",
+                "difficulty": "medium"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "pattern": "linked-list",
+      "levels": [
+        {
+          "level": 0,
+          "title": "Разогрев",
+          "problems": [
+            {
+              "id": "linked-list-l0-1",
+              "slug": "list-basics",
+              "source": {
+                "site": "Original",
+                "title": "Linked List Basics",
+                "url": null,
+                "difficulty": "easy"
+              }
+            },
+            {
+              "id": "linked-list-l0-2",
+              "slug": "convert-binary-number-in-a-linked-list-to-integer",
+              "source": {
+                "site": "LeetCode",
+                "title": "Convert Binary Number in a Linked List to Integer",
+                "url": "https://leetcode.com/problems/convert-binary-number-in-a-linked-list-to-integer/",
+                "difficulty": "easy"
+              }
+            },
+            {
+              "id": "linked-list-l0-3",
+              "slug": "remove-duplicates-from-sorted-list",
+              "source": {
+                "site": "LeetCode",
+                "title": "Remove Duplicates from Sorted List",
+                "url": "https://leetcode.com/problems/remove-duplicates-from-sorted-list/",
+                "difficulty": "easy"
+              }
+            }
+          ]
+        },
+        {
+          "level": 1,
+          "title": "Лёгкие",
+          "problems": [
+            {
+              "id": "linked-list-l1-1",
+              "slug": "remove-linked-list-elements",
+              "source": {
+                "site": "LeetCode",
+                "title": "Remove Linked List Elements",
+                "url": "https://leetcode.com/problems/remove-linked-list-elements/",
+                "difficulty": "easy"
+              }
+            },
+            {
+              "id": "linked-list-l1-2",
+              "slug": "palindrome-linked-list",
+              "source": {
+                "site": "LeetCode",
+                "title": "Palindrome Linked List",
+                "url": "https://leetcode.com/problems/palindrome-linked-list/",
+                "difficulty": "easy"
+              }
+            },
+            {
+              "id": "linked-list-l1-3",
+              "slug": "intersection-of-two-linked-lists",
+              "source": {
+                "site": "LeetCode",
+                "title": "Intersection of Two Linked Lists",
+                "url": "https://leetcode.com/problems/intersection-of-two-linked-lists/",
+                "difficulty": "easy"
+              }
+            }
+          ]
+        },
+        {
+          "level": 2,
+          "title": "Вход в medium",
+          "problems": [
+            {
+              "id": "linked-list-l2-1",
+              "slug": "remove-nth-node-from-end-of-list",
+              "source": {
+                "site": "LeetCode",
+                "title": "Remove Nth Node From End of List",
+                "url": "https://leetcode.com/problems/remove-nth-node-from-end-of-list/",
+                "difficulty": "medium"
+              }
+            },
+            {
+              "id": "linked-list-l2-2",
+              "slug": "add-two-numbers",
+              "source": {
+                "site": "LeetCode",
+                "title": "Add Two Numbers",
+                "url": "https://leetcode.com/problems/add-two-numbers/",
+                "difficulty": "medium"
+              }
+            },
+            {
+              "id": "linked-list-l2-3",
+              "slug": "swap-nodes-in-pairs",
+              "source": {
+                "site": "LeetCode",
+                "title": "Swap Nodes in Pairs",
+                "url": "https://leetcode.com/problems/swap-nodes-in-pairs/",
+                "difficulty": "medium"
+              }
+            },
+            {
+              "id": "linked-list-l2-4",
+              "slug": "odd-even-linked-list",
+              "source": {
+                "site": "LeetCode",
+                "title": "Odd Even Linked List",
+                "url": "https://leetcode.com/problems/odd-even-linked-list/",
+                "difficulty": "medium"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "pattern": "binary-search",
+      "levels": [
+        {
+          "level": 0,
+          "title": "Разогрев",
+          "problems": [
+            {
+              "id": "binary-search-l0-1",
+              "slug": "lower-bound",
+              "source": {
+                "site": "Original",
+                "title": "Lower Bound",
+                "url": null,
+                "difficulty": "easy"
+              }
+            },
+            {
+              "id": "binary-search-l0-2",
+              "slug": "search-insert-position",
+              "source": {
+                "site": "LeetCode",
+                "title": "Search Insert Position",
+                "url": "https://leetcode.com/problems/search-insert-position/",
+                "difficulty": "easy"
+              }
+            },
+            {
+              "id": "binary-search-l0-3",
+              "slug": "guess-number-higher-or-lower",
+              "source": {
+                "site": "LeetCode",
+                "title": "Guess Number Higher or Lower",
+                "url": "https://leetcode.com/problems/guess-number-higher-or-lower/",
+                "difficulty": "easy"
+              }
+            }
+          ]
+        },
+        {
+          "level": 1,
+          "title": "Лёгкие",
+          "problems": [
+            {
+              "id": "binary-search-l1-1",
+              "slug": "sqrtx",
+              "source": {
+                "site": "LeetCode",
+                "title": "Sqrt(x)",
+                "url": "https://leetcode.com/problems/sqrtx/",
+                "difficulty": "easy"
+              }
+            },
+            {
+              "id": "binary-search-l1-2",
+              "slug": "find-smallest-letter-greater-than-target",
+              "source": {
+                "site": "LeetCode",
+                "title": "Find Smallest Letter Greater Than Target",
+                "url": "https://leetcode.com/problems/find-smallest-letter-greater-than-target/",
+                "difficulty": "easy"
+              }
+            },
+            {
+              "id": "binary-search-l1-3",
+              "slug": "valid-perfect-square",
+              "source": {
+                "site": "LeetCode",
+                "title": "Valid Perfect Square",
+                "url": "https://leetcode.com/problems/valid-perfect-square/",
+                "difficulty": "easy"
+              }
+            },
+            {
+              "id": "binary-search-l1-4",
+              "slug": "arranging-coins",
+              "source": {
+                "site": "LeetCode",
+                "title": "Arranging Coins",
+                "url": "https://leetcode.com/problems/arranging-coins/",
+                "difficulty": "easy"
+              }
+            }
+          ]
+        },
+        {
+          "level": 2,
+          "title": "Вход в medium",
+          "problems": [
+            {
+              "id": "binary-search-l2-1",
+              "slug": "find-minimum-in-rotated-sorted-array",
+              "source": {
+                "site": "LeetCode",
+                "title": "Find Minimum in Rotated Sorted Array",
+                "url": "https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/",
+                "difficulty": "medium"
+              }
+            },
+            {
+              "id": "binary-search-l2-2",
+              "slug": "koko-eating-bananas",
+              "source": {
+                "site": "LeetCode",
+                "title": "Koko Eating Bananas",
+                "url": "https://leetcode.com/problems/koko-eating-bananas/",
+                "difficulty": "medium"
+              }
+            },
+            {
+              "id": "binary-search-l2-3",
+              "slug": "search-a-2d-matrix",
+              "source": {
+                "site": "LeetCode",
+                "title": "Search a 2D Matrix",
+                "url": "https://leetcode.com/problems/search-a-2d-matrix/",
+                "difficulty": "medium"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "pattern": "recursion",
+      "levels": [
+        {
+          "level": 0,
+          "title": "Разогрев",
+          "problems": [
+            {
+              "id": "recursion-l0-1",
+              "slug": "recursive-sum",
+              "source": {
+                "site": "Original",
+                "title": "Recursive Sum",
+                "url": null,
+                "difficulty": "easy"
+              }
+            },
+            {
+              "id": "recursion-l0-2",
+              "slug": "fibonacci-number",
+              "source": {
+                "site": "LeetCode",
+                "title": "Fibonacci Number",
+                "url": "https://leetcode.com/problems/fibonacci-number/",
+                "difficulty": "easy"
+              }
+            },
+            {
+              "id": "recursion-l0-3",
+              "slug": "power-of-two",
+              "source": {
+                "site": "LeetCode",
+                "title": "Power of Two",
+                "url": "https://leetcode.com/problems/power-of-two/",
+                "difficulty": "easy"
+              }
+            }
+          ]
+        },
+        {
+          "level": 1,
+          "title": "Лёгкие",
+          "problems": [
+            {
+              "id": "recursion-l1-1",
+              "slug": "n-th-tribonacci-number",
+              "source": {
+                "site": "LeetCode",
+                "title": "N-th Tribonacci Number",
+                "url": "https://leetcode.com/problems/n-th-tribonacci-number/",
+                "difficulty": "easy"
+              }
+            },
+            {
+              "id": "recursion-l1-2",
+              "slug": "power-of-three",
+              "source": {
+                "site": "LeetCode",
+                "title": "Power of Three",
+                "url": "https://leetcode.com/problems/power-of-three/",
+                "difficulty": "easy"
+              }
+            },
+            {
+              "id": "recursion-l1-3",
+              "slug": "evaluate-boolean-binary-tree",
+              "source": {
+                "site": "LeetCode",
+                "title": "Evaluate Boolean Binary Tree",
+                "url": "https://leetcode.com/problems/evaluate-boolean-binary-tree/",
+                "difficulty": "easy"
+              }
+            },
+            {
+              "id": "recursion-l1-4",
+              "slug": "range-sum-of-bst",
+              "source": {
+                "site": "LeetCode",
+                "title": "Range Sum of BST",
+                "url": "https://leetcode.com/problems/range-sum-of-bst/",
+                "difficulty": "easy"
+              }
+            }
+          ]
+        },
+        {
+          "level": 2,
+          "title": "Вход в medium",
+          "problems": [
+            {
+              "id": "recursion-l2-1",
+              "slug": "powx-n",
+              "source": {
+                "site": "LeetCode",
+                "title": "Pow(x, n)",
+                "url": "https://leetcode.com/problems/powx-n/",
+                "difficulty": "medium"
+              }
+            },
+            {
+              "id": "recursion-l2-2",
+              "slug": "k-th-symbol-in-grammar",
+              "source": {
+                "site": "LeetCode",
+                "title": "K-th Symbol in Grammar",
+                "url": "https://leetcode.com/problems/k-th-symbol-in-grammar/",
+                "difficulty": "medium"
+              }
+            },
+            {
+              "id": "recursion-l2-3",
+              "slug": "find-the-winner-of-the-circular-game",
+              "source": {
+                "site": "LeetCode",
+                "title": "Find the Winner of the Circular Game",
+                "url": "https://leetcode.com/problems/find-the-winner-of-the-circular-game/",
+                "difficulty": "medium"
+              }
+            },
+            {
+              "id": "recursion-l2-4",
+              "slug": "count-and-say",
+              "source": {
+                "site": "LeetCode",
+                "title": "Count and Say",
+                "url": "https://leetcode.com/problems/count-and-say/",
+                "difficulty": "medium"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
   "audit": [
     {
       "row": 1,

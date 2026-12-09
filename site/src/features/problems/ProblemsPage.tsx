@@ -1,16 +1,20 @@
 import { useEffect, useRef } from 'react';
 import { Link, useLocation, useSearchParams } from 'react-router';
-import { patternTitle, problems, roadmap } from '../../content';
+import { ladderLevelTitle, patternTitle, problems, roadmap } from '../../content';
+import type { ProblemIndexItem } from '../../content/types';
 import {
   DEFAULT_FILTERS, filterProblems, filtersToParams, parseFilters, sortProblems,
   type ProblemFilters, type SortKey,
 } from '../../domain/selectors';
 import { statusOf } from '../../progress/schema';
 import { useProgress } from '../../progress/store';
-import { DifficultyBadge, ExternalLink, FormatBadge, StatusDot } from '../../ui/Badges';
+import { DifficultyBadge, FormatBadge, SourceLink, StatusDot } from '../../ui/Badges';
 import { formatShort } from '../../ui/format';
 import { useHotkey } from '../../ui/hooks';
 import { FilterBar } from './FilterBar';
+
+const placeOf = (p: ProblemIndexItem) =>
+  p.kind === 'ladder' ? `ступени · ${ladderLevelTitle(p.level ?? 0)}` : (p.week ?? `пул ${p.poolLevel}`);
 
 const KNOWN = { weeks: roadmap.weeks.map((w) => w.id), patterns: roadmap.patterns.map((p) => p.id) };
 
@@ -27,7 +31,7 @@ function SortHeader({ label, sortKey, filters, onChange }: {
   );
 }
 
-/** FR-007, FR-008: every plan and pool problem; filter state lives in the URL. */
+/** FR-007, FR-008: every plan, pool and ladder problem; filter state lives in the URL. */
 export default function ProblemsPage() {
   const [params, setParams] = useSearchParams();
   const location = useLocation();
@@ -76,12 +80,12 @@ export default function ProblemsPage() {
                 <td>
                   <Link to={`/problems/${p.id}`}>{p.title ?? p.source.title}</Link>
                   <div className="muted small">
-                    <ExternalLink href={p.source.url}>{p.source.title} · {p.source.site}</ExternalLink>
+                    <SourceLink source={p.source} />
                     {!p.hasCard && <span className="tag">карточка готовится</span>}
                   </div>
                 </td>
                 <td><DifficultyBadge difficulty={p.source.difficulty} /></td>
-                <td>{p.week ?? `пул ${p.poolLevel}`}</td>
+                <td>{placeOf(p)}</td>
                 <td>{p.date ? formatShort(p.date) : '—'}</td>
                 <td>{p.format ? <FormatBadge format={p.format} /> : '—'}</td>
                 <td className="small">{p.patterns.map(patternTitle).join(', ')}</td>

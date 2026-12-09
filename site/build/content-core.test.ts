@@ -5,11 +5,12 @@ import {
   buildIndex, compileCard, compileMarkdown, compileTheory, crossCheck,
   extractDetails, normalizeEol, rewriteHref,
 } from './content-core';
-import type { SiteRoadmap } from '../src/content/types';
+import type { CardFrontmatter, SiteRoadmap } from '../src/content/types';
 
 const CONTENT = path.resolve(__dirname, '../../content');
 const read = (...p: string[]) => readFileSync(path.join(CONTENT, ...p), 'utf8');
 const CARD = 'problems/w01-01-pair-with-target-sum';
+const LADDER = 'ladder/hash-map-l1-1-first-unique-character-in-a-string';
 
 describe('normalizeEol', () => {
   it('turns CRLF and lone CR into LF', () => {
@@ -37,6 +38,7 @@ describe('rewriteHref', () => {
     ['../../problems/pool-07-some-title/problem.md', '#/problems/pool-07'],
     ['../theory/hash-map.md', '#/patterns/hash-map'],
     ['https://leetcode.com/problems/two-sum/', 'https://leetcode.com/problems/two-sum/'],
+    ['../booklets/ladder-hash-map.md', '#/problems?scope=ladder&pattern=hash-map'],
   ])('%s -> %s', (href, expected) => {
     expect(rewriteHref(href)).toBe(expected);
   });
@@ -82,8 +84,9 @@ describe('compileCard', () => {
 
   it('keeps every regular section and highlights the starter', () => {
     expect(Object.keys(card.html).sort()).toEqual(
-      ['checklist', 'commonMistakes', 'complexity', 'constraints', 'examples', 'solution', 'statement', 'whyItWorks'],
+      ['commonMistakes', 'complexity', 'constraints', 'examples', 'solution', 'statement', 'whyItWorks'],
     );
+    expect(card.checklist).toContain('<li>');
     expect(card.starter).toContain('export function pairWithTargetSum');
     expect(card.starterHtml).toContain('hljs');
   });
@@ -96,6 +99,30 @@ describe('compileCard', () => {
   it('rejects sections out of order', () => {
     const text = read(CARD, 'problem.md').replace('## Examples', '## Exemples');
     expect(() => compileCard(text, '')).toThrow(/sections must be/);
+  });
+
+  it('compiles a card without a starter file', () => {
+    const bare = compileCard(read(CARD, 'problem.md'), null);
+    expect(bare.starter).toBeNull();
+    expect(bare.starterHtml).toBeNull();
+    expect(bare.html).toEqual(card.html);
+  });
+});
+
+describe('compileCard for a ladder step', () => {
+  const step = compileCard(read(LADDER, 'problem.md'), null, 'ladder');
+
+  it('has hints and a solution but no follow-ups or re-solve checklist', () => {
+    expect(step.frontmatter).toMatchObject({ id: 'hash-map-l1-1', level: 1, optional: true });
+    expect(step.hints).toHaveLength(3);
+    expect(step.followUps).toEqual([]);
+    expect(step.checklist).toBeNull();
+    expect(step.html.solution).toContain('<pre>');
+  });
+
+  it('expects the ladder sections, not the plan ones', () => {
+    expect(() => compileCard(read(LADDER, 'problem.md'), null)).toThrow(/sections must be/);
+    expect(() => compileCard(read(CARD, 'problem.md'), null, 'ladder')).toThrow(/sections must be/);
   });
 });
 
@@ -112,11 +139,31 @@ describe('compileTheory', () => {
 describe('buildIndex and crossCheck', () => {
   const roadmap = JSON.parse(read('roadmap.json')) as SiteRoadmap;
   const card = compileCard(read(CARD, 'problem.md'), read(CARD, 'starter.js'));
-  const index = buildIndex(roadmap, new Map([[card.frontmatter.id, card.frontmatter]]));
+  const step = compileCard(read(LADDER, 'problem.md'), null, 'ladder');
+  const index = buildIndex(roadmap, new Map<string, CardFrontmatter>([
+    [card.frontmatter.id, card.frontmatter],
+    [step.frontmatter.id, step.frontmatter],
+  ]));
 
-  it('lists 62 plan and 23 pool problems', () => {
+  it('lists 62 plan, 23 pool and 82 ladder problems', () => {
     expect(index.filter((p) => p.kind === 'plan')).toHaveLength(62);
     expect(index.filter((p) => p.kind === 'pool')).toHaveLength(23);
+    expect(index.filter((p) => p.kind === 'ladder')).toHaveLength(82);
+  });
+
+  it('puts ladder steps outside the calendar, with their pattern, level and timer', () => {
+    expect(index.find((p) => p.id === 'hash-map-l1-1')).toMatchObject({
+      kind: 'ladder', title: 'First Lonely Letter', hasCard: true, patterns: ['hash-map'], level: 1, order: 1,
+      week: null, phase: null, date: null, format: null, timer_minutes: 20,
+    });
+    expect(index.find((p) => p.id === 'big-o-l0-1')?.source).toEqual(
+      { site: 'Original', title: 'Min, Max and Sum', url: null, difficulty: 'easy' },
+    );
+  });
+
+  it('checks a ladder card against its roadmap entry', () => {
+    expect(crossCheck(step.frontmatter, index)).toEqual([]);
+    expect(crossCheck({ ...step.frontmatter, level: 2 }, index)).toEqual(['hash-map-l1-1: level is 2, roadmap.json says 1']);
   });
 
   it('takes the title from the card and marks hasCard', () => {

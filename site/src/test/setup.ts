@@ -1,9 +1,13 @@
 import '@testing-library/jest-dom/vitest';
-import { cleanup } from '@testing-library/react';
+import { cleanup, configure } from '@testing-library/react';
 import { afterEach, vi } from 'vitest';
 import { emptyProgress } from '../progress/schema';
 import { settingsStore } from '../progress/settings';
 import { progressStore } from '../progress/store';
+
+// The first visit to a page in a run compiles the content index and lazy chunks on demand; with every
+// worker doing so at once, that can exceed the default 1 s of findBy*/waitFor.
+configure({ asyncUtilTimeout: 5000 });
 
 // jsdom does not implement layout APIs.
 window.scrollTo = vi.fn() as unknown as typeof window.scrollTo;

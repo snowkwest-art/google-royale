@@ -1,0 +1,120 @@
+{
+  "function": "playTwice",
+  "compare": "exact",
+  "cases": [
+    {
+      "name": "example-three",
+      "example": true,
+      "args": [
+        [
+          4,
+          8,
+          15
+        ]
+      ],
+      "expected": [
+        4,
+        8,
+        15,
+        4,
+        8,
+        15
+      ]
+    },
+    {
+      "name": "example-one",
+      "example": true,
+      "args": [
+        [
+          7
+        ]
+      ],
+      "expected": [
+        7,
+        7
+      ]
+    },
+    {
+      "name": "empty",
+      "args": [
+        []
+      ],
+      "expected": []
+    },
+    {
+      "name": "duplicates",
+      "args": [
+        [
+          2,
+          2
+        ]
+      ],
+      "expected": [
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "name": "max-value",
+      "args": [
+        [
+          1000000000
+        ]
+      ],
+      "expected": [
+        1000000000,
+        1000000000
+      ]
+    },
+    {
+      "name": "four",
+      "args": [
+        [
+          5,
+          1,
+          9,
+          3
+        ]
+      ],
+      "expected": [
+        5,
+        1,
+        9,
+        3,
+        5,
+        1,
+        9,
+        3
+      ]
+    },
+    {
+      "name": "perf-1e5",
+      "perf": true,
+      "timeLimitMs": 250,
+      "args": [
+        {
+          "$gen": "range",
+          "start": 1,
+          "end": 100001
+        }
+      ],
+      "expected": {
+        "$gen": "concat",
+        "parts": [
+          {
+            "$gen": "range",
+            "start": 1,
+            "end": 100001
+          },
+          {
+            "$gen": "range",
+            "start": 1,
+            "end": 100001
+          }
+        ]
+      }
+    }
+  ]
+}

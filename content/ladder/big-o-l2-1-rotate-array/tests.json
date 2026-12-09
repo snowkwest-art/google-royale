@@ -1,0 +1,179 @@
+{
+  "function": "rotateCarousel",
+  "compare": "exact",
+  "io": {
+    "result": {
+      "mutatedArg": 0
+    }
+  },
+  "cases": [
+    {
+      "name": "example-two-steps",
+      "example": true,
+      "args": [
+        [
+          10,
+          20,
+          30,
+          40,
+          50
+        ],
+        2
+      ],
+      "expected": [
+        40,
+        50,
+        10,
+        20,
+        30
+      ]
+    },
+    {
+      "name": "example-k-larger-than-n",
+      "example": true,
+      "args": [
+        [
+          1,
+          2,
+          3
+        ],
+        4
+      ],
+      "expected": [
+        3,
+        1,
+        2
+      ],
+      "note": "Four steps on three photos is the same as one step."
+    },
+    {
+      "name": "example-zero-steps",
+      "example": true,
+      "args": [
+        [
+          6,
+          9
+        ],
+        0
+      ],
+      "expected": [
+        6,
+        9
+      ]
+    },
+    {
+      "name": "k-equals-n",
+      "args": [
+        [
+          1,
+          2,
+          3,
+          4
+        ],
+        4
+      ],
+      "expected": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "name": "single",
+      "args": [
+        [
+          5
+        ],
+        7
+      ],
+      "expected": [
+        5
+      ]
+    },
+    {
+      "name": "negatives",
+      "args": [
+        [
+          -1,
+          -5,
+          8
+        ],
+        1
+      ],
+      "expected": [
+        8,
+        -1,
+        -5
+      ]
+    },
+    {
+      "name": "huge-k",
+      "args": [
+        [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        1000000000
+      ],
+      "expected": [
+        3,
+        4,
+        5,
+        6,
+        1,
+        2
+      ]
+    },
+    {
+      "name": "n-minus-one",
+      "args": [
+        [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        4
+      ],
+      "expected": [
+        2,
+        3,
+        4,
+        5,
+        1
+      ]
+    },
+    {
+      "name": "perf-1e5-n-minus-1",
+      "perf": true,
+      "timeLimitMs": 250,
+      "args": [
+        {
+          "$gen": "range",
+          "start": 0,
+          "end": 100000
+        },
+        99999
+      ],
+      "expected": {
+        "$gen": "concat",
+        "parts": [
+          {
+            "$gen": "range",
+            "start": 1,
+            "end": 100000
+          },
+          [
+            0
+          ]
+        ]
+      }
+    }
+  ]
+}

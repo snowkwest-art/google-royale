@@ -88,6 +88,8 @@ return false;
 - [w01-02 Tile Rearrangement Check](../problems/w01-02-tile-rearrangement-check/problem.md) — равенство частот.
 - [w01-03 Sticker Slogan](../problems/w01-03-sticker-slogan/problem.md) — частоты как ограниченный ресурс.
 
+Дополнительные ступени темы, по желанию: [разогрев, лёгкие и вход в medium](../booklets/ladder-hash-map.md).
+
 Где паттерн встретится дальше: w00-02 (`Set`), окно с `Map` на W5, Top K Frequent на W7, LRU Cache и Time Based Key-Value Store на W11, Find All Anagrams на W14.
 
 ## Теория из плана

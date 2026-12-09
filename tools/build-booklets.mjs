@@ -47,6 +47,12 @@ function resourceLine(r) {
 async function exists(p) { try { await access(p); return true; } catch { return false; } }
 
 async function main() {
+  let allLadderDirs = [];
+  try { allLadderDirs = await readdir(path.join(CONTENT, 'ladder')); } catch { /* none yet */ }
+  const ladderReady = (pid) => {
+    const ladder = (roadmap.ladders ?? []).find((l) => l.pattern === pid);
+    return Boolean(ladder) && ladder.levels.every((lv) => lv.problems.every((e) => allLadderDirs.some((d) => d.startsWith(`${e.id}-`))));
+  };
   const roadmap = JSON.parse(await readFile(path.join(CONTENT, 'roadmap.json'), 'utf8'));
   const dirs = await readdir(path.join(CONTENT, 'problems'));
   const cardDir = (id) => dirs.find((x) => x.startsWith(`${id}-`));
@@ -82,6 +88,12 @@ async function main() {
       }
     }
     if (conspectuses.length) out.push(...conspectuses, '');
+    const ladderLinks = [];
+    for (const pid of new Set(week.problems.flatMap((p) => p.patterns))) {
+      const node = roadmap.patterns.find((p) => p.id === pid);
+      if (node?.week === week.id && ladderReady(pid)) ladderLinks.push(`- [Ступени по желанию: ${node.title}](ladder-${pid}.md)`);
+    }
+    if (ladderLinks.length) out.push(...ladderLinks, '');
     if (week.implement.length) out.push('## Реализация с нуля', '', ...week.implement.map(resourceLine), '');
     if (week.warmups.length) out.push('## Разминка, 15–20 минут', '', 'Не идёт в счёт задач плана и пропускается первой, если неделя не укладывается.', '', ...week.warmups.map(resourceLine), '');
     if (week.resolve_hint.length) {
@@ -121,6 +133,40 @@ async function main() {
     }
     out.push('---', '', '## Разборы', '', 'Открывать после попытки.', '', ...solutions);
     const file = path.join(CONTENT, 'booklets', `W${week.id.slice(1).padStart(2, '0')}.md`);
+    await writeFile(file, out.join('\n').replace(/\n{3,}/g, '\n\n').trimEnd() + '\n');
+    built.push(path.basename(file));
+  }
+  // ladder booklets: one per pattern whose ladder cards are all built
+  const ladderRoot = path.join(CONTENT, 'ladder');
+  let ladderDirs = [];
+  try { ladderDirs = await readdir(ladderRoot); } catch { /* none yet */ }
+  const LEVEL_NOTE = Object.fromEntries(roadmap.ladder_rules.levels.map((l) => [l.level, l.opens]));
+  for (const ladder of roadmap.ladders ?? []) {
+    if (wanted.length && !wanted.includes(ladder.pattern)) continue;
+    const entries = ladder.levels.flatMap((lv) => lv.problems.map((e) => ({ ...e, level: lv.level, levelTitle: lv.title })));
+    const dirOf = (id) => ladderDirs.find((x) => x.startsWith(`${id}-`));
+    if (!entries.every((e) => dirOf(e.id))) continue;
+    const node = roadmap.patterns.find((p) => p.id === ladder.pattern);
+    const out = [`# Ступени: ${node.title}`, ''];
+    out.push(`Дополнительные задачи к теме ${node.week}. Решать их необязательно: они не входят в 62 задачи плана, не влияют на КТ и не перерешиваются. Уровни открываются по очереди, любой можно пропустить.`, '');
+    for (const lv of ladder.levels) out.push(`- **${lv.title}** (${lv.problems.length}) — ${LEVEL_NOTE[lv.level]}.`);
+    out.push('');
+    if (node.theory && (await exists(path.join(CONTENT, node.theory)))) out.push(`Конспект темы: [${node.title}](../${node.theory})`, '');
+    const solutions = [];
+    let currentLevel = -1;
+    for (const e of entries) {
+      if (e.level !== currentLevel) { out.push(`## ${e.levelTitle}`, ''); currentLevel = e.level; }
+      const { fm, sections } = parseProblemMd(await readFile(path.join(ladderRoot, dirOf(e.id), 'problem.md'), 'utf8'));
+      const get = (t) => sections.find((x) => x.title === t).content;
+      const src = fm.source.site === 'Original' ? 'своя задача-разминка' : `оригинал: [${fm.source.title}](${fm.source.url}) (${fm.source.site}, ${fm.source.difficulty})`;
+      out.push(`### ${e.id} · ${fm.title}`, '', `Ориентир: ${fm.timer_minutes} мин · ${src}`, '', `\`${fm.signature}\``, '');
+      out.push(shiftHeadings(get('Statement'), 2), '');
+      for (const t of ['Examples', 'Constraints', 'Hints']) out.push(`#### ${t}`, '', shiftHeadings(get(t), 2), '');
+      solutions.push(`### ${e.id} · ${fm.title}`, '');
+      for (const t of ['Solution', 'Why it works', 'Complexity', 'Common mistakes']) solutions.push(`#### ${t}`, '', shiftHeadings(get(t), 2), '');
+    }
+    out.push('---', '', '## Разборы', '', 'Открывать после попытки.', '', ...solutions);
+    const file = path.join(CONTENT, 'booklets', `ladder-${ladder.pattern}.md`);
     await writeFile(file, out.join('\n').replace(/\n{3,}/g, '\n\n').trimEnd() + '\n');
     built.push(path.basename(file));
   }

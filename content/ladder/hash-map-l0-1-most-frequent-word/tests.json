@@ -1,0 +1,116 @@
+{
+  "function": "mostFrequentWord",
+  "compare": "exact",
+  "cases": [
+    {
+      "name": "example-clear-winner",
+      "example": true,
+      "args": [
+        [
+          "ok",
+          "lol",
+          "ok",
+          "brb"
+        ]
+      ],
+      "expected": "ok"
+    },
+    {
+      "name": "example-tie",
+      "example": true,
+      "args": [
+        [
+          "yes",
+          "no",
+          "no",
+          "yes"
+        ]
+      ],
+      "expected": "no",
+      "note": "Both words appear twice; \"no\" comes first alphabetically."
+    },
+    {
+      "name": "single",
+      "args": [
+        [
+          "zip"
+        ]
+      ],
+      "expected": "zip"
+    },
+    {
+      "name": "all-distinct",
+      "args": [
+        [
+          "b",
+          "a",
+          "c"
+        ]
+      ],
+      "expected": "a"
+    },
+    {
+      "name": "inherited-key-trap",
+      "args": [
+        [
+          "constructor",
+          "constructor",
+          "a"
+        ]
+      ],
+      "expected": "constructor"
+    },
+    {
+      "name": "three-way-tie",
+      "args": [
+        [
+          "c",
+          "b",
+          "a",
+          "c",
+          "b",
+          "a"
+        ]
+      ],
+      "expected": "a"
+    },
+    {
+      "name": "winner-later",
+      "args": [
+        [
+          "x",
+          "y",
+          "y",
+          "y",
+          "x"
+        ]
+      ],
+      "expected": "y"
+    },
+    {
+      "name": "perf-1e5-tie",
+      "perf": true,
+      "timeLimitMs": 250,
+      "args": [
+        {
+          "$gen": "concat",
+          "parts": [
+            {
+              "$gen": "repeat",
+              "value": "ab",
+              "count": 50000,
+              "as": "array"
+            },
+            {
+              "$gen": "repeat",
+              "value": "aa",
+              "count": 50000,
+              "as": "array"
+            }
+          ]
+        }
+      ],
+      "expected": "aa"
+    }
+  ]
+}

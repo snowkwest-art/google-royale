@@ -1,0 +1,114 @@
+{
+  "function": "minMaxSum",
+  "compare": "exact",
+  "cases": [
+    {
+      "name": "example-mixed",
+      "example": true,
+      "args": [
+        [
+          72,
+          65,
+          90,
+          81
+        ]
+      ],
+      "expected": [
+        65,
+        90,
+        308
+      ]
+    },
+    {
+      "name": "example-single",
+      "example": true,
+      "args": [
+        [
+          60
+        ]
+      ],
+      "expected": [
+        60,
+        60,
+        60
+      ]
+    },
+    {
+      "name": "all-negative",
+      "args": [
+        [
+          -5,
+          -1,
+          -9
+        ]
+      ],
+      "expected": [
+        -9,
+        -1,
+        -15
+      ]
+    },
+    {
+      "name": "all-positive",
+      "args": [
+        [
+          3,
+          7,
+          2
+        ]
+      ],
+      "expected": [
+        2,
+        7,
+        12
+      ]
+    },
+    {
+      "name": "zeros",
+      "args": [
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "expected": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "extremes",
+      "args": [
+        [
+          -100000,
+          100000,
+          1
+        ]
+      ],
+      "expected": [
+        -100000,
+        100000,
+        1
+      ]
+    },
+    {
+      "name": "perf-2e5",
+      "perf": true,
+      "timeLimitMs": 250,
+      "args": [
+        {
+          "$gen": "range",
+          "start": -100000,
+          "end": 100000
+        }
+      ],
+      "expected": [
+        -100000,
+        99999,
+        -100000
+      ]
+    }
+  ]
+}

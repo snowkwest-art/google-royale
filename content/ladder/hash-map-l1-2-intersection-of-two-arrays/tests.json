@@ -1,0 +1,149 @@
+{
+  "function": "commonTags",
+  "compare": "unordered",
+  "cases": [
+    {
+      "name": "example-two-common",
+      "example": true,
+      "args": [
+        [
+          3,
+          8,
+          8,
+          1
+        ],
+        [
+          8,
+          2,
+          3,
+          3
+        ]
+      ],
+      "expected": [
+        3,
+        8
+      ]
+    },
+    {
+      "name": "example-none",
+      "example": true,
+      "args": [
+        [
+          5,
+          6
+        ],
+        [
+          7
+        ]
+      ],
+      "expected": []
+    },
+    {
+      "name": "both-empty",
+      "args": [
+        [],
+        []
+      ],
+      "expected": []
+    },
+    {
+      "name": "one-empty",
+      "args": [
+        [
+          1,
+          2
+        ],
+        []
+      ],
+      "expected": []
+    },
+    {
+      "name": "repeats",
+      "args": [
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          2
+        ]
+      ],
+      "expected": [
+        2
+      ]
+    },
+    {
+      "name": "no-common",
+      "args": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          4
+        ]
+      ],
+      "expected": []
+    },
+    {
+      "name": "zero-value",
+      "args": [
+        [
+          0,
+          0,
+          5
+        ],
+        [
+          0
+        ]
+      ],
+      "expected": [
+        0
+      ]
+    },
+    {
+      "name": "identical",
+      "args": [
+        [
+          4,
+          1,
+          9
+        ],
+        [
+          9,
+          4,
+          1
+        ]
+      ],
+      "expected": [
+        1,
+        4,
+        9
+      ]
+    },
+    {
+      "name": "perf-half-overlap-1e5",
+      "perf": true,
+      "timeLimitMs": 250,
+      "args": [
+        {
+          "$gen": "range",
+          "start": 0,
+          "end": 100000
+        },
+        {
+          "$gen": "range",
+          "start": 50000,
+          "end": 150000
+        }
+      ],
+      "expected": {
+        "$gen": "range",
+        "start": 50000,
+        "end": 100000
+      }
+    }
+  ]
+}

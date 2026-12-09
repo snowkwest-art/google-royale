@@ -5,8 +5,8 @@
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import path from 'node:path';
 import type { Plugin, ViteDevServer } from 'vite';
-import { buildIndex, compileCard, compileTheory, crossCheck, normalizeEol } from './content-core.ts';
-import type { ContentIndex, ProblemCard, ProblemFrontmatter, Roadmap, TheoryDoc } from '../src/content/types';
+import { buildIndex, compileCard, compileTheory, crossCheck, ladderListHref, normalizeEol } from './content-core.ts';
+import type { CardFrontmatter, ContentIndex, ProblemCard, Roadmap, TheoryDoc } from '../src/content/types';
 
 const VIRTUAL_INDEX = 'virtual:content-index';
 const RESOLVED_INDEX = '\0' + VIRTUAL_INDEX;
@@ -26,17 +26,24 @@ export function compileAll(contentDir: string): CompiledContent {
   const errors: string[] = [];
 
   const cards = new Map<string, ProblemCard>();
-  const frontmatters = new Map<string, ProblemFrontmatter>();
-  for (const dir of readdirSync(path.join(contentDir, 'problems')).sort()) {
-    const file = path.join(contentDir, 'problems', dir, 'problem.md');
-    if (!existsSync(file)) continue;
-    try {
-      const card = compileCard(read('problems', dir, 'problem.md'), read('problems', dir, 'starter.js'));
-      if (!dir.startsWith(`${card.frontmatter.id}-`)) errors.push(`${dir}: folder must start with id ${card.frontmatter.id}`);
-      cards.set(posix(file), card);
-      frontmatters.set(card.frontmatter.id, card.frontmatter);
-    } catch (e) {
-      errors.push((e as Error).message);
+  const frontmatters = new Map<string, CardFrontmatter>();
+  // problems/ holds plan and pool cards; ladder/ the optional steps (no follow-ups, not re-solved).
+  for (const [folder, kind] of [['problems', 'plan'], ['ladder', 'ladder']] as const) {
+    const root = path.join(contentDir, folder);
+    if (!existsSync(root)) continue;
+    for (const dir of readdirSync(root).sort()) {
+      const file = path.join(root, dir, 'problem.md');
+      if (!existsSync(file)) continue;
+      // Since 2026-12-09 a new card ships problem.md only; starter.js is optional.
+      const starter = existsSync(path.join(root, dir, 'starter.js')) ? read(folder, dir, 'starter.js') : null;
+      try {
+        const card = compileCard(read(folder, dir, 'problem.md'), starter, kind);
+        if (!dir.startsWith(`${card.frontmatter.id}-`)) errors.push(`${dir}: folder must start with id ${card.frontmatter.id}`);
+        cards.set(posix(file), card);
+        frontmatters.set(card.frontmatter.id, card.frontmatter);
+      } catch (e) {
+        errors.push((e as Error).message);
+      }
     }
   }
 
@@ -58,10 +65,12 @@ export function compileAll(contentDir: string): CompiledContent {
   // Every internal link must point at something that exists.
   const problemIds = new Set(problems.map((p) => p.id));
   const patternIds = new Set<string>(roadmap.patterns.map((p) => p.id));
+  const ladderLinks = new Set(roadmap.ladders.map((l) => ladderListHref(l.pattern)));
   for (const doc of [...cards.values(), ...theory.values()]) {
     for (const link of doc.links) {
+      if (ladderLinks.has(link)) continue;
       const [, kind, id] = link.match(/^#\/(problems|patterns)\/(.+)$/) ?? [];
-      const ok = kind === 'problems' ? problemIds.has(id) : patternIds.has(id);
+      const ok = kind === 'problems' ? problemIds.has(id) : kind === 'patterns' && patternIds.has(id);
       if (!ok) errors.push(`${doc.frontmatter.id}: broken link ${link}`);
     }
   }

@@ -1,0 +1,208 @@
+{
+  "function": "groupRearrangements",
+  "compare": "unordered-deep",
+  "cases": [
+    {
+      "name": "example-two-groups",
+      "example": true,
+      "args": [
+        [
+          "listen",
+          "enlist",
+          "google",
+          "silent",
+          "gogole"
+        ]
+      ],
+      "expected": [
+        [
+          "listen",
+          "enlist",
+          "silent"
+        ],
+        [
+          "google",
+          "gogole"
+        ]
+      ]
+    },
+    {
+      "name": "example-singleton",
+      "example": true,
+      "args": [
+        [
+          "ab",
+          "ba",
+          "c"
+        ]
+      ],
+      "expected": [
+        [
+          "ab",
+          "ba"
+        ],
+        [
+          "c"
+        ]
+      ]
+    },
+    {
+      "name": "empty-list",
+      "args": [
+        []
+      ],
+      "expected": []
+    },
+    {
+      "name": "empty-strings",
+      "args": [
+        [
+          "",
+          ""
+        ]
+      ],
+      "expected": [
+        [
+          "",
+          ""
+        ]
+      ]
+    },
+    {
+      "name": "repeated-words",
+      "args": [
+        [
+          "ab",
+          "ab",
+          "ba"
+        ]
+      ],
+      "expected": [
+        [
+          "ab",
+          "ab",
+          "ba"
+        ]
+      ]
+    },
+    {
+      "name": "all-singletons",
+      "args": [
+        [
+          "abc",
+          "abd",
+          "abe"
+        ]
+      ],
+      "expected": [
+        [
+          "abc"
+        ],
+        [
+          "abd"
+        ],
+        [
+          "abe"
+        ]
+      ]
+    },
+    {
+      "name": "single-letters",
+      "args": [
+        [
+          "a",
+          "b",
+          "a"
+        ]
+      ],
+      "expected": [
+        [
+          "a",
+          "a"
+        ],
+        [
+          "b"
+        ]
+      ]
+    },
+    {
+      "name": "same-letters-different-counts",
+      "args": [
+        [
+          "aab",
+          "abb",
+          "bab"
+        ]
+      ],
+      "expected": [
+        [
+          "aab"
+        ],
+        [
+          "abb",
+          "bab"
+        ]
+      ]
+    },
+    {
+      "name": "perf-2e4",
+      "perf": true,
+      "timeLimitMs": 250,
+      "args": [
+        {
+          "$gen": "cycle",
+          "values": [
+            "abc",
+            "bca",
+            "cab",
+            "xyz",
+            "zyx"
+          ],
+          "n": 20000
+        }
+      ],
+      "expected": [
+        {
+          "$gen": "concat",
+          "parts": [
+            {
+              "$gen": "repeat",
+              "value": "abc",
+              "count": 4000,
+              "as": "array"
+            },
+            {
+              "$gen": "repeat",
+              "value": "bca",
+              "count": 4000,
+              "as": "array"
+            },
+            {
+              "$gen": "repeat",
+              "value": "cab",
+              "count": 4000,
+              "as": "array"
+            }
+          ]
+        },
+        {
+          "$gen": "concat",
+          "parts": [
+            {
+              "$gen": "repeat",
+              "value": "xyz",
+              "count": 4000,
+              "as": "array"
+            },
+            {
+              "$gen": "repeat",
+              "value": "zyx",
+              "count": 4000,
+              "as": "array"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

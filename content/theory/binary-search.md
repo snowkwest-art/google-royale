@@ -78,6 +78,8 @@ const minSpeed = firstTrue(1, maxPossible, (speed) => canFinish(speed));
 
 Дальше в плане: Random Pick with Weight (W10) и Time Based Key-Value Store (W11). Проверка в тестах считает чтения массива и вызовы функции, поэтому линейный проход не пройдёт независимо от скорости машины.
 
+Дополнительные ступени темы, по желанию: [разогрев, лёгкие и вход в medium](../booklets/ladder-binary-search.md).
+
 ## Теория из плана
 
 - [Видео Фатина, 29:23 — бинарный поиск](https://www.youtube.com/watch?v=cpuRbnWEPio&t=1763s)

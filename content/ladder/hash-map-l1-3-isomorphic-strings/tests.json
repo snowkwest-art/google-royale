@@ -1,0 +1,123 @@
+{
+  "function": "samePattern",
+  "compare": "exact",
+  "cases": [
+    {
+      "name": "example-match",
+      "example": true,
+      "args": [
+        "abca",
+        "zxyz"
+      ],
+      "expected": true
+    },
+    {
+      "name": "example-conflict",
+      "example": true,
+      "args": [
+        "abca",
+        "zxyx"
+      ],
+      "expected": false
+    },
+    {
+      "name": "example-two-to-one",
+      "example": true,
+      "args": [
+        "abc",
+        "zzz"
+      ],
+      "expected": false
+    },
+    {
+      "name": "both-empty",
+      "args": [
+        "",
+        ""
+      ],
+      "expected": true
+    },
+    {
+      "name": "length-differs",
+      "args": [
+        "ab",
+        "a"
+      ],
+      "expected": false
+    },
+    {
+      "name": "identity",
+      "args": [
+        "abc",
+        "abc"
+      ],
+      "expected": true
+    },
+    {
+      "name": "one-direction-trap",
+      "args": [
+        "ab",
+        "cc"
+      ],
+      "expected": false
+    },
+    {
+      "name": "reverse-trap",
+      "args": [
+        "cc",
+        "ab"
+      ],
+      "expected": false
+    },
+    {
+      "name": "digits",
+      "args": [
+        "1221",
+        "9339"
+      ],
+      "expected": true
+    },
+    {
+      "name": "perf-match-1e5",
+      "perf": true,
+      "timeLimitMs": 250,
+      "args": [
+        {
+          "$gen": "repeat",
+          "value": "abcdef",
+          "count": 16666
+        },
+        {
+          "$gen": "repeat",
+          "value": "uvwxyz",
+          "count": 16666
+        }
+      ],
+      "expected": true
+    },
+    {
+      "name": "perf-late-conflict-1e5",
+      "perf": true,
+      "timeLimitMs": 250,
+      "args": [
+        {
+          "$gen": "repeat",
+          "value": "ab",
+          "count": 50000
+        },
+        {
+          "$gen": "concat",
+          "parts": [
+            {
+              "$gen": "repeat",
+              "value": "cd",
+              "count": 49999
+            },
+            "cc"
+          ]
+        }
+      ],
+      "expected": false
+    }
+  ]
+}

@@ -67,7 +67,7 @@ export function FilterBar({ filters, onChange, searchRef }: {
       <ChipGroup legend="Формат" options={opts(FORMATS, (v) => FORMAT_LABEL[v as keyof typeof FORMAT_LABEL])} selected={filters.format} onChange={(v) => onChange({ format: v as ProblemFilters['format'] })} />
       <ChipGroup legend="Сложность" options={opts(DIFFICULTIES)} selected={filters.difficulty} onChange={(v) => onChange({ difficulty: v as ProblemFilters['difficulty'] })} />
       <ChipGroup legend="Статус" options={opts(STATUSES, (v) => STATUS_LABEL[v as keyof typeof STATUS_LABEL])} selected={filters.status} onChange={(v) => onChange({ status: v as ProblemFilters['status'] })} />
-      <ChipGroup legend="План / пул" options={opts(SCOPES, (v) => SCOPE_LABEL[v as keyof typeof SCOPE_LABEL])} selected={filters.scope} onChange={(v) => onChange({ scope: v as ProblemFilters['scope'] })} />
+      <ChipGroup legend="План / пул / ступени" options={opts(SCOPES, (v) => SCOPE_LABEL[v as keyof typeof SCOPE_LABEL])} selected={filters.scope} onChange={(v) => onChange({ scope: v as ProblemFilters['scope'] })} />
       <YesNo legend="Grind 75" value={filters.grind75} onChange={(grind75) => onChange({ grind75 })} />
       <YesNo legend="Есть карточка" value={filters.card} onChange={(card) => onChange({ card })} />
       <button type="button" className="btn" onClick={() => onChange({ ...DEFAULT_FILTERS, sort: filters.sort, desc: filters.desc })}>

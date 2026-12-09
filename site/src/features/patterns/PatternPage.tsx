@@ -1,9 +1,10 @@
 import { useParams } from 'react-router';
-import { patternById, problems, roadmap } from '../../content';
+import { ladderProblems, patternById, problems, roadmap } from '../../content';
 import { useTheory } from '../../content/hooks';
-import type { PatternNode } from '../../content/types';
+import type { PatternNode, ProblemIndexItem } from '../../content/types';
 import { sortProblems } from '../../domain/selectors';
-import { statusOf } from '../../progress/schema';
+import { tally } from '../../domain/metrics';
+import { statusOf, type ProgressV1 } from '../../progress/schema';
 import { useProgress } from '../../progress/store';
 import { PatternChip } from '../../ui/Badges';
 import { Html } from '../../ui/Html';
@@ -26,12 +27,34 @@ function Chips({ title, ids }: { title: string; ids: string[] }) {
   );
 }
 
+/** Optional steps inside the pattern: warm-up, easy, into medium. All levels are open (a personal project). */
+function Ladder({ steps, progress }: { steps: ProblemIndexItem[]; progress: ProgressV1 }) {
+  const status = (id: string) => statusOf(progress, id);
+  const levels = roadmap.ladder_rules.levels.map((l) => ({ ...l, steps: steps.filter((p) => p.level === l.level) }));
+  return (
+    <section aria-labelledby="ladder-h">
+      <h2 id="ladder-h">Ступени по желанию</h2>
+      <p className="muted">Не входят в план и КТ, не перерешиваются. Любую задачу можно пропустить.</p>
+      {levels.filter((l) => l.steps.length).map((l) => {
+        const t = tally(l.steps, status);
+        return (
+          <div key={l.level}>
+            <h3>{l.title} · {t.done}/{t.total}</h3>
+            {l.steps.map((p) => <ProblemRow key={p.id} item={p} status={status(p.id)} />)}
+          </div>
+        );
+      })}
+    </section>
+  );
+}
+
 function PatternView({ node }: { node: PatternNode }) {
   const doc = useTheory(node.id); // suspends while the chunk loads
   const progress = useProgress();
   const unlocks = roadmap.patterns.filter((p) => p.prerequisites.includes(node.id)).map((p) => p.id);
   // Anchor problems are listed inside the conspectus itself ("## Опорные задачи"), so only the full list is added here.
-  const all = sortProblems(problems.filter((p) => p.patterns.includes(node.id)), 'date');
+  const all = sortProblems(problems.filter((p) => p.kind !== 'ladder' && p.patterns.includes(node.id)), 'date');
+  const steps = ladderProblems.filter((p) => p.patterns[0] === node.id);
 
   return (
     <div className="with-toc">
@@ -51,10 +74,11 @@ function PatternView({ node }: { node: PatternNode }) {
             <p className="muted">Материалы недели — на странице недели {node.week}.</p>
           </section>
         )}
-        <section>
-          <h2>Все задачи с паттерном ({all.length})</h2>
+        <section aria-labelledby="pattern-problems-h">
+          <h2 id="pattern-problems-h">Все задачи с паттерном ({all.length})</h2>
           {all.map((p) => <ProblemRow key={p.id} item={p} status={statusOf(progress, p.id)} />)}
         </section>
+        {steps.length > 0 && <Ladder steps={steps} progress={progress} />}
       </article>
       {doc && (
         <aside className="toc-col">

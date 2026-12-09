@@ -54,9 +54,10 @@ function lint(fm, sections, tests, dir) {
   const issues = [];
   for (const key of REQUIRED_FM) if (fm[key] === undefined) issues.push(`frontmatter: missing ${key}`);
   if (!fm.function && !fm.class) issues.push('frontmatter: needs function or class');
-  for (const key of ['site', 'title', 'url', 'difficulty']) {
+  for (const key of ['site', 'title', 'difficulty']) {
     if (!fm.source?.[key]) issues.push(`frontmatter: source.${key} missing`);
   }
+  if (!fm.source?.url) issues.push('frontmatter: source.url missing');
   if (!dir.startsWith(`${fm.id}-`)) issues.push(`folder ${dir} does not start with id ${fm.id}`);
   const titles = sections.map((s) => s.title);
   if (titles.join('|') !== SECTIONS.join('|')) {
@@ -73,7 +74,8 @@ function lint(fm, sections, tests, dir) {
   if (followUps < 2 || followUps > 3) issues.push(`follow-ups: expected 2-3, got ${followUps}`);
   const checklist = get('Re-solve checklist').split('\n').filter((l) => /^- /.test(l));
   if (checklist.length !== 3) issues.push(`re-solve checklist: expected 3 lines, got ${checklist.length}`);
-  // tests.json
+  // tests.json (optional since the cards-only decision)
+  if (!tests) return issues;
   if (tests.cases.length < 8) issues.push(`tests: ${tests.cases.length} < 8`);
   if (!tests.cases.some((c) => c.perf)) issues.push('tests: no perf case');
   const names = tests.cases.map((c) => c.name);
@@ -135,7 +137,8 @@ async function main() {
     const md = await readFile(mdPath, 'utf8');
     const { fm, sections } = parseProblemMd(md);
     const testsPath = path.join(base, 'tests.json');
-    const tests = JSON.parse(await readFile(testsPath, 'utf8'));
+    let tests = null;
+    try { tests = JSON.parse(await readFile(testsPath, 'utf8')); } catch { /* problem.md-only card */ }
     const issues = lint(fm, sections, tests, dir);
     const exportName = fm.function ?? fm.class;
 
@@ -149,6 +152,13 @@ async function main() {
       if (plan.phase && plan.phase !== fm.phase) issues.push(`phase ${fm.phase} != roadmap ${plan.phase}`);
       if (plan.source.url !== fm.source.url) issues.push('source.url differs from roadmap');
       if (plan.source.difficulty !== fm.source.difficulty) issues.push('source.difficulty differs from roadmap');
+    }
+
+    if (!tests) {
+      if (fm.verified !== true) issues.push('verified must be true (reference code checked during authoring)');
+      if (issues.length) failed++;
+      rows.push({ id: fm.id, tests: 'md-only', perfMs: '-', brute: '-', issues });
+      continue;
     }
 
     // starter
@@ -187,6 +197,72 @@ async function main() {
 
     if (issues.length) failed++;
     rows.push({ id: fm.id, tests: `${report.passed}/${report.total}`, perfMs: perfMs.join(', '), brute, issues });
+  }
+
+  // ladder cards: lighter format, optional, no brute check
+  const LADDER_SECTIONS = ['Statement', 'Examples', 'Constraints', 'Hints', 'Solution', 'Why it works', 'Complexity', 'Common mistakes'];
+  const ladderEntries = new Map();
+  for (const l of roadmap.ladders ?? []) for (const lv of l.levels) for (const e of lv.problems) ladderEntries.set(e.id, { ...e, pattern: l.pattern, level: lv.level });
+  const ladderDir = path.join(CONTENT, 'ladder');
+  let ladderDirs = [];
+  try { ladderDirs = (await readdir(ladderDir)).filter((d) => d.startsWith(filter)).sort(); } catch { /* no ladder yet */ }
+  for (const dir of ladderDirs) {
+    const base = path.join(ladderDir, dir);
+    const mdPath = path.join(base, 'problem.md');
+    const md = await readFile(mdPath, 'utf8');
+    const { fm, sections } = parseProblemMd(md);
+    const testsPath = path.join(base, 'tests.json');
+    let tests = null;
+    try { tests = JSON.parse(await readFile(testsPath, 'utf8')); } catch { /* problem.md-only card */ }
+    const issues = [];
+    for (const key of ['id', 'title', 'source', 'pattern', 'level', 'order', 'optional', 'timer_minutes', 'signature', 'verified']) {
+      if (fm[key] === undefined) issues.push(`frontmatter: missing ${key}`);
+    }
+    if (!fm.function && !fm.class) issues.push('frontmatter: needs function or class');
+    if (fm.optional !== true) issues.push('optional must be true');
+    if (!dir.startsWith(`${fm.id}-`)) issues.push(`folder ${dir} does not start with id ${fm.id}`);
+    const titles = sections.map((x) => x.title);
+    if (titles.join('|') !== LADDER_SECTIONS.join('|')) issues.push(`sections: got [${titles.join(', ')}]`);
+    const hintsMd = sections.find((x) => x.title === 'Hints')?.content ?? '';
+    if ((hintsMd.match(/<details>/g) ?? []).length !== 3) issues.push('hints: expected 3');
+    if (/```/.test(hintsMd)) issues.push('hints: contain code');
+    if ((sections.find((x) => x.title === 'Examples')?.content.match(/\*\*Example \d+\*\*/g) ?? []).length < 2) issues.push('examples: expected at least 2');
+    const entry = ladderEntries.get(fm.id);
+    if (!entry) issues.push('not found in roadmap.json ladders');
+    else {
+      if (entry.pattern !== fm.pattern) issues.push(`pattern ${fm.pattern} != roadmap ${entry.pattern}`);
+      if (entry.level !== fm.level) issues.push(`level ${fm.level} != roadmap ${entry.level}`);
+      if (entry.source.url !== fm.source.url) issues.push('source.url differs from roadmap');
+      if (entry.source.difficulty !== fm.source.difficulty) issues.push('source.difficulty differs from roadmap');
+    }
+    if (!tests) {
+      if (fm.verified !== true) issues.push('verified must be true');
+      if (issues.length) failed++;
+      rows.push({ id: `ladder/${fm.id}`, tests: 'md-only', perfMs: '-', brute: '-', issues });
+      continue;
+    }
+    const minTests = fm.level === 0 ? 6 : 8;
+    if (tests.cases.length < minTests) issues.push(`tests: ${tests.cases.length} < ${minTests}`);
+    if (fm.level > 0 && !tests.cases.some((c) => c.perf)) issues.push('tests: no perf case');
+    if (!tests.cases.some((c) => c.example)) issues.push('tests: no example cases');
+    const names = tests.cases.map((c) => c.name);
+    if (new Set(names).size !== names.length) issues.push('tests: duplicate case names');
+    const exportName = fm.function ?? fm.class;
+    if ((tests.function ?? tests.class) !== exportName) issues.push('tests.json name != frontmatter');
+    const starter = await import(pathToFileURL(path.join(base, 'starter.js')).href);
+    if (typeof starter[exportName] !== 'function') issues.push(`starter.js does not export ${exportName}`);
+    const solution = await import(pathToFileURL(path.join(base, 'solution.js')).href);
+    const report = runTests(solution, tests);
+    const allPass = report.passed === report.total;
+    for (const c of report.cases.filter((x) => !x.ok)) issues.push(`FAIL ${c.name}: ${c.error}`);
+    if (fixVerified && fm.verified !== allPass) {
+      await writeFile(mdPath, md.replace(/^verified: (true|false)$/m, `verified: ${allPass}`));
+      fm.verified = allPass;
+    }
+    if (fm.verified !== allPass) issues.push(`verified: ${fm.verified} but tests ${allPass ? 'pass' : 'fail'}`);
+    if (issues.length) failed++;
+    const perfMs = report.cases.filter((c) => c.perf).map((c) => c.ms).join(', ') || '-';
+    rows.push({ id: `ladder/${fm.id}`, tests: `${report.passed}/${report.total}`, perfMs, brute: '-', issues });
   }
 
   // theory conspectuses: frontmatter must match the pattern graph; links must resolve

@@ -28,9 +28,9 @@ export type PatternId =
 // ---------- problem.md frontmatter ----------
 
 export interface ProblemSource {
-  site: 'LeetCode' | 'BFE' | 'learnersbucket';
+  site: 'LeetCode' | 'BFE' | 'learnersbucket' | 'Original'; // Original: our own drill
   title: string;          // original title, for searching and submitting there
-  url: string;
+  url: string | null;     // null only for Original
   difficulty: Difficulty; // as on the source site
 }
 
@@ -59,7 +59,39 @@ export const PROBLEM_SECTIONS = [
   'Why it works', 'Complexity', 'Common mistakes', 'Follow-ups', 'Re-solve checklist',
 ] as const;
 
-// ---------- tests.json ----------
+// ---------- ladder: optional steps inside a pattern (content/ladder/<id>-<slug>/) ----------
+
+/** 0 — разогрев (super easy, often our own drill), 1 — лёгкие, 2 — вход в medium. */
+export type LadderLevel = 0 | 1 | 2;
+/** 'big-o-l0-1': pattern, level, order within the level. */
+export type LadderId = string;
+
+interface LadderFrontmatterBase {
+  id: LadderId;
+  title: string;
+  source: ProblemSource;
+  pattern: PatternId;
+  level: LadderLevel;
+  order: number;
+  optional: true;          // never required, never counted in the 62, no checkpoint impact
+  timer_minutes: number;   // suggestion: L0 10, L1 20, L2 35
+  signature: string;
+  verified: boolean;
+}
+
+export type LadderFrontmatter = LadderFrontmatterBase &
+  ({ function: string; class?: never } | { class: string; function?: never });
+
+/** Ladder cards are lighter: no follow-ups and no re-solve checklist (ladders are not re-solved). */
+export const LADDER_SECTIONS = [
+  'Statement', 'Examples', 'Constraints', 'Hints', 'Solution',
+  'Why it works', 'Complexity', 'Common mistakes',
+] as const;
+
+// ---------- tests.json (optional) ----------
+// Decision of 2026-12-09: the site only displays cards; code runs in the user's own IDE.
+// New cards ship problem.md only. The first 33 cards (17 plan + 16 ladder) also carry
+// starter.js, solution.js and tests.json; the types below describe those files.
 
 export type CompareMode =
   | 'exact'           // deep equality
@@ -236,6 +268,26 @@ export interface ResolveRules {
   reschedule_to: ('thu' | 'fri')[];
 }
 
+export interface LadderEntry {
+  id: LadderId;
+  slug: string;            // folder suffix
+  source: ProblemSource;
+}
+
+export interface PatternLadder {
+  pattern: PatternId;
+  levels: { level: LadderLevel; title: string; problems: LadderEntry[] }[];
+}
+
+/** Firecode-like progression inside a pattern node. */
+export interface LadderRules {
+  optional: true;
+  counts_toward_plan: false;
+  resolve: 'none';         // ladder problems are not scheduled for re-solving
+  skip_allowed: true;      // a level can be skipped by choice
+  levels: { level: LadderLevel; title: string; opens: string; after?: { level: LadderLevel; solved: number } }[];
+}
+
 export interface PoolProblem {
   id: ProblemId;
   source: ProblemSource;
@@ -254,5 +306,7 @@ export interface Roadmap {
   checkpoints: Checkpoint[];
   resolve_rules: ResolveRules;
   pool: { levels: { level: 1 | 2 | 3; title: string; when: string; problems: PoolProblem[] }[] };
+  ladder_rules: LadderRules;
+  ladders: PatternLadder[];
   audit: { row: number; title: string }[];
 }

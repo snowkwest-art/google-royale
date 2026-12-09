@@ -102,6 +102,8 @@ for (let i = 0; i < arr.length; i++) {
 - w11-04 Evaluate Reverse Polish Notation (W11) — вычисление выражения, добавлена по аудиту.
 - Разминки W3: LC 682 Baseball Game (токены и стек) и BFE 13 (очередь через два стека).
 
+Дополнительные ступени темы, по желанию: [разогрев, лёгкие и вход в medium](../booklets/ladder-stack.md).
+
 ## Теория из плана
 
 - [Видео Фатина, 34:36 — стек](https://www.youtube.com/watch?v=cpuRbnWEPio&t=2076s)

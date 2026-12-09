@@ -2,7 +2,7 @@
 import type { Difficulty, Format, ISODate, ProblemIndexItem } from '../content/types';
 import { STATUSES, type Status } from './types';
 
-export type Scope = 'plan' | 'pool-1' | 'pool-2' | 'pool-3';
+export type Scope = 'plan' | 'pool-1' | 'pool-2' | 'pool-3' | 'ladder';
 export type SortKey = 'date' | 'difficulty' | 'week' | 'id';
 
 export interface ProblemFilters {
@@ -27,7 +27,7 @@ export const DEFAULT_FILTERS: ProblemFilters = {
 
 export const FORMATS: readonly Format[] = ['solo', 'group', 'timed'];
 export const DIFFICULTIES: readonly Difficulty[] = ['easy', 'medium', 'hard'];
-export const SCOPES: readonly Scope[] = ['plan', 'pool-1', 'pool-2', 'pool-3'];
+export const SCOPES: readonly Scope[] = ['plan', 'pool-1', 'pool-2', 'pool-3', 'ladder'];
 const SORTS: readonly SortKey[] = ['date', 'difficulty', 'week', 'id'];
 const LIST_KEYS = ['phase', 'week', 'pattern', 'format', 'difficulty', 'status', 'scope'] as const;
 
@@ -69,7 +69,8 @@ export function filtersToParams(f: ProblemFilters): URLSearchParams {
   return sp;
 }
 
-export const scopeOf = (p: ProblemIndexItem): Scope => (p.kind === 'plan' ? 'plan' : (`pool-${p.poolLevel}` as Scope));
+export const scopeOf = (p: ProblemIndexItem): Scope =>
+  p.kind === 'pool' ? (`pool-${p.poolLevel}` as Scope) : p.kind;
 
 export function filterProblems(
   items: ProblemIndexItem[],
@@ -95,10 +96,16 @@ export function filterProblems(
 export const weekNumber = (weekId: string | null) => (weekId ? Number(weekId.slice(1)) : Number.POSITIVE_INFINITY);
 const DIFFICULTY_RANK: Record<Difficulty, number> = { easy: 0, medium: 1, hard: 2 };
 
-/** Plan problems by date and order of the day; pool problems after them, by level. */
+const KIND_RANK: Record<ProblemIndexItem['kind'], number> = { plan: 0, pool: 1, ladder: 2 };
+
+/**
+ * Plan problems by date and order of the day; pool problems after them, by level; ladder steps last.
+ * Ladder steps keep index order (roadmap pattern order, level, order): the sort is stable.
+ */
 function byDate(a: ProblemIndexItem, b: ProblemIndexItem): number {
-  if (a.kind !== b.kind) return a.kind === 'plan' ? -1 : 1;
+  if (a.kind !== b.kind) return KIND_RANK[a.kind] - KIND_RANK[b.kind];
   if (a.kind === 'plan') return (a.date ?? '').localeCompare(b.date ?? '') || (a.order ?? 0) - (b.order ?? 0);
+  if (a.kind === 'ladder') return 0;
   return (a.poolLevel ?? 0) - (b.poolLevel ?? 0) || a.id.localeCompare(b.id);
 }
 
@@ -114,10 +121,15 @@ export function sortProblems(items: ProblemIndexItem[], sort: SortKey, desc = fa
   return desc ? sorted.reverse() : sorted;
 }
 
-/** Previous and next problem in plan order (or pool order for a pool problem): ‹ › buttons and j/k. */
+/**
+ * Previous and next problem in plan order (pool order for a pool problem; for a ladder step, the steps
+ * of the same pattern across its levels): ‹ › buttons, j/k and the ladder's "Skip".
+ */
 export function neighbours(items: ProblemIndexItem[], id: string) {
   const current = items.find((p) => p.id === id);
-  const seq = sortProblems(items.filter((p) => p.kind === current?.kind), 'date');
+  const sameGroup = (p: ProblemIndexItem) =>
+    p.kind === current?.kind && (p.kind !== 'ladder' || p.patterns[0] === current.patterns[0]);
+  const seq = sortProblems(items.filter(sameGroup), 'date');
   const i = seq.findIndex((p) => p.id === id);
   return { prev: i > 0 ? seq[i - 1] : null, next: i >= 0 && i < seq.length - 1 ? seq[i + 1] : null };
 }

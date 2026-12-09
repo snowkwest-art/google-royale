@@ -1,0 +1,138 @@
+{
+  "function": "longestStreak",
+  "compare": "exact",
+  "cases": [
+    {
+      "name": "example-four",
+      "example": true,
+      "args": [
+        [
+          10,
+          4,
+          12,
+          11,
+          5,
+          13
+        ]
+      ],
+      "expected": 4,
+      "note": "The streak is 10, 11, 12, 13."
+    },
+    {
+      "name": "example-duplicates",
+      "example": true,
+      "args": [
+        [
+          7,
+          7,
+          8
+        ]
+      ],
+      "expected": 2
+    },
+    {
+      "name": "example-empty",
+      "example": true,
+      "args": [
+        []
+      ],
+      "expected": 0
+    },
+    {
+      "name": "single",
+      "args": [
+        [
+          5
+        ]
+      ],
+      "expected": 1
+    },
+    {
+      "name": "all-same",
+      "args": [
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "expected": 1
+    },
+    {
+      "name": "negatives",
+      "args": [
+        [
+          -2,
+          -1,
+          0,
+          2
+        ]
+      ],
+      "expected": 3
+    },
+    {
+      "name": "two-streaks",
+      "args": [
+        [
+          1,
+          2,
+          3,
+          10,
+          11,
+          12,
+          13
+        ]
+      ],
+      "expected": 4
+    },
+    {
+      "name": "no-neighbours",
+      "args": [
+        [
+          5,
+          100,
+          1000
+        ]
+      ],
+      "expected": 1
+    },
+    {
+      "name": "perf-shuffled-1e5",
+      "perf": true,
+      "timeLimitMs": 250,
+      "args": [
+        {
+          "$gen": "shuffle",
+          "of": {
+            "$gen": "range",
+            "start": 0,
+            "end": 100000
+          },
+          "seed": 4
+        }
+      ],
+      "expected": 100000
+    },
+    {
+      "name": "perf-duplicates-1e5",
+      "perf": true,
+      "timeLimitMs": 250,
+      "args": [
+        {
+          "$gen": "concat",
+          "parts": [
+            {
+              "$gen": "repeat",
+              "value": 7,
+              "count": 99999
+            },
+            [
+              8
+            ]
+          ]
+        }
+      ],
+      "expected": 2
+    }
+  ]
+}

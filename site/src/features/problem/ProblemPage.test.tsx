@@ -10,6 +10,8 @@ const open = async (path: string, title: string) => {
   return result;
 };
 const outcome = () => screen.getByRole('region', { name: 'Попытка' });
+// Async act: the next page suspends on a card chunk nobody has loaded yet; a sync act would not wait for it.
+const skip = () => act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Пропустить' })); });
 
 describe('ProblemPage: card', () => {
   it('renders the statement and the signature', async () => {
@@ -89,6 +91,46 @@ describe('ProblemPage: note', () => {
     type('check duplicates');
     await act(() => router.navigate('/roadmap'));
     expect(stored()).toContain('"note":"check duplicates"');
+  });
+});
+
+describe('ProblemPage: ladder step', () => {
+  it('is a lighter card: no starter, follow-ups or re-solve checklist, but the same outcomes', async () => {
+    await open('/problems/hash-map-l1-4', 'Pattern of Words');
+    const crumbs = screen.getByRole('navigation', { name: 'Путь' });
+    expect(within(crumbs).getByRole('link', { name: 'Хэш-таблицы' })).toHaveAttribute('href', '/patterns/hash-map');
+    expect(screen.getByText('ступени · Лёгкие')).toBeInTheDocument();
+    expect(screen.getByRole('region', { name: 'Подсказки' })).toBeInTheDocument();
+    for (const name of ['Стартовый код', 'Follow-ups', 'Чек-лист перерешивания']) {
+      expect(screen.queryByRole('region', { name })).not.toBeInTheDocument();
+    }
+    expect(within(outcome()).getByRole('button', { name: 'Чисто' })).toBeEnabled();
+    await userEvent.click(within(outcome()).getByRole('button', { name: 'Чисто' }));
+    expect(within(outcome()).getByText('чисто', { selector: '.badge' })).toBeInTheDocument();
+  });
+
+  it('skips to the next step without marking the skipped one', async () => {
+    await open('/problems/hash-map-l1-4', 'Pattern of Words');
+    await skip();
+    expect(await screen.findByRole('heading', { level: 1, name: 'Rearrangement Groups' })).toBeInTheDocument();
+    expect(localStorage.getItem(STORAGE_KEY) ?? '').not.toContain('hash-map-l1-4');
+  });
+
+  it('skips from the last step back to the pattern', async () => {
+    await open('/problems/hash-map-l2-3', 'Lucky Draw');
+    await skip();
+    expect(await screen.findByRole('heading', { level: 1, name: 'Хэш-таблицы' })).toBeInTheDocument();
+  });
+
+  it('shows our own drill without an external link', async () => {
+    await open('/problems/big-o-l0-1', 'Min, Max and Sum');
+    expect(screen.getByText('Min, Max and Sum · своя задача')).toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: /Min, Max and Sum/ })).not.toBeInTheDocument();
+  });
+
+  it('has no skip button on a plan problem', async () => {
+    await open('/problems/w01-01', 'Pair With Target Sum');
+    expect(screen.queryByRole('button', { name: 'Пропустить' })).not.toBeInTheDocument();
   });
 });
 

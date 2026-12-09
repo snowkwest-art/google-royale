@@ -1,0 +1,97 @@
+{
+  "function": "countMatchingPairs",
+  "compare": "exact",
+  "cases": [
+    {
+      "name": "example-three-same",
+      "example": true,
+      "args": [
+        [
+          4,
+          7,
+          4,
+          4
+        ]
+      ],
+      "expected": 3,
+      "note": "Pairs of positions (0, 2), (0, 3) and (2, 3)."
+    },
+    {
+      "name": "example-all-different",
+      "example": true,
+      "args": [
+        [
+          5,
+          6,
+          7
+        ]
+      ],
+      "expected": 0
+    },
+    {
+      "name": "empty",
+      "args": [
+        []
+      ],
+      "expected": 0
+    },
+    {
+      "name": "single",
+      "args": [
+        [
+          3
+        ]
+      ],
+      "expected": 0
+    },
+    {
+      "name": "five-same",
+      "args": [
+        [
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      ],
+      "expected": 10
+    },
+    {
+      "name": "two-groups",
+      "args": [
+        [
+          1,
+          1,
+          2,
+          2,
+          2
+        ]
+      ],
+      "expected": 4
+    },
+    {
+      "name": "big-values",
+      "args": [
+        [
+          1000000000,
+          1000000000
+        ]
+      ],
+      "expected": 1
+    },
+    {
+      "name": "perf-1e5-same",
+      "perf": true,
+      "timeLimitMs": 250,
+      "args": [
+        {
+          "$gen": "repeat",
+          "value": 7,
+          "count": 100000
+        }
+      ],
+      "expected": 4999950000
+    }
+  ]
+}

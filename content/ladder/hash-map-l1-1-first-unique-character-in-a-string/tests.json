@@ -1,0 +1,97 @@
+{
+  "function": "firstLonelyIndex",
+  "compare": "exact",
+  "cases": [
+    {
+      "name": "example-middle",
+      "example": true,
+      "args": [
+        "racecar"
+      ],
+      "expected": 3
+    },
+    {
+      "name": "example-near-end",
+      "example": true,
+      "args": [
+        "aabbcdc"
+      ],
+      "expected": 5
+    },
+    {
+      "name": "example-none",
+      "example": true,
+      "args": [
+        "xyxy"
+      ],
+      "expected": -1
+    },
+    {
+      "name": "empty",
+      "args": [
+        ""
+      ],
+      "expected": -1
+    },
+    {
+      "name": "single",
+      "args": [
+        "q"
+      ],
+      "expected": 0
+    },
+    {
+      "name": "last-is-lonely",
+      "args": [
+        "aabbz"
+      ],
+      "expected": 4
+    },
+    {
+      "name": "all-same",
+      "args": [
+        "kkkk"
+      ],
+      "expected": -1
+    },
+    {
+      "name": "first-is-lonely",
+      "args": [
+        "abbb"
+      ],
+      "expected": 0
+    },
+    {
+      "name": "perf-lonely-at-end-1e5",
+      "perf": true,
+      "timeLimitMs": 250,
+      "args": [
+        {
+          "$gen": "concat",
+          "parts": [
+            {
+              "$gen": "repeat",
+              "value": "ab",
+              "count": 50000
+            },
+            "z"
+          ]
+        }
+      ],
+      "expected": 100000
+    },
+    {
+      "name": "perf-none-1e5",
+      "perf": true,
+      "timeLimitMs": 250,
+      "args": [
+        {
+          "$gen": "repeat",
+          "value": "abc",
+          "count": 33333
+        }
+      ],
+      "expected": -1
+    }
+  ]
+}

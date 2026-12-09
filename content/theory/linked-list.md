@@ -101,6 +101,8 @@ function remove(node) { // O(1)
 
 Дальше в плане: LRU Cache (W11) и Merge k Sorted Lists (W14).
 
+Дополнительные ступени темы, по желанию: [разогрев, лёгкие и вход в medium](../booklets/ladder-linked-list.md).
+
 ## Теория из плана
 
 - [Видео Фатина, 49:24 — связный список](https://www.youtube.com/watch?v=cpuRbnWEPio&t=2964s)

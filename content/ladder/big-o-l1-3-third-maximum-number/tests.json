@@ -1,0 +1,133 @@
+{
+  "function": "bronzeScore",
+  "compare": "exact",
+  "cases": [
+    {
+      "name": "example-with-ties",
+      "example": true,
+      "args": [
+        [
+          40,
+          75,
+          75,
+          60,
+          90
+        ]
+      ],
+      "expected": 60
+    },
+    {
+      "name": "example-two-distinct",
+      "example": true,
+      "args": [
+        [
+          8,
+          8,
+          3
+        ]
+      ],
+      "expected": 8
+    },
+    {
+      "name": "example-negatives",
+      "example": true,
+      "args": [
+        [
+          -1,
+          -2,
+          -3,
+          -4
+        ]
+      ],
+      "expected": -3
+    },
+    {
+      "name": "min-int-is-third",
+      "args": [
+        [
+          -2147483648,
+          1,
+          2
+        ]
+      ],
+      "expected": -2147483648
+    },
+    {
+      "name": "one-distinct-many",
+      "args": [
+        [
+          5,
+          5,
+          5,
+          4
+        ]
+      ],
+      "expected": 5
+    },
+    {
+      "name": "single",
+      "args": [
+        [
+          7
+        ]
+      ],
+      "expected": 7
+    },
+    {
+      "name": "pairs",
+      "args": [
+        [
+          2,
+          2,
+          3,
+          3,
+          1,
+          1
+        ]
+      ],
+      "expected": 1
+    },
+    {
+      "name": "descending",
+      "args": [
+        [
+          9,
+          8,
+          7,
+          6
+        ]
+      ],
+      "expected": 7
+    },
+    {
+      "name": "perf-shuffled-2e5",
+      "perf": true,
+      "timeLimitMs": 250,
+      "args": [
+        {
+          "$gen": "shuffle",
+          "of": {
+            "$gen": "range",
+            "start": 0,
+            "end": 200000
+          },
+          "seed": 9
+        }
+      ],
+      "expected": 199997
+    },
+    {
+      "name": "perf-all-equal-2e5",
+      "perf": true,
+      "timeLimitMs": 250,
+      "args": [
+        {
+          "$gen": "repeat",
+          "value": 5,
+          "count": 200000
+        }
+      ],
+      "expected": 5
+    }
+  ]
+}

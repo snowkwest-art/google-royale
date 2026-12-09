@@ -75,6 +75,8 @@ function countSubarrays(arr, k) {
 
 Дальше в плане: Trapping Rain Water (W14) решается префиксными максимумами.
 
+Дополнительные ступени темы, по желанию: [разогрев, лёгкие и вход в medium](../booklets/ladder-prefix-sum.md).
+
 ## Теория из плана
 
 - [Видео Фатина, 43:11 — префиксный массив](https://www.youtube.com/watch?v=cpuRbnWEPio&t=2591s)

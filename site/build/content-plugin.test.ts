@@ -1,4 +1,4 @@
-import { cpSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { EventEmitter } from 'node:events';
@@ -24,11 +24,16 @@ function editFile(dir: string, rel: string, fn: (text: string) => string) {
 describe('compileAll on the real content', () => {
   const { index, cards, theory } = compileAll(CONTENT);
 
-  it('builds the index, 17 cards and 7 theory docs', () => {
-    expect(index.problems).toHaveLength(85);
-    expect(cards.size).toBe(17);
+  it('builds the index, 17 plan cards, 82 ladder cards and 7 theory docs', () => {
+    expect(index.problems).toHaveLength(85 + 82);
+    expect(cards.size).toBe(17 + 82);
     expect(theory.size).toBe(7);
     expect(index.theoryIds).toContain('hash-map');
+  });
+
+  it('rewrites the conspectus link to the ladder booklet into a filtered problem list', () => {
+    const doc = [...theory.values()].find((t) => t.frontmatter.id === 'hash-map')!;
+    expect(doc.links).toContain('#/problems?scope=ladder&pattern=hash-map');
   });
 
   it('drops the audit table from the roadmap', () => {
@@ -37,12 +42,31 @@ describe('compileAll on the real content', () => {
   });
 });
 
-describe('compileAll content checks', () => {
+// Each case copies content/ and compiles all ~100 cards: a few seconds apiece.
+describe('compileAll content checks', { timeout: 30_000 }, () => {
   it('fails when card frontmatter disagrees with roadmap.json', () => {
     const dir = fixture((d) =>
       editFile(d, 'problems/w01-01-pair-with-target-sum/problem.md', (t) => t.replace('date: "2027-01-04"', 'date: "2027-01-05"')),
     );
     expect(() => compileAll(dir)).toThrow(/w01-01: date is "2027-01-05"/);
+  });
+
+  it('compiles a card whose starter.js is missing', () => {
+    const dir = fixture((d) => rmSync(path.join(d, 'problems/w01-01-pair-with-target-sum/starter.js')));
+    const card = [...compileAll(dir).cards.values()].find((c) => c.frontmatter.id === 'w01-01')!;
+    expect(card.starter).toBeNull();
+  });
+
+  it('fails when a ladder card disagrees with roadmap.json', () => {
+    const dir = fixture((d) =>
+      editFile(d, 'ladder/hash-map-l1-1-first-unique-character-in-a-string/problem.md', (t) => t.replace('level: 1', 'level: 2')),
+    );
+    expect(() => compileAll(dir)).toThrow(/hash-map-l1-1: level is 2/);
+  });
+
+  it('fails on a ladder link to a pattern without a ladder', () => {
+    const dir = fixture((d) => editFile(d, 'theory/hash-map.md', (t) => `${t}\n[more](../booklets/ladder-dp.md)\n`));
+    expect(() => compileAll(dir)).toThrow(/hash-map: broken link #\/problems\?scope=ladder&pattern=dp/);
   });
 
   it('fails on a link to a problem that does not exist', () => {

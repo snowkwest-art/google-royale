@@ -1,0 +1,129 @@
+{
+  "function": "unlimitedFlips",
+  "compare": "exact",
+  "cases": [
+    {
+      "name": "example-two-rises",
+      "example": true,
+      "args": [
+        [
+          12,
+          9,
+          14,
+          10,
+          17,
+          11
+        ]
+      ],
+      "expected": 12
+    },
+    {
+      "name": "example-never-rises",
+      "example": true,
+      "args": [
+        [
+          30,
+          25,
+          25,
+          18
+        ]
+      ],
+      "expected": 0
+    },
+    {
+      "name": "example-one-long-rise",
+      "example": true,
+      "args": [
+        [
+          1,
+          3,
+          6
+        ]
+      ],
+      "expected": 5
+    },
+    {
+      "name": "empty",
+      "args": [
+        []
+      ],
+      "expected": 0
+    },
+    {
+      "name": "single",
+      "args": [
+        [
+          5
+        ]
+      ],
+      "expected": 0
+    },
+    {
+      "name": "zigzag",
+      "args": [
+        [
+          1,
+          5,
+          1,
+          5,
+          1,
+          5
+        ]
+      ],
+      "expected": 12
+    },
+    {
+      "name": "flat",
+      "args": [
+        [
+          3,
+          3,
+          3
+        ]
+      ],
+      "expected": 0
+    },
+    {
+      "name": "valley",
+      "args": [
+        [
+          5,
+          4,
+          3,
+          4,
+          5
+        ]
+      ],
+      "expected": 2
+    },
+    {
+      "name": "perf-zigzag-2e5",
+      "perf": true,
+      "timeLimitMs": 250,
+      "args": [
+        {
+          "$gen": "cycle",
+          "values": [
+            1,
+            1000000000
+          ],
+          "n": 200000
+        }
+      ],
+      "expected": 99999999900000
+    },
+    {
+      "name": "perf-rising-2e5",
+      "perf": true,
+      "timeLimitMs": 250,
+      "args": [
+        {
+          "$gen": "range",
+          "start": 0,
+          "end": 200000
+        }
+      ],
+      "expected": 199999
+    }
+  ]
+}

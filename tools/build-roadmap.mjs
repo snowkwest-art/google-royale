@@ -426,7 +426,7 @@ const checkpoints = [
   },
   {
     id: 'KT2', title: 'КТ 2 — решение о подаче', date: '2027-03-12', week: 'W10',
-    boss: 'Куратор даёт каждому три незнакомые medium из Grind 169, которых нет в плане и среди разминок. На каждую 5 минут: назвать паттерн и ожидаемую сложность. Одну из трёх решаем на таймер 45 минут.',
+    boss: 'Куратор даёт каждому три незнакомые medium из Grind 169, которых нет в плане, среди разминок и в ступенях. На каждую 5 минут: назвать паттерн и ожидаемую сложность. Одну из трёх решаем на таймер 45 минут.',
     criteria: [
       { id: 'recognition', text: 'паттерн незнакомого medium узнан за 5 минут в 2 из 3 попыток', source: 'auto', metric: 'recognitionHits', op: '>=', value: 2, params: { of: 3, minutes: 5 } },
       { id: 'count', text: '≥40 задач (цель — 47)', source: 'auto', metric: 'problemsAttempted', op: '>=', value: 40, target: 47 },
@@ -503,6 +503,76 @@ const pool = {
   })),
 };
 
+
+// ---------- ladders: optional steps inside each pattern (Firecode-like levels) ----------
+
+const own = (title) => ({ site: 'Original', title, url: null, difficulty: 'easy' });
+const LADDER_TITLES = { 0: 'Разогрев', 1: 'Лёгкие', 2: 'Вход в medium' };
+// [pattern, level, slug, source]
+const L = (slug, title, difficulty) => [slug, lc(slug, title, difficulty)];
+const O = (slug, title) => [slug, own(title)];
+const ladderRows = {
+  'big-o': [
+    [O('min-max-sum', 'Min, Max and Sum'), L('concatenation-of-array', 'Concatenation of Array', 'easy'), L('richest-customer-wealth', 'Richest Customer Wealth', 'easy')],
+    [L('plus-one', 'Plus One', 'easy'), L('pascals-triangle', "Pascal's Triangle", 'easy'), L('third-maximum-number', 'Third Maximum Number', 'easy'), L('find-all-numbers-disappeared-in-an-array', 'Find All Numbers Disappeared in an Array', 'easy')],
+    [L('rotate-array', 'Rotate Array', 'medium'), L('best-time-to-buy-and-sell-stock-ii', 'Best Time to Buy and Sell Stock II', 'medium'), L('find-all-duplicates-in-an-array', 'Find All Duplicates in an Array', 'medium')],
+  ],
+  'hash-map': [
+    [O('most-frequent-word', 'Most Frequent Word'), L('jewels-and-stones', 'Jewels and Stones', 'easy'), L('number-of-good-pairs', 'Number of Good Pairs', 'easy')],
+    [L('first-unique-character-in-a-string', 'First Unique Character in a String', 'easy'), L('intersection-of-two-arrays', 'Intersection of Two Arrays', 'easy'), L('isomorphic-strings', 'Isomorphic Strings', 'easy'), L('word-pattern', 'Word Pattern', 'easy')],
+    [L('group-anagrams', 'Group Anagrams', 'medium'), L('longest-consecutive-sequence', 'Longest Consecutive Sequence', 'medium'), L('insert-delete-getrandom-o1', 'Insert Delete GetRandom O(1)', 'medium')],
+  ],
+  'two-pointers': [
+    [O('sorted-pair-exists', 'Sorted Pair Exists'), L('reverse-string', 'Reverse String', 'easy'), L('sort-array-by-parity', 'Sort Array By Parity', 'easy')],
+    [L('move-zeroes', 'Move Zeroes', 'easy'), L('merge-sorted-array', 'Merge Sorted Array', 'easy'), L('remove-duplicates-from-sorted-array', 'Remove Duplicates from Sorted Array', 'easy'), L('is-subsequence', 'Is Subsequence', 'easy')],
+    [L('two-sum-ii-input-array-is-sorted', 'Two Sum II - Input Array Is Sorted', 'medium'), L('boats-to-save-people', 'Boats to Save People', 'medium'), L('remove-duplicates-from-sorted-array-ii', 'Remove Duplicates from Sorted Array II', 'medium')],
+  ],
+  'prefix-sum': [
+    [O('prefix-array', 'Prefix Array'), L('running-sum-of-1d-array', 'Running Sum of 1d Array', 'easy'), L('find-the-highest-altitude', 'Find the Highest Altitude', 'easy')],
+    [L('find-pivot-index', 'Find Pivot Index', 'easy'), L('minimum-value-to-get-positive-step-by-step-sum', 'Minimum Value to Get Positive Step by Step Sum', 'easy'), L('sum-of-all-odd-length-subarrays', 'Sum of All Odd Length Subarrays', 'easy'), L('left-and-right-sum-differences', 'Left and Right Sum Differences', 'easy')],
+    [L('contiguous-array', 'Contiguous Array', 'medium'), L('subarray-sums-divisible-by-k', 'Subarray Sums Divisible by K', 'medium'), L('continuous-subarray-sum', 'Continuous Subarray Sum', 'medium')],
+  ],
+  stack: [
+    [O('stack-and-queue', 'Stack and Queue Basics'), L('remove-all-adjacent-duplicates-in-string', 'Remove All Adjacent Duplicates In String', 'easy'), L('maximum-nesting-depth-of-the-parentheses', 'Maximum Nesting Depth of the Parentheses', 'easy')],
+    [L('next-greater-element-i', 'Next Greater Element I', 'easy'), L('implement-stack-using-queues', 'Implement Stack using Queues', 'easy'), L('remove-outermost-parentheses', 'Remove Outermost Parentheses', 'easy'), L('backspace-string-compare', 'Backspace String Compare', 'easy')],
+    [L('daily-temperatures', 'Daily Temperatures', 'medium'), L('decode-string', 'Decode String', 'medium'), L('asteroid-collision', 'Asteroid Collision', 'medium'), L('simplify-path', 'Simplify Path', 'medium')],
+  ],
+  'linked-list': [
+    [O('list-basics', 'Linked List Basics'), L('convert-binary-number-in-a-linked-list-to-integer', 'Convert Binary Number in a Linked List to Integer', 'easy'), L('remove-duplicates-from-sorted-list', 'Remove Duplicates from Sorted List', 'easy')],
+    [L('remove-linked-list-elements', 'Remove Linked List Elements', 'easy'), L('palindrome-linked-list', 'Palindrome Linked List', 'easy'), L('intersection-of-two-linked-lists', 'Intersection of Two Linked Lists', 'easy')],
+    [L('remove-nth-node-from-end-of-list', 'Remove Nth Node From End of List', 'medium'), L('add-two-numbers', 'Add Two Numbers', 'medium'), L('swap-nodes-in-pairs', 'Swap Nodes in Pairs', 'medium'), L('odd-even-linked-list', 'Odd Even Linked List', 'medium')],
+  ],
+  'binary-search': [
+    [O('lower-bound', 'Lower Bound'), L('search-insert-position', 'Search Insert Position', 'easy'), L('guess-number-higher-or-lower', 'Guess Number Higher or Lower', 'easy')],
+    [L('sqrtx', 'Sqrt(x)', 'easy'), L('find-smallest-letter-greater-than-target', 'Find Smallest Letter Greater Than Target', 'easy'), L('valid-perfect-square', 'Valid Perfect Square', 'easy'), L('arranging-coins', 'Arranging Coins', 'easy')],
+    [L('find-minimum-in-rotated-sorted-array', 'Find Minimum in Rotated Sorted Array', 'medium'), L('koko-eating-bananas', 'Koko Eating Bananas', 'medium'), L('search-a-2d-matrix', 'Search a 2D Matrix', 'medium')],
+  ],
+  recursion: [
+    [O('recursive-sum', 'Recursive Sum'), L('fibonacci-number', 'Fibonacci Number', 'easy'), L('power-of-two', 'Power of Two', 'easy')],
+    [L('n-th-tribonacci-number', 'N-th Tribonacci Number', 'easy'), L('power-of-three', 'Power of Three', 'easy'), L('evaluate-boolean-binary-tree', 'Evaluate Boolean Binary Tree', 'easy'), L('range-sum-of-bst', 'Range Sum of BST', 'easy')],
+    [L('powx-n', 'Pow(x, n)', 'medium'), L('k-th-symbol-in-grammar', 'K-th Symbol in Grammar', 'medium'), L('find-the-winner-of-the-circular-game', 'Find the Winner of the Circular Game', 'medium'), L('count-and-say', 'Count and Say', 'medium')],
+  ],
+};
+const ladders = Object.entries(ladderRows).map(([pattern, levels]) => ({
+  pattern,
+  levels: levels.map((rows, level) => ({
+    level,
+    title: LADDER_TITLES[level],
+    problems: rows.map(([slug, source], i) => ({ id: `${pattern}-l${level}-${i + 1}`, slug, source })),
+  })),
+}));
+const ladder_rules = {
+  optional: true,
+  counts_toward_plan: false,
+  resolve: 'none',
+  skip_allowed: true,
+  levels: [
+    { level: 0, title: LADDER_TITLES[0], opens: 'когда открыт узел паттерна: пройдены предпосылки или началась его неделя, что раньше' },
+    { level: 1, title: LADDER_TITLES[1], opens: 'после 2 решённых задач разогрева', after: { level: 0, solved: 2 } },
+    { level: 2, title: LADDER_TITLES[2], opens: 'после 2 решённых лёгких задач', after: { level: 1, solved: 2 } },
+  ],
+};
+
 // ---------- assemble ----------
 
 const roadmap = {
@@ -528,6 +598,8 @@ const roadmap = {
     reschedule_to: ['thu', 'fri'],
   },
   pool,
+  ladder_rules,
+  ladders,
   audit: [
     { row: 1, title: 'Разминки-дубли заменены (W3, W5, W6, W7, W9)' },
     { row: 2, title: 'W2: BFE 41 Merge Sort убран, вместо него — компаратор в JS' },
@@ -594,6 +666,24 @@ for (const p of planned) {
 const covered = new Set(planned.flatMap((p) => p.patterns));
 for (const n of patterns) check(covered.has(n.id), `pattern ${n.id} has no plan problems`);
 for (const id of weeks.flatMap((w) => w.resolve_hint)) check(ids.includes(id), `resolve_hint ${id} unknown`);
+// ladders
+const ladderAll = ladders.flatMap((l) => l.levels.flatMap((lv) => lv.problems.map((p) => ({ ...p, pattern: l.pattern, level: lv.level }))));
+const ladderSlugs = ladderAll.map((p) => p.slug);
+check(new Set(ladderSlugs).size === ladderSlugs.length, 'duplicate ladder slug');
+for (const p of ladderAll) {
+  check(patterns.some((n) => n.id === p.pattern), `ladder ${p.id}: unknown pattern`);
+  if (p.source.site === 'LeetCode') {
+    check(!slugs.includes(slugOf(p.source.url)), `ladder ${p.id} duplicates a plan/pool problem`);
+    check(slugOf(p.source.url) === p.slug, `ladder ${p.id}: slug != LeetCode slug`);
+    const want = p.level === 2 ? 'medium' : 'easy';
+    check(p.source.difficulty === want, `ladder ${p.id}: difficulty ${p.source.difficulty}, level ${p.level} expects ${want}`);
+  } else {
+    check(p.source.site === 'Original' && p.source.url === null && p.level === 0, `ladder ${p.id}: own drills only at level 0`);
+  }
+}
+const warmupUrls = new Set(weeks.flatMap((w) => w.warmups.map((r) => r.url)).filter((u) => u && u.includes('leetcode.com')));
+for (const p of ladderAll) check(!warmupUrls.has(p.source.url), `ladder ${p.id} duplicates a warm-up`);
+
 const audits = new Set(JSON.stringify(roadmap).match(/"audit":\d+/g).map((s) => Number(s.split(':')[1])));
 for (let r = 1; r <= 10; r++) check(audits.has(r), `audit row ${r} not applied anywhere`);
 
@@ -602,4 +692,5 @@ if (errors.length) {
   process.exit(1);
 }
 await writeFile(OUT, JSON.stringify(roadmap, null, 2) + '\n');
+console.log(`ladders: ${ladders.length} patterns, ${ladderAll.length} problems (${ladderAll.filter((p) => p.source.site === 'Original').length} own drills)`);
 console.log(`roadmap.json: ${planned.length} problems, weeks ${perWeek.join(',')}, difficulty ${diff(1)} | ${diff(2)} | ${diff(3)}, pool ${poolAll.length}, patterns ${patterns.length}, audit rows ${[...audits].sort((a, b) => a - b).join(',')}`);

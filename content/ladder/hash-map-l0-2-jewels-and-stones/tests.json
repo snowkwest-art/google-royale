@@ -1,0 +1,70 @@
+{
+  "function": "countPrecious",
+  "compare": "exact",
+  "cases": [
+    {
+      "name": "example-mixed",
+      "example": true,
+      "args": [
+        "xY",
+        "xxYyz"
+      ],
+      "expected": 3
+    },
+    {
+      "name": "example-case-sensitive",
+      "example": true,
+      "args": [
+        "q",
+        "QQQ"
+      ],
+      "expected": 0
+    },
+    {
+      "name": "no-precious-types",
+      "args": [
+        "",
+        "abc"
+      ],
+      "expected": 0
+    },
+    {
+      "name": "no-pebbles",
+      "args": [
+        "abc",
+        ""
+      ],
+      "expected": 0
+    },
+    {
+      "name": "all-precious",
+      "args": [
+        "ab",
+        "abba"
+      ],
+      "expected": 4
+    },
+    {
+      "name": "mixed-case",
+      "args": [
+        "aB",
+        "AbBa"
+      ],
+      "expected": 2
+    },
+    {
+      "name": "perf-1e5",
+      "perf": true,
+      "timeLimitMs": 250,
+      "args": [
+        "a",
+        {
+          "$gen": "repeat",
+          "value": "ab",
+          "count": 50000
+        }
+      ],
+      "expected": 50000
+    }
+  ]
+}
