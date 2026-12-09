@@ -19,7 +19,7 @@ describe('RoadmapPage', () => {
     const row = (id: string) => within(screen.getByRole('main')).getAllByRole('listitem').find((li) => li.querySelector('.wtable__id')?.textContent === id)!;
     expect(row('W2')).toHaveTextContent('0 из 4');
     expect(within(row('W2')).getByText('доп. 0/20')).toBeInTheDocument();
-    expect(row('W8')).not.toHaveTextContent('доп.');
+    expect(row('W11')).not.toHaveTextContent('доп.');
   });
 
   it('marks the current week and links checkpoints', async () => {

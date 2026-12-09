@@ -1,12 +1,15 @@
 import { screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
+import { ladderProblems } from '../../content';
 import { renderApp } from '../../test/renderApp';
 
 // Problem rows only: minus the header row and the ladder's group rows.
 const bodyRows = () => screen.getAllByRole('row').filter((r) => within(r).queryAllByRole('cell').length > 0);
 const sets = () => screen.getByRole('group', { name: 'Набор задач' });
 const openMenu = (name: string) => userEvent.click(screen.getByRole('button', { name, expanded: false }));
+// The ladder grows with every content package (TASK-004): never hard-code its size.
+const LADDER = ladderProblems.length;
 
 describe('ProblemsPage', () => {
   it('lists plan and pool by default (FR-007) and the ladder as its own set', async () => {
@@ -14,8 +17,8 @@ describe('ProblemsPage', () => {
     expect(await screen.findByText('Показано 85 из 85')).toBeInTheDocument();
     expect(bodyRows()).toHaveLength(85);
     expect(within(sets()).getByRole('button', { name: 'План и пул 85' })).toHaveAttribute('aria-pressed', 'true');
-    await userEvent.click(within(sets()).getByRole('button', { name: 'Ступени 82' }));
-    expect(await screen.findByText('Показано 82 из 82')).toBeInTheDocument();
+    await userEvent.click(within(sets()).getByRole('button', { name: `Ступени ${LADDER}` }));
+    expect(await screen.findByText(`Показано ${LADDER} из ${LADDER}`)).toBeInTheDocument();
   });
 
   it('filters by week from a menu, keeps it in the URL and shows it as a removable chip', async () => {
@@ -64,18 +67,18 @@ describe('ProblemsPage', () => {
 
   it('shows one pattern ladder grouped by level: level instead of week, own drills without a link', async () => {
     renderApp('/problems?scope=ladder&pattern=hash-map');
-    expect(await screen.findByText('Показано 10 из 82')).toBeInTheDocument();
+    expect(await screen.findByText(`Показано 10 из ${LADDER}`)).toBeInTheDocument();
     expect(screen.getByRole('columnheader', { name: 'Хэш-таблицы · Разогрев' })).toBeInTheDocument();
     const [first] = bodyRows();
     expect(within(first).getByRole('link', { name: 'Most Frequent Word' })).toHaveAttribute('href', '/problems/hash-map-l0-1');
     expect(within(first).getByText('Most Frequent Word · своя задача')).toBeInTheDocument();
     expect(within(first).getByText('ступени · Разогрев')).toBeInTheDocument();
-    expect(within(sets()).getByRole('button', { name: 'Ступени 82' })).toHaveAttribute('aria-pressed', 'true');
+    expect(within(sets()).getByRole('button', { name: `Ступени ${LADDER}` })).toHaveAttribute('aria-pressed', 'true');
   });
 
   it('marks problems without a card', async () => {
-    renderApp('/problems?card=0&week=W5');
-    expect(await screen.findByText('Показано 5 из 85')).toBeInTheDocument();
-    expect(screen.getAllByText('карточка готовится')).toHaveLength(5);
+    renderApp('/problems?card=0&week=W11'); // no plan cards there until after TASK-004
+    expect(await screen.findByText('Показано 4 из 85')).toBeInTheDocument();
+    expect(screen.getAllByText('карточка готовится')).toHaveLength(4);
   });
 });

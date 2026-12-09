@@ -60,6 +60,10 @@ describe('extrasSchedule (real content)', () => {
     }
   });
 
+  it('never suggests more than 8 steps on one day (TASK-004)', () => {
+    for (const [day, steps] of extrasSchedule.byDay) expect(steps.length, day).toBeLessThanOrEqual(8);
+  });
+
   it('keeps the distribution of the design (TASK-003)', () => {
     const shape = Object.fromEntries(
       [...extrasSchedule.byDay].map(([day, steps]) => {

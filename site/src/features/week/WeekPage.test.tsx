@@ -35,8 +35,8 @@ describe('WeekPage', () => {
   });
 
   it('has no extras in a week without ladder steps', async () => {
-    renderApp('/weeks/W8');
-    await screen.findByRole('heading', { level: 1, name: /^W8 · / });
+    renderApp('/weeks/W11'); // phase 3 has no ladders (TASK-004, Q1)
+    await screen.findByRole('heading', { level: 1, name: /^W11 · / });
     expect(screen.queryByRole('region', { name: /^Дополнительно/ })).not.toBeInTheDocument();
     expect(screen.queryByText(/^доп\. /)).not.toBeInTheDocument();
   });
