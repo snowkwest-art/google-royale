@@ -96,6 +96,8 @@ for (const [start, end] of intervals) {
 
 Разминка W5 BFE 82 (свободные слоты для встреч) — слияние, затем промежутки между соседями.
 
+Дополнительные ступени темы, по желанию: [разогрев, лёгкие и вход в medium](../booklets/ladder-intervals.md).
+
 ## Теория из плана
 
 - [Видео Фатина, 21:04 — точки и отрезки](https://www.youtube.com/watch?v=cpuRbnWEPio&t=1264s)

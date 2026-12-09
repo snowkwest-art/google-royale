@@ -558,6 +558,17 @@ const ladderRows = {
     [L('n-th-tribonacci-number', 'N-th Tribonacci Number', 'easy'), L('power-of-three', 'Power of Three', 'easy'), L('evaluate-boolean-binary-tree', 'Evaluate Boolean Binary Tree', 'easy'), L('range-sum-of-bst', 'Range Sum of BST', 'easy')],
     [L('powx-n', 'Pow(x, n)', 'medium'), L('k-th-symbol-in-grammar', 'K-th Symbol in Grammar', 'medium'), L('find-the-winner-of-the-circular-game', 'Find the Winner of the Circular Game', 'medium'), L('count-and-say', 'Count and Say', 'medium')],
   ],
+  // ---------- phase 2 (TASK-004): one package per week, with the conspectus and plan cards ----------
+  'sliding-window': [
+    [O('window-sums', 'Window Sums'), L('substrings-of-size-three-with-distinct-characters', 'Substrings of Size Three with Distinct Characters', 'easy'), L('minimum-difference-between-highest-and-lowest-of-k-scores', 'Minimum Difference Between Highest and Lowest of K Scores', 'easy')],
+    [L('minimum-recolors-to-get-k-consecutive-black-blocks', 'Minimum Recolors to Get K Consecutive Black Blocks', 'easy'), L('find-the-k-beauty-of-a-number', 'Find the K-Beauty of a Number', 'easy'), L('defuse-the-bomb', 'Defuse the Bomb', 'easy'), L('longest-even-odd-subarray-with-threshold', 'Longest Even Odd Subarray With Threshold', 'easy')],
+    [L('max-consecutive-ones-iii', 'Max Consecutive Ones III', 'medium'), L('minimum-size-subarray-sum', 'Minimum Size Subarray Sum', 'medium'), L('fruit-into-baskets', 'Fruit Into Baskets', 'medium')],
+  ],
+  intervals: [
+    [O('intervals-overlap', 'Do Two Intervals Overlap'), L('summary-ranges', 'Summary Ranges', 'easy'), L('teemo-attacking', 'Teemo Attacking', 'easy')],
+    [L('determine-if-two-events-have-conflict', 'Determine if Two Events Have Conflict', 'easy'), L('points-that-intersect-with-cars', 'Points That Intersect With Cars', 'easy'), L('check-if-all-the-integers-in-a-range-are-covered', 'Check if All the Integers in a Range Are Covered', 'easy')],
+    [L('non-overlapping-intervals', 'Non-overlapping Intervals', 'medium'), L('minimum-number-of-arrows-to-burst-balloons', 'Minimum Number of Arrows to Burst Balloons', 'medium'), L('interval-list-intersections', 'Interval List Intersections', 'medium')],
+  ],
 };
 const ladders = Object.entries(ladderRows).map(([pattern, levels]) => ({
   pattern,

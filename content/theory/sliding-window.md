@@ -105,6 +105,8 @@ for (let right = 0; right < s.length; right++) {
 
 Дальше в плане: Find All Anagrams in a String (W14) — окно фиксированной ширины с частотами. В пуле: Minimum Window Substring — шаблон 3 с частотами и счётчиком «сколько символов уже покрыто». Разминка W5 Maximum Average Subarray I — шаблон 1 в чистом виде.
 
+Дополнительные ступени темы, по желанию: [разогрев, лёгкие и вход в medium](../booklets/ladder-sliding-window.md).
+
 ## Теория из плана
 
 - [Видео Фатина, 8:34 — скользящее окно](https://www.youtube.com/watch?v=cpuRbnWEPio&t=514s)

@@ -3895,6 +3895,242 @@
           ]
         }
       ]
+    },
+    {
+      "pattern": "sliding-window",
+      "levels": [
+        {
+          "level": 0,
+          "title": "Разогрев",
+          "problems": [
+            {
+              "id": "sliding-window-l0-1",
+              "slug": "window-sums",
+              "source": {
+                "site": "Original",
+                "title": "Window Sums",
+                "url": null,
+                "difficulty": "easy"
+              }
+            },
+            {
+              "id": "sliding-window-l0-2",
+              "slug": "substrings-of-size-three-with-distinct-characters",
+              "source": {
+                "site": "LeetCode",
+                "title": "Substrings of Size Three with Distinct Characters",
+                "url": "https://leetcode.com/problems/substrings-of-size-three-with-distinct-characters/",
+                "difficulty": "easy"
+              }
+            },
+            {
+              "id": "sliding-window-l0-3",
+              "slug": "minimum-difference-between-highest-and-lowest-of-k-scores",
+              "source": {
+                "site": "LeetCode",
+                "title": "Minimum Difference Between Highest and Lowest of K Scores",
+                "url": "https://leetcode.com/problems/minimum-difference-between-highest-and-lowest-of-k-scores/",
+                "difficulty": "easy"
+              }
+            }
+          ]
+        },
+        {
+          "level": 1,
+          "title": "Лёгкие",
+          "problems": [
+            {
+              "id": "sliding-window-l1-1",
+              "slug": "minimum-recolors-to-get-k-consecutive-black-blocks",
+              "source": {
+                "site": "LeetCode",
+                "title": "Minimum Recolors to Get K Consecutive Black Blocks",
+                "url": "https://leetcode.com/problems/minimum-recolors-to-get-k-consecutive-black-blocks/",
+                "difficulty": "easy"
+              }
+            },
+            {
+              "id": "sliding-window-l1-2",
+              "slug": "find-the-k-beauty-of-a-number",
+              "source": {
+                "site": "LeetCode",
+                "title": "Find the K-Beauty of a Number",
+                "url": "https://leetcode.com/problems/find-the-k-beauty-of-a-number/",
+                "difficulty": "easy"
+              }
+            },
+            {
+              "id": "sliding-window-l1-3",
+              "slug": "defuse-the-bomb",
+              "source": {
+                "site": "LeetCode",
+                "title": "Defuse the Bomb",
+                "url": "https://leetcode.com/problems/defuse-the-bomb/",
+                "difficulty": "easy"
+              }
+            },
+            {
+              "id": "sliding-window-l1-4",
+              "slug": "longest-even-odd-subarray-with-threshold",
+              "source": {
+                "site": "LeetCode",
+                "title": "Longest Even Odd Subarray With Threshold",
+                "url": "https://leetcode.com/problems/longest-even-odd-subarray-with-threshold/",
+                "difficulty": "easy"
+              }
+            }
+          ]
+        },
+        {
+          "level": 2,
+          "title": "Вход в medium",
+          "problems": [
+            {
+              "id": "sliding-window-l2-1",
+              "slug": "max-consecutive-ones-iii",
+              "source": {
+                "site": "LeetCode",
+                "title": "Max Consecutive Ones III",
+                "url": "https://leetcode.com/problems/max-consecutive-ones-iii/",
+                "difficulty": "medium"
+              }
+            },
+            {
+              "id": "sliding-window-l2-2",
+              "slug": "minimum-size-subarray-sum",
+              "source": {
+                "site": "LeetCode",
+                "title": "Minimum Size Subarray Sum",
+                "url": "https://leetcode.com/problems/minimum-size-subarray-sum/",
+                "difficulty": "medium"
+              }
+            },
+            {
+              "id": "sliding-window-l2-3",
+              "slug": "fruit-into-baskets",
+              "source": {
+                "site": "LeetCode",
+                "title": "Fruit Into Baskets",
+                "url": "https://leetcode.com/problems/fruit-into-baskets/",
+                "difficulty": "medium"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "pattern": "intervals",
+      "levels": [
+        {
+          "level": 0,
+          "title": "Разогрев",
+          "problems": [
+            {
+              "id": "intervals-l0-1",
+              "slug": "intervals-overlap",
+              "source": {
+                "site": "Original",
+                "title": "Do Two Intervals Overlap",
+                "url": null,
+                "difficulty": "easy"
+              }
+            },
+            {
+              "id": "intervals-l0-2",
+              "slug": "summary-ranges",
+              "source": {
+                "site": "LeetCode",
+                "title": "Summary Ranges",
+                "url": "https://leetcode.com/problems/summary-ranges/",
+                "difficulty": "easy"
+              }
+            },
+            {
+              "id": "intervals-l0-3",
+              "slug": "teemo-attacking",
+              "source": {
+                "site": "LeetCode",
+                "title": "Teemo Attacking",
+                "url": "https://leetcode.com/problems/teemo-attacking/",
+                "difficulty": "easy"
+              }
+            }
+          ]
+        },
+        {
+          "level": 1,
+          "title": "Лёгкие",
+          "problems": [
+            {
+              "id": "intervals-l1-1",
+              "slug": "determine-if-two-events-have-conflict",
+              "source": {
+                "site": "LeetCode",
+                "title": "Determine if Two Events Have Conflict",
+                "url": "https://leetcode.com/problems/determine-if-two-events-have-conflict/",
+                "difficulty": "easy"
+              }
+            },
+            {
+              "id": "intervals-l1-2",
+              "slug": "points-that-intersect-with-cars",
+              "source": {
+                "site": "LeetCode",
+                "title": "Points That Intersect With Cars",
+                "url": "https://leetcode.com/problems/points-that-intersect-with-cars/",
+                "difficulty": "easy"
+              }
+            },
+            {
+              "id": "intervals-l1-3",
+              "slug": "check-if-all-the-integers-in-a-range-are-covered",
+              "source": {
+                "site": "LeetCode",
+                "title": "Check if All the Integers in a Range Are Covered",
+                "url": "https://leetcode.com/problems/check-if-all-the-integers-in-a-range-are-covered/",
+                "difficulty": "easy"
+              }
+            }
+          ]
+        },
+        {
+          "level": 2,
+          "title": "Вход в medium",
+          "problems": [
+            {
+              "id": "intervals-l2-1",
+              "slug": "non-overlapping-intervals",
+              "source": {
+                "site": "LeetCode",
+                "title": "Non-overlapping Intervals",
+                "url": "https://leetcode.com/problems/non-overlapping-intervals/",
+                "difficulty": "medium"
+              }
+            },
+            {
+              "id": "intervals-l2-2",
+              "slug": "minimum-number-of-arrows-to-burst-balloons",
+              "source": {
+                "site": "LeetCode",
+                "title": "Minimum Number of Arrows to Burst Balloons",
+                "url": "https://leetcode.com/problems/minimum-number-of-arrows-to-burst-balloons/",
+                "difficulty": "medium"
+              }
+            },
+            {
+              "id": "intervals-l2-3",
+              "slug": "interval-list-intersections",
+              "source": {
+                "site": "LeetCode",
+                "title": "Interval List Intersections",
+                "url": "https://leetcode.com/problems/interval-list-intersections/",
+                "difficulty": "medium"
+              }
+            }
+          ]
+        }
+      ]
     }
   ],
   "audit": [

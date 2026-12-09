@@ -141,6 +141,20 @@ describe('extrasSchedule (real content)', () => {
           "recursion/L1": 4,
           "recursion/L2": 4,
         },
+        "2027-02-01": {
+          "sliding-window/L0": 3,
+        },
+        "2027-02-02": {
+          "intervals/L0": 3,
+          "sliding-window/L1": 4,
+        },
+        "2027-02-03": {
+          "intervals/L1": 3,
+          "sliding-window/L2": 3,
+        },
+        "2027-02-04": {
+          "intervals/L2": 3,
+        },
       }
     `);
   });
