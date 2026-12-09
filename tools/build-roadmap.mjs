@@ -567,9 +567,10 @@ const ladder_rules = {
   resolve: 'none',
   skip_allowed: true,
   levels: [
-    { level: 0, title: LADDER_TITLES[0], opens: 'когда открыт узел паттерна: пройдены предпосылки или началась его неделя, что раньше' },
-    { level: 1, title: LADDER_TITLES[1], opens: 'после 2 решённых задач разогрева', after: { level: 0, solved: 2 } },
-    { level: 2, title: LADDER_TITLES[2], opens: 'после 2 решённых лёгких задач', after: { level: 1, solved: 2 } },
+    // All levels are open at once: a personal project, nothing to unlock (decision of 2026-12-09).
+    { level: 0, title: LADDER_TITLES[0], opens: 'сразу' },
+    { level: 1, title: LADDER_TITLES[1], opens: 'сразу' },
+    { level: 2, title: LADDER_TITLES[2], opens: 'сразу' },
   ],
 };
 

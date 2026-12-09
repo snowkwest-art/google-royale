@@ -140,7 +140,6 @@ async function main() {
   const ladderRoot = path.join(CONTENT, 'ladder');
   let ladderDirs = [];
   try { ladderDirs = await readdir(ladderRoot); } catch { /* none yet */ }
-  const LEVEL_NOTE = Object.fromEntries(roadmap.ladder_rules.levels.map((l) => [l.level, l.opens]));
   for (const ladder of roadmap.ladders ?? []) {
     if (wanted.length && !wanted.includes(ladder.pattern)) continue;
     const entries = ladder.levels.flatMap((lv) => lv.problems.map((e) => ({ ...e, level: lv.level, levelTitle: lv.title })));
@@ -148,8 +147,8 @@ async function main() {
     if (!entries.every((e) => dirOf(e.id))) continue;
     const node = roadmap.patterns.find((p) => p.id === ladder.pattern);
     const out = [`# Ступени: ${node.title}`, ''];
-    out.push(`Дополнительные задачи к теме ${node.week}. Решать их необязательно: они не входят в 62 задачи плана, не влияют на КТ и не перерешиваются. Уровни открываются по очереди, любой можно пропустить.`, '');
-    for (const lv of ladder.levels) out.push(`- **${lv.title}** (${lv.problems.length}) — ${LEVEL_NOTE[lv.level]}.`);
+    out.push(`Дополнительные задачи к теме ${node.week}. Решать их необязательно: они не входят в 62 задачи плана, не влияют на КТ и не перерешиваются. Все уровни открыты сразу, любую задачу можно пропустить.`, '');
+    for (const lv of ladder.levels) out.push(`- **${lv.title}** — ${lv.problems.length}`);
     out.push('');
     if (node.theory && (await exists(path.join(CONTENT, node.theory)))) out.push(`Конспект темы: [${node.title}](../${node.theory})`, '');
     const solutions = [];

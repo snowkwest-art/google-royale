@@ -279,13 +279,13 @@ export interface PatternLadder {
   levels: { level: LadderLevel; title: string; problems: LadderEntry[] }[];
 }
 
-/** Firecode-like progression inside a pattern node. */
+/** Optional steps inside a pattern node: warm-up → easy → entry medium, all open at once. */
 export interface LadderRules {
   optional: true;
   counts_toward_plan: false;
   resolve: 'none';         // ladder problems are not scheduled for re-solving
-  skip_allowed: true;      // a level can be skipped by choice
-  levels: { level: LadderLevel; title: string; opens: string; after?: { level: LadderLevel; solved: number } }[];
+  skip_allowed: true;      // any problem can be skipped; a skipped one stays "not started"
+  levels: { level: LadderLevel; title: string; opens: string }[]; // opens: "сразу", every level is open at once
 }
 
 export interface PoolProblem {
