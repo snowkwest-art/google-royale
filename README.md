@@ -1,5 +1,7 @@
 # Google L5 prep
 
+деплой - https://snowkwest-art.github.io/google-royale/
+
 Контент для подготовки к алгоритмическим интервью Google L5 и статический сайт для его просмотра (GitHub Pages).
 
 ```
