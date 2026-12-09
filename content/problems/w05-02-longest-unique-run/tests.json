@@ -1,0 +1,18 @@
+{
+  "function": "longestUniqueRun",
+  "compare": "exact",
+  "cases": [
+    { "name": "example-repeat-inside", "example": true, "args": ["abcabcbb"], "expected": 3 },
+    { "name": "example-all-same", "example": true, "args": ["bbbbb"], "expected": 1 },
+    { "name": "example-not-prefix", "example": true, "args": ["pwwkew"], "expected": 3 },
+    { "name": "empty", "args": [""], "expected": 0 },
+    { "name": "single", "args": ["z"], "expected": 1 },
+    { "name": "all-unique", "args": ["abcdef"], "expected": 6 },
+    { "name": "old-repeat-left-of-window", "args": ["abba"], "expected": 2 },
+    { "name": "spaces-and-digits", "args": ["a 1 b2"], "expected": 4 },
+    { "name": "repeat-at-end", "args": ["dvdf"], "expected": 3 },
+    { "name": "case-sensitive", "args": ["aAbBa"], "expected": 4 },
+    { "name": "perf-alphabet-cycle-5e4", "perf": true, "timeLimitMs": 250, "args": [{"$gen": "repeat", "value": "abcdefghijklmnopqrstuvwxyz", "count": 1923}], "expected": 26 },
+    { "name": "perf-random-5e4", "perf": true, "timeLimitMs": 250, "args": [{"$gen": "randomString", "n": 50000, "alphabet": "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789", "seed": 5}], "expected": 31 }
+  ]
+}

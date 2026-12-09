@@ -1,0 +1,19 @@
+{
+  "function": "insertBooking",
+  "compare": "exact",
+  "bruteMayPass": "добавить бронь и слить заново через сортировку — O(n log n), по времени проходит; карточка учит проход за O(n) без сортировки",
+  "cases": [
+    { "name": "example-merge-one", "example": true, "args": [[[1, 3], [6, 9]], [2, 5]], "expected": [[1, 5], [6, 9]] },
+    { "name": "example-merge-many", "example": true, "args": [[[1, 2], [3, 5], [6, 7], [8, 10], [12, 16]], [4, 8]], "expected": [[1, 2], [3, 10], [12, 16]] },
+    { "name": "example-empty-calendar", "example": true, "args": [[], [5, 7]], "expected": [[5, 7]] },
+    { "name": "before-all", "args": [[[3, 4], [6, 8]], [0, 1]], "expected": [[0, 1], [3, 4], [6, 8]] },
+    { "name": "after-all", "args": [[[3, 4], [6, 8]], [10, 12]], "expected": [[3, 4], [6, 8], [10, 12]] },
+    { "name": "gap-between", "args": [[[1, 2], [8, 9]], [4, 5]], "expected": [[1, 2], [4, 5], [8, 9]] },
+    { "name": "touch-left", "args": [[[1, 3], [7, 9]], [3, 4]], "expected": [[1, 4], [7, 9]] },
+    { "name": "touch-right", "args": [[[1, 3], [7, 9]], [5, 7]], "expected": [[1, 3], [5, 9]] },
+    { "name": "covers-everything", "args": [[[2, 3], [5, 6], [8, 9]], [0, 100]], "expected": [[0, 100]] },
+    { "name": "inside-one", "args": [[[1, 10]], [4, 5]], "expected": [[1, 10]] },
+    { "name": "perf-merge-middle-1e5", "perf": true, "timeLimitMs": 250, "args": [{"$gen": "zip", "of": [{"$gen": "range", "start": 0, "end": 200000, "step": 2}, {"$gen": "range", "start": 1, "end": 200000, "step": 2}]}, [5, 99996]], "expected": {"$gen": "concat", "parts": [[[0, 1], [2, 3]], [[4, 99997]], {"$gen": "zip", "of": [{"$gen": "range", "start": 99998, "end": 200000, "step": 2}, {"$gen": "range", "start": 99999, "end": 200000, "step": 2}]}]} },
+    { "name": "perf-append-1e5", "perf": true, "timeLimitMs": 250, "args": [{"$gen": "zip", "of": [{"$gen": "range", "start": 0, "end": 200000, "step": 2}, {"$gen": "range", "start": 1, "end": 200000, "step": 2}]}, [300000, 300001]], "expected": {"$gen": "concat", "parts": [{"$gen": "zip", "of": [{"$gen": "range", "start": 0, "end": 200000, "step": 2}, {"$gen": "range", "start": 1, "end": 200000, "step": 2}]}, [[300000, 300001]]]} }
+  ]
+}

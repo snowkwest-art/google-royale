@@ -1,5 +1,6 @@
 import { fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
+import { hasTheory, roadmap } from '../../content';
 import { renderApp } from '../../test/renderApp';
 
 describe('PatternsPage', () => {
@@ -10,7 +11,10 @@ describe('PatternsPage', () => {
     expect(nodes).toHaveLength(17);
     // Real links, so Ctrl-click and "open in new tab" work.
     expect(screen.getByRole('link', { name: 'Хэш-таблицы' })).toHaveAttribute('href', '/patterns/hash-map');
-    expect(screen.getByRole('link', { name: 'Скользящее окно (конспект готовится)' })).toBeInTheDocument();
+    // Conspectuses arrive week by week (TASK-004): take a node that has none yet, if any is left.
+    const pending = roadmap.patterns.find((p) => p.kind === 'pattern' && !hasTheory(p.id));
+    if (pending) expect(screen.getByRole('link', { name: `${pending.title} (конспект готовится)` })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Скользящее окно' })).toBeInTheDocument();
     fireEvent.click(screen.getByRole('link', { name: 'Хэш-таблицы' }));
     await waitFor(() => expect(router.state.location.pathname).toBe('/patterns/hash-map')); // lazy page loads first
   });

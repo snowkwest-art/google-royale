@@ -166,7 +166,7 @@ describe('ProblemPage: ladder step', () => {
 
 describe('ProblemPage: other states', () => {
   it('shows a placeholder for a problem without a card, and still allows a status', async () => {
-    await open('/problems/w05-01', 'Contains Duplicate II');
+    await open('/problems/w11-01', 'LRU Cache'); // phase 3 cards are not written yet
     expect(screen.getByRole('heading', { name: 'Карточка готовится' })).toBeInTheDocument();
     expect(within(outcome()).getByRole('button', { name: 'Не решил' })).toBeEnabled();
   });

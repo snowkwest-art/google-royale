@@ -1,0 +1,17 @@
+{
+  "function": "maxWater",
+  "compare": "exact",
+  "cases": [
+    { "name": "example-classic", "example": true, "args": [[1, 8, 6, 2, 5, 4, 8, 3, 7]], "expected": 49 },
+    { "name": "example-two", "example": true, "args": [[1, 1]], "expected": 1 },
+    { "name": "zeros", "args": [[0, 0, 0]], "expected": 0 },
+    { "name": "one-zero-wall", "args": [[0, 5]], "expected": 0 },
+    { "name": "increasing", "args": [[1, 2, 3, 4, 5]], "expected": 6 },
+    { "name": "decreasing", "args": [[5, 4, 3, 2, 1]], "expected": 6 },
+    { "name": "equal-walls", "args": [[4, 1, 1, 4]], "expected": 12 },
+    { "name": "tall-middle", "args": [[1, 100, 100, 1]], "expected": 100 },
+    { "name": "wide-low-vs-narrow-high", "args": [[2, 3, 10, 5, 7, 8, 9]], "expected": 36 },
+    { "name": "perf-random-1e5", "perf": true, "timeLimitMs": 250, "args": [{"$gen": "randomInts", "n": 100000, "min": 0, "max": 10000, "seed": 11}], "expected": 995744464 },
+    { "name": "perf-flat-1e5", "perf": true, "timeLimitMs": 250, "args": [{"$gen": "repeat", "value": 10000, "count": 100000}], "expected": 999990000 }
+  ]
+}

@@ -1,4 +1,4 @@
-import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { EventEmitter } from 'node:events';
@@ -24,13 +24,17 @@ function editFile(dir: string, rel: string, fn: (text: string) => string) {
 describe('compileAll on the real content', () => {
   const { index, cards, theory } = compileAll(CONTENT);
 
-  it('builds the index, 17 plan cards, a card for every ladder step and 7 theory docs', () => {
-    // The ladder grows with every TASK-004 package: count it from the roadmap, not as a literal.
+  it('builds the index, every plan card, a card for every ladder step and every conspectus', () => {
+    // Content grows with every TASK-004 package: count it from the roadmap and the folders, not as literals.
     const ladder = index.roadmap.ladders.flatMap((l) => l.levels.flatMap((lv) => lv.problems)).length;
+    const planCards = readdirSync(path.join(CONTENT, 'problems')).length;
+    const conspectuses = readdirSync(path.join(CONTENT, 'theory')).filter((f) => f.endsWith('.md')).length;
     expect(ladder).toBeGreaterThanOrEqual(91);
+    expect(planCards).toBeGreaterThanOrEqual(22);
+    expect(conspectuses).toBeGreaterThanOrEqual(9);
     expect(index.problems).toHaveLength(85 + ladder);
-    expect(cards.size).toBe(17 + ladder);
-    expect(theory.size).toBe(7);
+    expect(cards.size).toBe(planCards + ladder);
+    expect(theory.size).toBe(conspectuses);
     expect(index.theoryIds).toContain('hash-map');
   });
 

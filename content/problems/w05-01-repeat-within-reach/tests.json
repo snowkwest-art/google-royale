@@ -1,0 +1,19 @@
+{
+  "function": "repeatWithinReach",
+  "compare": "exact",
+  "cases": [
+    { "name": "example-close-repeat", "example": true, "args": [[7, 3, 9, 7], 3], "expected": true },
+    { "name": "example-too-far", "example": true, "args": [[7, 3, 9, 7], 2], "expected": false },
+    { "name": "example-adjacent", "example": true, "args": [[4, 4], 1], "expected": true },
+    { "name": "k-zero", "args": [[5, 5, 5], 0], "expected": false },
+    { "name": "single", "args": [[1], 5], "expected": false },
+    { "name": "k-larger-than-array", "args": [[1, 2, 3, 1], 100], "expected": true },
+    { "name": "no-repeats", "args": [[1, 2, 3, 4, 5], 3], "expected": false },
+    { "name": "old-repeat-then-close", "args": [[1, 2, 3, 1, 2, 3, 3], 2], "expected": true },
+    { "name": "negatives-and-extremes", "args": [[-1000000000, 0, 1000000000, -1000000000], 3], "expected": true },
+    { "name": "exactly-k-apart", "args": [[8, 1, 2, 8], 3], "expected": true },
+    { "name": "k-plus-one-apart", "args": [[8, 1, 2, 3, 8], 3], "expected": false },
+    { "name": "perf-distinct-1e5", "perf": true, "timeLimitMs": 250, "args": [{"$gen": "range", "start": 0, "end": 100000}, 100000], "expected": false },
+    { "name": "perf-repeat-every-k-plus-one", "perf": true, "timeLimitMs": 250, "args": [{"$gen": "cycle", "values": {"$gen": "range", "start": 0, "end": 50001}, "n": 100000}, 50000], "expected": false }
+  ]
+}
