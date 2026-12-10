@@ -284,3 +284,99 @@ dangerouslySetInnerHTML вне ui/Html.tsx
 
 **Тесты.** `domain/extras.test.ts` (фикстура: паттерн без задач плана, нехватка дней, `resolve-only`; реальные данные: все разложены, не больше 8 в день, дни ⊂ `workdays`, L0 = якорь, снимок распределения, план = 62); компонентные — неделя, роадмап, «Сегодня», панель, регрессия `ProblemRow` без `variant`.
 
+
+#### 14. [TASK-005] Режим решения: редактор, Run / Submit, свои тесты (2026-12-10)
+
+Дизайн — `tasks/TASK-005/brainstorming-design.md` (решения владельца D1–D5). Отдельный маршрут `#/problems/:id/solve` с раскладкой как на LeetCode: условие | CodeMirror 6 без подсказок + панель тестов. Код пользователя исполняется в Web Worker через `tools/runner.js`, хранится в `gprep.code` отдельно от `starter.js`. Режим есть только у карточек с `tests.json`.
+
+Архитектурная проверка дизайна нашла три расхождения с §3 и ADR-004. Они закрыты решениями ниже, остальное в дизайне согласуется с архитектурой.
+
+**ADR-010. Run / Submit не пишет в журнал попыток. Заменяет §8 «Run / Submit (FR-101)» в части записи результата.**
+- Контекст: §8 предполагал запись результата как попытки и миграцию `ProgressV1` → v2. Владелец решил иначе (D1): исход ставит человек, иначе ломается честность «чисто» после подсказок и правило групповых задач (BR-003).
+- Решение: последний Submit хранится в `gprep.code` (`lastSubmit`) и только показывается рядом с `OutcomePanel`. `ProgressV1`, его `version` и миграции не меняются.
+- Последствия: прогресс и метрики КТ не зависят от раннера; ложный TLE в медленном браузере не портит журнал.
+
+**ADR-011. `tests.json` идёт в клиент сырым, генераторы `$gen` раскрываются в воркере. Заменяет §8 в части `?tests` и `resolve()` при сборке.**
+- Контекст: перф-кейс на 2·10^5 элементов после `resolve()` весит сотни KB на задачу.
+- Решение: `import.meta.glob('../../../content/{problems,ladder}/*/tests.json', { import: 'default' })` — родной JSON-импорт Vite, один ленивый чанк на задачу (1–5 KB). Эталон для своих кейсов — `solution.js?raw`, тоже лениво. Новый тип модулей в `content-plugin` не нужен.
+- Признак наличия тестов `hasTests` считается в `content-core` при сборке и кладётся в индекс, чтобы кнопку «Решать здесь» показать без загрузки чанка. Сборка падает, если у карточки есть `tests.json`, но нет `starter.js` или `solution.js`.
+
+**ADR-012. Второе хранилище в `localStorage` через общий адаптер. Уточняет ADR-004.**
+- Контекст: ADR-004 и ESLint разрешают `localStorage` только в `progress/store.ts`. Код пользователя (D5) — отдельный ключ `gprep.code`: он на порядок тяжелее журнала и пишется с дебаунсом при наборе.
+- Решение: доступ к `localStorage` (проверка доступности, `getItem`/`setItem`, копия порчи в `<key>.corrupt-<ts>`, событие `storage`) выносится из `store.ts` в `progress/storage.ts`. Это единственный файл, которому ESLint разрешает `localStorage`. `store.ts` (`gprep.progress`, `gprep.settings`) и новый `codeStore.ts` (`gprep.code`) работают через него. Модель хранилища у обоих одна: `getSnapshot` / `subscribe` + `useSyncExternalStore`, неизменяемые снимки, гард, данные в памяти при недоступном `localStorage`.
+- Рефакторинг `store.ts` чистый, без изменения поведения: существующие тесты `store.test.tsx` должны пройти без правок.
+
+**Размещение кода**
+
+| Что | Где | Почему |
+|---|---|---|
+| Страница режима решения | `features/problem/solve/` (`SolvePage`, `StatementPane`, `EditorPane`, `TestsPanel`, `SplitPane`), ленивый маршрут `problems/:id/solve` | §3 запрещает `features/A → features/B`, а режиму нужны `OutcomePanel`, `Reveal`, `HintsStepper` страницы задачи. Это та же фича «задача», вторая страница. Отдельная `features/solve` потребовала бы выносить `OutcomePanel` в `ui/`, а он читает `progress/store` (`ui` → `progress` запрещено). Ленивость чанка от папки не зависит: граница чанка — `import()` маршрута |
+| Обёртка CodeMirror | `features/problem/solve/editor/` (`CodeEditor.tsx`, `extensions.ts`, `theme.ts`) | единственное место, где импортируется `@codemirror/*`; закрытый список расширений без подсказок (D4) |
+| Раннер | `features/problem/solve/runner/` (`client.ts`, `worker.ts`, `protocol.ts`, `execute.ts`) | `execute.ts` — чистое ядро прогона без Worker API, его гоняют тесты в Node; `worker.ts` — тонкая обёртка над ним |
+| Разбор своих кейсов, хеш стартового кода | `domain/customCases.ts`, `domain/starterHash.ts` | чистые функции |
+| Код пользователя | `progress/codeSchema.ts`, `progress/codeStore.ts` (через `progress/storage.ts`, ADR-012) | слой состояния, как прогресс |
+| Экспорт и импорт | `progress/io.ts`: необязательное поле `code` в `ExportFile` | обратно совместимо в обе стороны, `version` не растёт |
+| Ленивые загрузчики тестов и эталона | `content/loaders.ts`: `testsLoaders`, `referenceLoaders` | рядом с `cardLoaders`, тот же приём `byId` |
+| `hasTests`, правило «`tests.json` → `starter.js` и `solution.js`» | `site/build/content-core.ts` | данные индекса считаются при сборке |
+| Покейсовый прогон | `tools/runner.js`: `export function runCase()`, `runTests()` вызывает его в цикле | чистый рефакторинг; `test-lib.mjs` сравнивает отчёты до и после на всех `tests.json` |
+
+**Правила зависимостей (новые зоны ESLint)**
+
+```
+✅ features/problem/solve/runner/** → tools/runner.js, tools/testgen.js, content/lib/**
+❌ src/** (кроме features/problem/solve/runner/**) → tools/**
+❌ src/** (кроме features/problem/solve/editor/**) → @codemirror/*      (no-restricted-imports)
+❌ features/problem/ProblemPage.tsx → features/problem/solve/**  статически (только через маршрут), иначе CodeMirror попадёт в чанк страницы чтения
+❌ доступ к localStorage вне progress/storage.ts                    (заменяет «вне progress/store.ts»)
+```
+
+Стоит заодно добавить в ESLint зону `features/A → features/B`: правило из §3 сейчас в CI не проверяется (в `eslint.config.js` его нет).
+
+Типы для `tools/runner.js` и `testgen.js`: `.d.ts` рядом с файлами (`tools/runner.d.ts`), `allowJs` в `site/tsconfig.json` уже включён. `server.fs.allow: ['..']` в `vite.config.ts` уже пускает dev-сервер в `tools/` и `content/`.
+
+**Исполнение кода и изоляция**
+
+- Воркер: `new Worker(new URL('./worker.ts', import.meta.url), { type: 'module' })`, свежий на каждый запуск, `terminate()` снаружи по сторожу (perf: `timeLimitMs` × 4, остальные 2 с, весь прогон 20 с). Не использовать `?worker&inline`: inline-воркер — это `blob:`/`data:` в документе, его режет `script-src 'self'`.
+- Код пользователя внутри воркера — `import(blob:)`. Meta-CSP документа (`script-src 'self'`) на воркер, загруженный по своему URL, не распространяется (CSP3: политика воркера — из заголовков его ответа, а Pages и `vite preview` их не шлют). Это **главный технический риск**: поведение движков проверяется e2e в Chromium, Firefox и WebKit первым же шагом реализации, до UI. Запасной путь — `script-src 'self' blob:` в meta-CSP (ослабляет документ; принимается, только если e2e покажет блокировку). `eval` / `new Function` не используются.
+- Воркер не видит DOM, `localStorage` и cookies. Вывод, значения кейсов и `console.log` рендерятся только как текст; ADR-008 не меняется.
+- Чужой код может прийти только через импорт файла. Он попадает в редактор и не запускается сам.
+
+**Стартовый код и код пользователя (D5)**
+
+`card.starter` приходит из чанка карточки и замораживается в `content/loaders.ts`. В `gprep.code` хранятся только `draft`, `accepted`, свои кейсы и `lastSubmit`; запись создаётся первой правкой. `starterHash` (FNV-1a от текста с нормализованным EOL, ADR-006) рядом с черновиком обнаруживает смену стартового кода и включает неразрушающую плашку. В экспорт стартовый код не попадает никогда — это проверяет тест по всем `starter.js`.
+
+**Безопасность**
+
+| Вопрос | Ответ |
+|---|---|
+| Исполнение кода | Только код пользователя, в его браузере, в воркере без DOM и хранилища; зависание обрывается `terminate()` |
+| Валидация ввода | Свои кейсы: JSON по полю на параметр, число аргументов по сигнатуре, ≤ 20 кейсов × 20 KB. Импорт `code`: гард `isCodeV1`, неизвестные id отбрасываются |
+| XSS | Без изменений (ADR-008): результаты и вывод только текстом |
+| CSP | Без изменений, если e2e подтвердит `import(blob:)` в воркере; иначе — `blob:` в `script-src` отдельным решением с обоснованием |
+
+**Производительность**
+
+| Аспект | Решение |
+|---|---|
+| Начальный JS | Не растёт: CodeMirror, раннер и страница режима — ленивый чанк маршрута. Бюджет 200 KB gzip без изменений |
+| Чанк режима решения | Новый бюджет ≤ 180 KB gzip в `check-bundle.mjs`, чанк ищется по манифесту Vite (`build.manifest: true`). Оценка 110–150 KB не измерена — замерить первой же сборкой |
+| Lighthouse | `#/problems/w01-01` не меняется (страница чтения не тянет редактор); добавляется `#/problems/w01-01/solve`, Performance ≥ 0.9 |
+| Хранилище | ≈ 85 задач × 1–5 KB кода ≈ до 0.5 MB в `gprep.code` при лимите около 5 MB; запись с дебаунсом 500 мс и на `pagehide` |
+| Время перф-кейсов | `timeLimitMs` откалиброван в Node. Если e2e в Firefox или WebKit даст ложные TLE на эталоне, вводится множитель `browserSlack` в `client.ts` |
+
+**Тесты (архитектурные инварианты)**
+
+- паритет с инструментами: для каждой карточки с `tests.json` `execute(solution.js, 'submit')` даёт `passed === total`, а `starter.js` не проходит;
+- `runTests` до и после выноса `runCase` даёт одинаковые отчёты;
+- в чанке страницы чтения нет модулей `@codemirror/*` (по манифесту Vite);
+- `store.test.tsx` проходит без правок после выноса `progress/storage.ts`;
+- e2e CSP-проверка в трёх движках на `vite preview` — до UI.
+
+**Риски**
+
+| Риск | Влияние | Мера |
+|---|---|---|
+| Движок применит CSP документа к воркеру и запретит `import(blob:)` | Run/Submit не работает | e2e первым шагом; запасной путь — `blob:` в `script-src` |
+| Ложные TLE в Firefox/WebKit | «Превышено время» на верном решении | e2e эталонов во всех движках, `browserSlack` |
+| Правка `tools/runner.js` ломает сайт или `verify` | Расхождение вердиктов | `runner.js` общий для обоих; `test-lib.mjs` и тест паритета в CI |
+| Рост чанка CodeMirror | Медленный вход в режим | бюджет 180 KB в CI, только нужные пакеты `@codemirror/*`, без `basicSetup` |

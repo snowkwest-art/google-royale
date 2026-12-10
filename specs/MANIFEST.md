@@ -18,6 +18,7 @@
 | Контент | Markdown + YAML frontmatter, JSON; типы в TypeScript (`schema.ts`) |
 | Инструменты | Node.js 24, ES modules, `yaml` |
 | Сайт | Vite 8, React 19, TypeScript 6.0, React Router 8 (hash), unified (remark/rehype) — только при сборке, глобальные стили + CSS-переменные |
+| Редактор кода | CodeMirror 6 (`@codemirror/*` без `basicSetup`), Web Worker (module) — TASK-005 |
 | Тесты | Vitest, Testing Library, Playwright, Lighthouse CI |
 | Хостинг и CI | GitHub Pages, GitHub Actions, npm workspaces |
 
@@ -25,7 +26,7 @@
 
 | Документ | Назначение | Last Updated |
 |---|---|---|
-| [architect-architecture.md](architect-architecture.md) | Архитектура: слои, правила зависимостей, ADR, сущности, ступени, дизайн-система | 2026-12-09 (разделы 11–13: ступени, TASK-002, TASK-003, TASK-004) |
+| [architect-architecture.md](architect-architecture.md) | Архитектура: слои, правила зависимостей, ADR, сущности, ступени, дизайн-система | 2026-12-10 (раздел 14: TASK-005, ADR-010–012) |
 | [../tasks/TASK-001/writing-plans-plan.md](../tasks/TASK-001/writing-plans-plan.md) | План реализации TASK-001 (31 задача, TDD) | 2026-12-08 |
 | [frontend-design-spec.md](frontend-design-spec.md) | Дизайн-система «Полевой журнал»: токены, типографика, навигация, компоненты, экраны | 2026-12-09 (TASK-002, TASK-003) |
 | [../tasks/TASK-002/frontend-design-audit.md](../tasks/TASK-002/frontend-design-audit.md) | Аудит дизайна: навигация, UX, визуальная система (35 находок) | 2026-12-09 |
@@ -45,6 +46,10 @@
 | Деплой через GitHub Actions с гейтами контента и тестов | ADR-007 | TASK-001 |
 | Ступени по желанию: вне плана и КТ, все уровни открыты, «Пропустить» ничего не отмечает | architect-architecture.md §11 | TASK-001 |
 | Ступени в календаре как «доп.»: предложенный день по правилу (`domain/extras.ts`), не дата плана; главные задачи с чернильной полосой | architect-architecture.md §13 | TASK-003 |
+| Run / Submit не пишет в журнал попыток; Submit только показывается рядом с исходом | ADR-010 | TASK-005 |
+| `tests.json` идёт в клиент сырым, `$gen` раскрывается в воркере; `hasTests` в индексе | ADR-011 | TASK-005 |
+| `localStorage` только через `progress/storage.ts`; код пользователя — отдельный ключ `gprep.code`, стартовый код в нём и в экспорте не хранится | ADR-012 | TASK-005 |
+| Режим решения — вторая страница фичи `features/problem/solve/`, CodeMirror 6 без подсказок, код в Web Worker | architect-architecture.md §14 | TASK-005 |
 | Дизайн-система «Полевой журнал»: у каждого цвета одна роль (ручка, маркер, статусы), статус = форма + цвет | frontend-design-spec.md | TASK-002 |
 | Самохостинг шрифтов: Golos Text, Source Serif 4, JetBrains Mono (`@fontsource`) | frontend-design-spec.md | TASK-002 |
 | Навигация: «Эта неделя» + «Все недели» вместо полного дерева, единая ContextBar, маршрут из 17 станций | frontend-design-spec.md | TASK-002 |
@@ -66,3 +71,4 @@
 | TASK-002 · Аудит и дизайн-система | Внедрено в `site/`, код-ревью пройдено, готово к деплою | `tasks/TASK-002/frontend-design-audit.md`, `tasks/TASK-002/frontend-design-preview.html`, `specs/frontend-design-spec.md`, `tasks/TASK-002/code-reviewer-report.md` |
 | TASK-003 · Доп. задачи в календаре и роадмапе | Реализовано | `tasks/TASK-003/brainstorming-design.md`, `specs/architect-architecture.md#13-task-003-дополнительные-задачи-в-календаре-и-роадмапе-выделение-главных-2026-12-09` |
 | TASK-004 · Ступени для matrix и W5–W10 | В работе: пакет 0 и matrix готовы, W5–W10 — пакетами по неделям | `tasks/TASK-004/brainstorming-design.md`, `tasks/TASK-004/writing-plans-plan.md` |
+| TASK-005 · Режим решения: редактор, Run / Submit, свои тесты | Спроектировано (дизайн + архитектура), план не написан | `tasks/TASK-005/brainstorming-design.md`, `specs/architect-architecture.md` §14 |
