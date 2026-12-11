@@ -13,7 +13,7 @@ const NOTE_SAVE_DELAY_MS = 500;
  */
 export function OutcomeSegment({
   status, attempts, onOutcome, onUndo, note: savedNote, noteMax, onSaveNote,
-  buttons = OUTCOME_BUTTON, labels = STATUS_LABEL, cappedClean = null, notice,
+  buttons = OUTCOME_BUTTON, labels = STATUS_LABEL, cappedClean = null, suggestedClean = null, notice, compact = false,
 }: {
   status: Status;
   attempts: readonly { at: string; outcome: Outcome }[];
@@ -26,7 +26,11 @@ export function OutcomeSegment({
   labels?: Record<Status, string>;
   /** Why "clean" is off (BR-003 for group problems); null = allowed. */
   cappedClean?: string | null;
+  /** Why "clean" is highlighted (an accepted Submit); null = not suggested. */
+  suggestedClean?: string | null;
   notice?: ReactNode;
+  /** Solve mode: undo, history and note fold into «История и заметка». */
+  compact?: boolean;
 }) {
   const [note, setNote] = useState(savedNote);
   const saveNote = useEffectEvent(() => onSaveNote(note));
@@ -45,32 +49,8 @@ export function OutcomeSegment({
     };
   }, []);
 
-  return (
-    <section className="rail__block outcome" aria-labelledby="outcome-title">
-      <div className="rail__head">
-        <h2 id="outcome-title" className="t-label">Попытка</h2>
-        <StatusBadge status={status} labels={labels} />
-      </div>
-      <div className="seg-out" role="group" aria-label="Исход попытки">
-        {OUTCOMES.map((o) => {
-          const capped = o === 'clean' && cappedClean !== null;
-          return (
-            <button
-              key={o}
-              type="button"
-              className={`seg-out__btn seg-out__btn--${o}`}
-              aria-pressed={status === o}
-              disabled={capped}
-              title={capped ? cappedClean : undefined}
-              onClick={() => onOutcome(o)}
-            >
-              <StatusDot status={o} decorative />
-              {buttons[o]}
-            </button>
-          );
-        })}
-      </div>
-      {notice}
+  const more = (
+    <>
       {attempts.length > 0 && (
         <>
           <button type="button" className="btn btn--link" onClick={onUndo}>
@@ -94,6 +74,37 @@ export function OutcomeSegment({
           onBlur={() => onSaveNote(note)}
         />
       </label>
+    </>
+  );
+
+  return (
+    <section className={`rail__block outcome${compact ? ' outcome--compact' : ''}`} aria-labelledby="outcome-title">
+      <div className="rail__head">
+        <h2 id="outcome-title" className="t-label">Попытка</h2>
+        <StatusBadge status={status} labels={labels} />
+      </div>
+      <div className="seg-out" role="group" aria-label="Исход попытки">
+        {OUTCOMES.map((o) => {
+          const capped = o === 'clean' && cappedClean !== null;
+          const suggested = o === 'clean' && suggestedClean !== null;
+          return (
+            <button
+              key={o}
+              type="button"
+              className={`seg-out__btn seg-out__btn--${o}${suggested ? ' is-suggested' : ''}`}
+              aria-pressed={status === o}
+              disabled={capped}
+              title={capped ? cappedClean : suggested ? suggestedClean : undefined}
+              onClick={() => onOutcome(o)}
+            >
+              <StatusDot status={o} decorative />
+              {buttons[o]}
+            </button>
+          );
+        })}
+      </div>
+      {notice}
+      {compact ? <details className="outcome__more"><summary>История и заметка</summary><div className="outcome__pop">{more}</div></details> : more}
     </section>
   );
 }

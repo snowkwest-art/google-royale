@@ -149,7 +149,7 @@ function SdView({ item }: { item: SdIndexItem }) {
   );
 }
 
-/** TASK-005: one design task. Keyed by id, so the timer and the note reset when moving to another card. */
+/** TASK-006: one design task. Keyed by id, so the timer and the note reset when moving to another card. */
 export default function SdCardPage() {
   const { id = '' } = useParams();
   const item = sdById.get(id);

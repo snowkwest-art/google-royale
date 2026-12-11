@@ -1,4 +1,4 @@
-// Mermaid diagrams -> SVG at build time (ADR-010). Node only.
+// Mermaid diagrams -> SVG at build time (ADR-013). Node only.
 // The author writes ```mermaid in markdown; the site gets a ready <figure class="diagram"><svg>, no JS at runtime.
 // Rendering needs a browser: mermaid-isomorphic drives Playwright's Chromium, the one e2e already uses.
 import { createHash } from 'node:crypto';

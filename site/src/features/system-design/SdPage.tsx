@@ -129,7 +129,7 @@ function ListView({ filters, onChange, status }: {
   );
 }
 
-/** TASK-005: the system design section. Its own plan W0–W14 on the roadmap's dates, outside the algorithm plan. */
+/** TASK-006: the system design section. Its own plan W0–W14 on the roadmap's dates, outside the algorithm plan. */
 export default function SdPage() {
   const progress = useProgress();
   const today = useToday();

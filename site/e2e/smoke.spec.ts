@@ -91,7 +91,7 @@ test.describe('at 1280 px', () => {
   });
 });
 
-test('system design: the section opens on its week, a card shows its diagrams after the lock (TASK-005)', async ({ page }) => {
+test('system design: the section opens on its week, a card shows its diagrams after the lock (TASK-006)', async ({ page }) => {
   await page.goto('#/sd');
   await expect(h1(page)).toHaveText('System design');
   await expect(page.getByRole('region', { name: /^W1 · .* · сейчас$/ })).toBeVisible();
@@ -102,6 +102,6 @@ test('system design: the section opens on its week, a card shows its diagrams af
   await solution.getByRole('button', { name: 'Показать решение' }).click();
   const diagram = solution.locator('figure.diagram svg').first();
   await expect(diagram).toBeVisible();
-  // Drawn at its natural width (ADR-010): never squeezed below what mermaid laid out.
+  // Drawn at its natural width (ADR-013): never squeezed below what mermaid laid out.
   expect((await diagram.boundingBox())!.width).toBeGreaterThan(200);
 });

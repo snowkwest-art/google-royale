@@ -168,7 +168,7 @@ dangerouslySetInnerHTML вне ui/Html.tsx
 - `useToday()` пересчитывает дату раз в минуту и по `visibilitychange`.
 - Тесты гоняются при `TZ=America/Los_Angeles` и `TZ=Asia/Tokyo`.
 
-**ADR-010. Диаграммы mermaid превращаются в SVG при сборке (TASK-005, 2026-12-11).**
+**ADR-013. Диаграммы mermaid превращаются в SVG при сборке (TASK-006, 2026-12-11).**
 - Контекст: в карточках SD 90 блоков ` ```mermaid ` (flowchart 53, sequence 29, state 7, er 1). Владелец хочет, чтобы схемы «просто были картинками» без ручных шагов. Рендер в браузере тянет mermaid (сотни KB) в каждую карточку и показывает ошибки синтаксиса только зрителю.
 - Решение: Vite-плагин контента рендерит все блоки mermaid в SVG при сборке через `mermaid-isomorphic` (Playwright Chromium, он уже стоит для e2e) и вставляет их в HTML карточки как `<figure class="diagram">`. Владелец по-прежнему пишет ` ```mermaid ` в markdown, картинки руками не делаются и не коммитятся.
 - Прототип (2026-12-11, все 48 карточек): 87 из 90 схем за ≈ 4 с; SVG ≈ 25 KB, ≈ 5 KB gzip на схему. 3 схемы не разбираются самим mermaid (скобки в подписях без кавычек) — это ошибки контента, их правим кавычками при переносе.
@@ -292,9 +292,117 @@ dangerouslySetInnerHTML вне ui/Html.tsx
 **Тесты.** `domain/extras.test.ts` (фикстура: паттерн без задач плана, нехватка дней, `resolve-only`; реальные данные: все разложены, не больше 8 в день, дни ⊂ `workdays`, L0 = якорь, снимок распределения, план = 62); компонентные — неделя, роадмап, «Сегодня», панель, регрессия `ProblemRow` без `variant`.
 
 
-#### 14. [TASK-005] System design: отдельный раздел и план W0–W14 (2026-12-11)
+#### 14. [TASK-005] Режим решения: редактор, Run / Submit, свои тесты (2026-12-10)
 
-Дизайн — `tasks/TASK-005/brainstorming-design.md` (ответы владельца Q1–Q4 от 2026-12-11; Q4 уточнён здесь: схемы рендерятся при сборке, ADR-010). 48 карточек SD живут отдельным скоупом: свой план, свой раздел `#/sd`, свой индекс. План алгоритмов, КТ, маршрут, метрики и «Сегодня» не меняются.
+Дизайн — `tasks/TASK-005/brainstorming-design.md` (решения владельца D1–D6). Отдельный маршрут `#/problems/:id/solve` с раскладкой как на LeetCode: условие | CodeMirror 6 без подсказок + панель тестов. Код пользователя исполняется в Web Worker через `tools/runner.js`, хранится в `gprep.code` отдельно от `starter.js`. Режим есть только у карточек с `tests.json`.
+
+Архитектурная проверка дизайна нашла три расхождения с §3 и ADR-004. Они закрыты решениями ниже, остальное в дизайне согласуется с архитектурой.
+
+**ADR-010. Run / Submit не пишет в журнал попыток. Заменяет §8 «Run / Submit (FR-101)» в части записи результата.**
+- Контекст: §8 предполагал запись результата как попытки и миграцию `ProgressV1` → v2. Владелец решил иначе (D1): исход ставит человек, иначе ломается честность «чисто» после подсказок и правило групповых задач (BR-003).
+- Решение: последний Submit хранится в `gprep.code` (`lastSubmit`) и только показывается рядом с `OutcomePanel`. `ProgressV1`, его `version` и миграции не меняются.
+- Последствия: прогресс и метрики КТ не зависят от раннера; ложный TLE в медленном браузере не портит журнал.
+
+**ADR-011. `tests.json` идёт в клиент сырым, генераторы `$gen` раскрываются в воркере. Заменяет §8 в части `?tests` и `resolve()` при сборке.**
+- Контекст: перф-кейс на 2·10^5 элементов после `resolve()` весит сотни KB на задачу.
+- Решение: `import.meta.glob('../../../content/{problems,ladder}/*/tests.json', { import: 'default' })` — родной JSON-импорт Vite, один ленивый чанк на задачу (1–5 KB). Эталон для своих кейсов — `solution.js?raw`, тоже лениво. Новый тип модулей в `content-plugin` не нужен.
+- Признак наличия тестов `hasTests` считается в `content-core` при сборке и кладётся в индекс, чтобы кнопку «Решать здесь» показать без загрузки чанка. Сборка падает, если у карточки есть `tests.json`, но нет `starter.js` или `solution.js`.
+
+**ADR-012. Второе хранилище в `localStorage` через общий адаптер. Уточняет ADR-004.**
+- Контекст: ADR-004 и ESLint разрешают `localStorage` только в `progress/store.ts`. Код пользователя (D5) — отдельный ключ `gprep.code`: он на порядок тяжелее журнала и пишется с дебаунсом при наборе.
+- Решение: доступ к `localStorage` (проверка доступности, `getItem`/`setItem`, копия порчи в `<key>.corrupt-<ts>`, событие `storage`) выносится из `store.ts` в `progress/storage.ts`. Это единственный файл, которому ESLint разрешает `localStorage`. `store.ts` (`gprep.progress`, `gprep.settings`) и новый `codeStore.ts` (`gprep.code`) работают через него. Модель хранилища у обоих одна: `getSnapshot` / `subscribe` + `useSyncExternalStore`, неизменяемые снимки, гард, данные в памяти при недоступном `localStorage`.
+- Рефакторинг `store.ts` чистый, без изменения поведения: существующие тесты `store.test.tsx` должны пройти без правок.
+
+**Размещение кода**
+
+| Что | Где | Почему |
+|---|---|---|
+| Страница режима решения | `features/problem/solve/` (`SolvePage`, `StatementPane`, `EditorPane`, `TestsPanel`, `SplitPane`), ленивый маршрут `problems/:id/solve` | §3 запрещает `features/A → features/B`, а режиму нужны `OutcomePanel`, `Reveal`, `HintsStepper` страницы задачи. Это та же фича «задача», вторая страница. Отдельная `features/solve` потребовала бы выносить `OutcomePanel` в `ui/`, а он читает `progress/store` (`ui` → `progress` запрещено). Ленивость чанка от папки не зависит: граница чанка — `import()` маршрута |
+| Обёртка CodeMirror | `features/problem/solve/editor/` (`CodeEditor.tsx`, `extensions.ts`, `theme.ts`) | единственное место, где импортируется `@codemirror/*`; закрытый список расширений без подсказок (D4) |
+| Раннер | `features/problem/solve/runner/` (`client.ts`, `worker.ts`, `protocol.ts`, `execute.ts`) | `execute.ts` — чистое ядро прогона без Worker API, его гоняют тесты в Node; `worker.ts` — тонкая обёртка над ним |
+| Разбор своих кейсов, хеш стартового кода | `domain/customCases.ts`, `domain/starterHash.ts` | чистые функции |
+| Код пользователя | `progress/codeSchema.ts`, `progress/codeStore.ts` (через `progress/storage.ts`, ADR-012) | слой состояния, как прогресс |
+| Экспорт и импорт | `progress/io.ts`: необязательное поле `code` в `ExportFile` | обратно совместимо в обе стороны, `version` не растёт |
+| Ленивые загрузчики тестов и эталона | `content/loaders.ts`: `testsLoaders`, `referenceLoaders` | рядом с `cardLoaders`, тот же приём `byId` |
+| `hasTests`, правило «`tests.json` → `starter.js` и `solution.js`» | `site/build/content-core.ts` | данные индекса считаются при сборке |
+| Покейсовый прогон | `tools/runner.js`: `export function runCase()`, `runTests()` вызывает его в цикле | чистый рефакторинг; `test-lib.mjs` сравнивает отчёты до и после на всех `tests.json` |
+
+**Правила зависимостей (новые зоны ESLint)**
+
+```
+✅ features/problem/solve/runner/** → tools/runner.js, tools/testgen.js, content/lib/**
+❌ src/** (кроме features/problem/solve/runner/**) → tools/**
+❌ src/** (кроме features/problem/solve/editor/**) → @codemirror/*      (no-restricted-imports)
+❌ features/problem/ProblemPage.tsx → features/problem/solve/**  статически (только через маршрут), иначе CodeMirror попадёт в чанк страницы чтения
+❌ доступ к localStorage вне progress/storage.ts                    (заменяет «вне progress/store.ts»)
+```
+
+Стоит заодно добавить в ESLint зону `features/A → features/B`: правило из §3 сейчас в CI не проверяется (в `eslint.config.js` его нет).
+
+Типы для `tools/runner.js` и `testgen.js`: `.d.ts` рядом с файлами (`tools/runner.d.ts`), `allowJs` в `site/tsconfig.json` уже включён. `server.fs.allow: ['..']` в `vite.config.ts` уже пускает dev-сервер в `tools/` и `content/`.
+
+**Исполнение кода и изоляция**
+
+- Воркер: `new Worker(new URL('./worker.ts', import.meta.url), { type: 'module' })`, свежий на каждый запуск, `terminate()` снаружи по сторожу (perf: `timeLimitMs` × 4, остальные 2 с, весь прогон 20 с). Не использовать `?worker&inline`: inline-воркер — это `blob:`/`data:` в документе, его режет `script-src 'self'`.
+- Код пользователя внутри воркера — `import(blob:)`. Meta-CSP документа (`script-src 'self'`) на воркер, загруженный по своему URL, не распространяется (CSP3: политика воркера — из заголовков его ответа, а Pages и `vite preview` их не шлют). Это **главный технический риск**: поведение движков проверяется e2e в Chromium, Firefox и WebKit первым же шагом реализации, до UI. Запасной путь — `script-src 'self' blob:` в meta-CSP (ослабляет документ; принимается, только если e2e покажет блокировку). `eval` / `new Function` не используются.
+- Воркер не видит DOM, `localStorage` и cookies. Вывод, значения кейсов и `console.log` рендерятся только как текст; ADR-008 не меняется.
+- Чужой код может прийти только через импорт файла. Он попадает в редактор и не запускается сам.
+
+**Стартовый код и код пользователя (D5)**
+
+`card.starter` приходит из чанка карточки и замораживается в `content/loaders.ts`. В `gprep.code` хранятся только `draft`, `solutions` (D6: до 20 принятых решений на задачу, дедуп по точному коду, переполнение блокирует добавление), свои кейсы и `lastSubmit`; запись создаётся первой правкой. `starterHash` (FNV-1a от текста с нормализованным EOL, ADR-006) рядом с черновиком обнаруживает смену стартового кода и включает неразрушающую плашку. В экспорт стартовый код не попадает никогда — это проверяет тест по всем `starter.js`.
+
+**Безопасность**
+
+| Вопрос | Ответ |
+|---|---|
+| Исполнение кода | Только код пользователя, в его браузере, в воркере без DOM и хранилища; зависание обрывается `terminate()` |
+| Валидация ввода | Свои кейсы: JSON по полю на параметр, число аргументов по сигнатуре, ≤ 20 кейсов × 20 KB. Импорт `code`: гард `isCodeV1`, неизвестные id отбрасываются |
+| XSS | Без изменений (ADR-008): результаты и вывод только текстом |
+| CSP | Без изменений, если e2e подтвердит `import(blob:)` в воркере; иначе — `blob:` в `script-src` отдельным решением с обоснованием |
+
+**Производительность**
+
+| Аспект | Решение |
+|---|---|
+| Начальный JS | Не растёт: CodeMirror, раннер и страница режима — ленивый чанк маршрута. Бюджет 200 KB gzip без изменений |
+| Чанк режима решения | Новый бюджет ≤ 180 KB gzip в `check-bundle.mjs`, чанк ищется по манифесту Vite (`build.manifest: true`). Оценка 110–150 KB не измерена — замерить первой же сборкой |
+| Lighthouse | `#/problems/w01-01` не меняется (страница чтения не тянет редактор); добавляется `#/problems/w01-01/solve`, Performance ≥ 0.9 |
+| Хранилище | ≈ 85 задач × 1–5 KB кода ≈ до 0.5 MB в `gprep.code` при лимите около 5 MB; запись с дебаунсом 500 мс и на `pagehide` |
+| Время перф-кейсов | `timeLimitMs` откалиброван в Node. Если e2e в Firefox или WebKit даст ложные TLE на эталоне, вводится множитель `browserSlack` в `client.ts` |
+
+**Тесты (архитектурные инварианты)**
+
+- паритет с инструментами: для каждой карточки с `tests.json` `execute(solution.js, 'submit')` даёт `passed === total`, а `starter.js` не проходит;
+- `runTests` до и после выноса `runCase` даёт одинаковые отчёты;
+- в чанке страницы чтения нет модулей `@codemirror/*` (по манифесту Vite);
+- `store.test.tsx` проходит без правок после выноса `progress/storage.ts`;
+- e2e CSP-проверка в трёх движках на `vite preview` — до UI.
+
+**Риски**
+
+| Риск | Влияние | Мера |
+|---|---|---|
+| Движок применит CSP документа к воркеру и запретит `import(blob:)` | Run/Submit не работает | e2e первым шагом; запасной путь — `blob:` в `script-src` |
+| Ложные TLE в Firefox/WebKit | «Превышено время» на верном решении | e2e эталонов во всех движках, `browserSlack` |
+| Правка `tools/runner.js` ломает сайт или `verify` | Расхождение вердиктов | `runner.js` общий для обоих; `test-lib.mjs` и тест паритета в CI |
+| Рост чанка CodeMirror | Медленный вход в режим | бюджет 180 KB в CI, только нужные пакеты `@codemirror/*`, без `basicSetup` |
+
+**Уточнения при реализации**
+
+- `draft` в `ProblemCode` бывает `null`: «сбросить к стартовому коду, не трогая сохранённые решения и свои кейсы» иначе не выразить.
+- `Object.freeze` применён к объекту карточки, а не к `card.starter`: строка и так неизменяема, а заморозка объекта запрещает присваивание `card.starter = …`.
+- Путь из `runner/` к `tools/` — шесть уровней вверх, а не четыре (`../../../../../../tools/runner.js`).
+- В `vitest.config.ts` добавлен проект `node` для `src/**/*.node.test.ts`: тестам, которые читают репозиторий (паритет раннера, экспорт, список расширений), нужен Node-окружение, а `setup.ts` рассчитан на jsdom.
+- `tools/runner.js` экспортирует кроме `runCase` ещё `evaluateCase` и `selectCases`: свой кейс без `expected` берёт ответ эталона без сравнения.
+- `closeBrackets` лежит в `@codemirror/autocomplete`; тема этого пакета попадает в бандл вместе с `javascript()`, поэтому «нет автодополнения» проверяется по `completionStatus(state) === null` и по маркеру `aria-autocomplete` в чанке (его ставит только `autocompletion()`).
+- Вердикт запуска задаёт первый провалившийся кейс (как на LeetCode); обрыв по сторожу помечает кейс, на котором завис воркер, остальные «не запускались».
+- **D6 (2026-12-11): несколько принятых решений.** `ProblemCode.accepted` заменено на `solutions: Solution[]` (`{ id, code, at, starterHash }`, ≤ 20, дедуп по точному коду с нормализацией EOL, при переполнении добавление блокируется, без молчаливого вытеснения). Схема `CodeV1` изменена на месте, без миграции: ветка не выпущена. Гард и `persistable` проверяют каждое решение отдельно (`DRAFT_MAX`), восстановление по записям отбрасывает только плохое решение. Экспорт и ADR-010 не меняются: решения едут в поле `code`, `lastSubmit` остаётся по задаче.
+- `features/A → features/B` теперь проверяется ESLint; единственное исключение — `features/roadmap/routeModel.ts`, который читают «Сегодня» и «Паттерны».
+
+#### 15. [TASK-006] System design: отдельный раздел и план W0–W14 (2026-12-11)
+
+Дизайн — `tasks/TASK-006/brainstorming-design.md` (ответы владельца Q1–Q4 от 2026-12-11; Q4 уточнён здесь: схемы рендерятся при сборке, ADR-013). 48 карточек SD живут отдельным скоупом: свой план, свой раздел `#/sd`, свой индекс. План алгоритмов, КТ, маршрут, метрики и «Сегодня» не меняются.
 
 **Размещение кода**
 
@@ -303,7 +411,7 @@ dangerouslySetInnerHTML вне ui/Html.tsx
 | Контент | `content/system-design/plan.json` (фокус недель W0–W14, словарь тем `sd-*`, текст «После плана»); `content/system-design/cards/<id>-<slug>/design.md` (раскладка архива); `theory/<sd-id>.md` — позже | повторный импорт = распаковать архив поверх; архив `*.zip` в `.gitignore` |
 | Типы | `content/schema.ts`: `SdFrontmatter`, `SdPlan`; `site/src/content/types.ts`: `SdIndexItem`, `SdCard`, `SdIndex` | единый контракт, как у задач |
 | Компиляция | `site/build/content-core.ts`: `compileSdCard`, `buildSdIndex`, `crossCheckSd`, `SD_SECTIONS` | чистые функции, тестируются без Vite |
-| Схемы | `site/build/diagrams.ts` (новый, Node): `collectMermaid(texts)`, `renderDiagrams(sources, { cacheDir, render })` → `Map<hash, svg>`; rehype-плагин `rehypeDiagrams(map)` в `pipeline` | ADR-010; рендерер внедряется, юнит-тесты подставляют заглушку |
+| Схемы | `site/build/diagrams.ts` (новый, Node): `collectMermaid(texts)`, `renderDiagrams(sources, { cacheDir, render })` → `Map<hash, svg>`; rehype-плагин `rehypeDiagrams(map)` в `pipeline` | ADR-013; рендерер внедряется, юнит-тесты подставляют заглушку |
 | Плагин | `site/build/content-plugin.ts`: `virtual:sd-index` (отдельно от `virtual:content-index`), `design.md?sd` — чанк на карточку | индекс SD (≈ 4 KB gzip) не попадает в начальный бандл |
 | Рантайм контента | `site/src/content/sd.ts` (новый): `sdPlan`, `sdItems`, `sdById`, `sdWeeks`; `loaders.ts`/`hooks.ts`: `sdLoaders`, `useSdCard(id)` | импортировать `content/sd.ts` могут только `features/system-design` и `features/settings` (новая зона ESLint) |
 | Домен | `site/src/domain/sd.ts` (чистый): фильтры ↔ URL, `filterSd`, `sdNeighbours`, `sdTallyByWeek`, `sdFocusWeek(roadmap, plan, today)` | правило `domain/ is pure` |
@@ -312,7 +420,7 @@ dangerouslySetInnerHTML вне ui/Html.tsx
 | Оболочка | `app/router.tsx` (маршруты `sd`, `sd/:id`), `app/Sidebar.tsx` (пункт «System design», `g s`), `ui/Icon.tsx` | пятый раздел |
 | Прогресс | общий `ProgressV1.problems[<sd-id>]`, исходы `clean/hint/unsolved` с подписями «Уверенно / С пробелами / Не вышло»; `knownIds` импорта = id задач ∪ id SD; счётчик в настройках разделён | Q2: схема не меняется, миграции нет |
 
-**Плагин и схемы (ADR-010)**
+**Плагин и схемы (ADR-013)**
 
 - Конвейер остаётся синхронным (`processSync`), `compileAll(contentDir, { diagrams })` — тоже. Асинхронная часть — до него: `prepareDiagrams(contentDir, { cacheDir, render })` собирает исходники mermaid из карточек SD и рендерит недостающие одним пакетом в одной сессии Chromium (`createMermaidRenderer`, префикс `gpdiag`); id в каждом SVG затем переименовываются в `d-<ключ>` (`renameIds`), поэтому SVG не зависит от того, в каком пакете нарисован, и id уникальны на странице. Плагин хранит промис `prepareDiagrams → compileAll`; хуки `buildStart` и `load` — `async`. Без `diagrams` (юнит-тесты) блоки остаются кодом. Реализовано 2026-12-11.
 - `rehypeDiagrams` стоит **после** `rehype-sanitize` (иначе санитайзер вырежет SVG) и **до** `rehype-highlight`: заменяет `pre > code.language-mermaid` на `figure.diagram` с SVG как raw-узлом (`rehype-stringify` с `allowDangerousHtml`: raw-узлы есть только от этого плагина, сырой HTML из markdown `remark-rehype` отбрасывает раньше). Источник SVG — свой контент через mermaid с `securityLevel: 'strict'`; CSP запрещает инлайн-скрипты и обработчики, `style-src 'unsafe-inline'` уже разрешён для `<style>` внутри SVG. ADR-008 дополняется: «второй доверенный источник HTML — SVG mermaid, созданный при сборке».
@@ -342,3 +450,5 @@ dangerouslySetInnerHTML вне ui/Html.tsx
 - Размеры: начальный JS 131.2 KB gzip (+0.4: пункт меню, иконка, общие компоненты); индекс SD — отдельный чанк ≈ 7.7 KB gzip (раздел и настройки); карточка 13–29 KB gzip, медиана ≈ 23 KB, со схемами.
 
 **CI.** `.github/workflows/deploy.yml`: «Install Playwright browsers» переносится перед `npm test -w site`; зависимости `site`: `mermaid-isomorphic` и `playwright` (пир-зависимость, та же версия, что `@playwright/test`) — только dev, в бандл не попадают.
+
+**Изменено (2026-12-11, после ревью).** По просьбе владельца обязательные задачи начинаются с W0: в каждой неделе W0–W14 одна-две (21 всего), теория по-прежнему в W0–W5. Id обязательных — `w00-d1` … `w14-d1` (неделя в id), доп. задачи вынесены из недель в пул «Дополнительно»: `ex-01` … `ex-27`, `week: extra`, группы по темам в `plan.json` (`extra.groups`), блок «После плана» убран. Сборка проверяет: id ↔ неделя ↔ tier, каждая доп. карточка ровно в одной группе, и обязательная карточка не стоит раньше теории, на которую ссылается. Фильтр «Обязательность» в списке убран: его заменяет «Неделя → доп.». Номер задачи сменён на TASK-006, ADR — на ADR-013: TASK-005 и ADR-010–012 заняты режимом решения, который влит параллельно.

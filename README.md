@@ -13,7 +13,7 @@ content/
   ladder/<id>-<slug>/problem.md     # необязательные ступени (генерируются из tools/ladder-src)
   theory/<pattern-id>.md
   booklets/Wxx.md      # генерируются из карточек
-  system-design/       # отдельный скоуп (TASK-005): plan.json (W0–W14) и cards/<id>-<slug>/design.md
+  system-design/       # отдельный скоуп (TASK-006): plan.json (W0–W14) и cards/<id>-<slug>/design.md
 tools/                 # runner, testgen, verify, build-roadmap, build-booklets, build-ladder, test-lib
   ladder-src/          # исходники ступеней: условие, эталон, кейсы, независимая проверка check()
 site/
@@ -27,14 +27,16 @@ specs/, tasks/         # архитектура и задачи
 
 Node 24 (`.nvmrc`). `npm install` в корне ставит зависимости `tools` и `site` (npm workspaces).
 
-Сборке, dev-серверу и тестам сайта нужен Chromium от Playwright: схемы mermaid из карточек system design рисуются в SVG при сборке (ADR-010). Один раз: `cd site && npx playwright install chromium`. Готовые SVG кешируются в `site/node_modules/.cache/gprep-diagrams`, повторная сборка браузер не запускает.
+Сборке, dev-серверу и тестам сайта нужен Chromium от Playwright: схемы mermaid из карточек system design рисуются в SVG при сборке (ADR-013). Один раз: `cd site && npx playwright install chromium`. Готовые SVG кешируются в `site/node_modules/.cache/gprep-diagrams`, повторная сборка браузер не запускает.
 
 ## Сайт
 
 ```
 npm run dev                     # http://localhost:5173, правки content/ перезагружают страницу
 npm run check                   # то же, что CI до e2e: самотесты, verify, lint, typecheck, тесты, сборка, бюджет
-npm run e2e -w site             # Playwright; один раз: cd site && npx playwright install
+npm run e2e -w site             # Playwright (Chromium, Firefox, WebKit); один раз: cd site && npx playwright install chromium firefox webkit
+npm run e2e -w site -- solve    # один файл; перед запуском остановите старый preview на порту 4173
+npm test -w site -- src/domain/starterHash.test.ts   # один тест сайта (Vitest)
 npm run lhci -w site            # Lighthouse после сборки; без Chrome задайте CHROME_PATH
 ```
 
@@ -58,4 +60,12 @@ System design (`content/system-design/`) — отдельный план, не �
 
 Сайт падает при сборке, если карточка расходится с `roadmap.json` или ссылается на несуществующую задачу либо конспект.
 
-Для будущего редактора кода: стартовые файлы пишутся без импортов. Раннер должен положить `ListNode`, `TreeNode`, `GraphNode` (и при желании `MinHeap`) в глобальную область воркера до `import()` кода пользователя. Кнопка Run запускает кейсы с `example: true`, Submit — все. Перф-кейс помечен `perf: true` и имеет `timeLimitMs`; синхронный цикл изнутри не прервать, поэтому воркер снаружи завершаем по таймауту.
+### Режим решения
+
+У карточек с `tests.json` (сейчас 17 задач плана и 16 ступеней) на странице задачи есть кнопка «Решать здесь» (клавиша `e`), маршрут `#/problems/<id>/solve`. Слева условие, подсказки и разбор, справа редактор CodeMirror 6 и панель тестов. В редакторе нет подсказок и автодополнения: подсветка, отступы, парные скобки, поиск. **Run** (`Ctrl/Cmd+'`) запускает примеры карточки и ваши кейсы, **Submit** (`Ctrl/Cmd+Enter`) — все кейсы карточки, свои не трогает. Свой кейс без ожидаемого значения проверяется по эталону `solution.js`. Esc выходит из редактора (Tab ставит отступ).
+
+Код выполняется в Web Worker: свежем на каждый запуск, через тот же `tools/runner.js`, что и `verify`. Зависание обрывается снаружи через `terminate()`: 2 с на кейс, `timeLimitMs × 4` на перф-кейс, 20 с на прогон.
+
+Submit ничего не отмечает в журнале попыток. Результат виден рядом с кнопками исхода, «Чисто» подсвечивается как предложение (если Submit сегодня принят, подсказки не открывались, задача не групповая), исход ставите вы. Ваш код хранится в `localStorage` отдельно (ключ `gprep.code`), `starter.js` только читается: «Сбросить к стартовому коду» не трогает принятое решение, а смена стартового кода после начала решения показывает плашку и ничего не стирает. В экспорт («Настройки») код и свои кейсы попадают по галочке, стартовый код — никогда.
+
+Для контента: стартовые файлы пишутся без импортов; `ListNode`, `TreeNode`, `GraphNode`, `MinHeap` раннер кладёт в глобальную область воркера до `import()` кода. Сборка падает, если у карточки есть `tests.json`, но нет `starter.js` или `solution.js`; как только все три файла есть, кнопка «Решать здесь» появляется сама. Тесты для остальных ступеней — отдельная работа.

@@ -19,7 +19,7 @@ const NAV: { to: string; label: string; icon: IconName; keys: string }[] = [
   { to: '/roadmap', label: 'Роадмап', icon: 'roadmap', keys: 'g r' },
   { to: '/problems', label: 'Задачи', icon: 'problems', keys: 'g p' },
   { to: '/patterns', label: 'Паттерны', icon: 'patterns', keys: 'g m' },
-  { to: '/sd', label: 'System design', icon: 'sd', keys: 'g s' }, // TASK-005: a separate scope
+  { to: '/sd', label: 'System design', icon: 'sd', keys: 'g s' }, // TASK-006: a separate scope
 ];
 
 /** The section a path belongs to (TASK-002, navigation rule 2): weeks and checkpoints live under the roadmap. */
@@ -41,12 +41,12 @@ function contextWeek(pathname: string): string | null {
 }
 
 /**
- * FR-006 + TASK-002 (A-01): mini route and day line, five sections (TASK-005: + system design), this week by day,
+ * FR-006 + TASK-002 (A-01): mini route and day line, five sections (TASK-006: + system design), this week by day,
  * all weeks one line each, progress and settings at the bottom.
  */
-export function Sidebar({ onHelp }: { onHelp: () => void }) {
+export function Sidebar({ onHelp, collapsed, onToggle }: { onHelp: () => void; collapsed: boolean; onToggle: () => void }) {
   const progress = useProgress();
-  const { sidebarCollapsed: collapsed, weeksOpen } = useSettings();
+  const { weeksOpen } = useSettings();
   const { pathname } = useLocation();
   const today = useToday();
   const status = (id: string) => statusOf(progress, id);
@@ -70,7 +70,7 @@ export function Sidebar({ onHelp }: { onHelp: () => void }) {
             className="icon-btn"
             aria-label={collapsed ? 'Развернуть панель' : 'Свернуть панель'}
             aria-expanded={!collapsed}
-            onClick={() => settingsStore.set({ sidebarCollapsed: !collapsed })}
+            onClick={onToggle}
           >
             <Icon name={collapsed ? 'expand' : 'collapse'} />
           </button>

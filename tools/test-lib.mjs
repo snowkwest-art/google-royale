@@ -1,6 +1,9 @@
 #!/usr/bin/env node
 // Self-tests for content/lib and tools/testgen + runner compare modes.
 import assert from 'node:assert/strict';
+import { readdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { pathToFileURL } from 'node:url';
+import path from 'node:path';
 import { MinHeap } from '../content/lib/heap.js';
 import { ListNode, TreeNode } from '../content/lib/structures.js';
 import {
@@ -8,7 +11,7 @@ import {
   findTreeNode, adjListToGraph, graphToAdjList,
 } from '../content/lib/serialize.js';
 import { resolve } from './testgen.js';
-import { compareValues, runTests } from './runner.js';
+import { compareValues, evaluateCase, runCase, runTests, selectCases } from './runner.js';
 import { parseProblemMd } from './verify.mjs';
 
 let n = 0;
@@ -139,5 +142,66 @@ test('parseProblemMd accepts CRLF line endings', () => {
   assert.equal(crlf.fm.id, 'w01-01');
   assert.deepEqual(crlf.sections, parseProblemMd(lf).sections);
 });
+
+test('runCase and evaluateCase work one case at a time', () => {
+  const mod = { double: (x) => x * 2 };
+  const tests = { function: 'double', compare: 'exact', cases: [
+    { name: 'ok', example: true, args: [2], expected: 4 },
+    { name: 'wrong', args: [2], expected: 5 },
+    { name: 'slow', args: [1], expected: 2, timeLimitMs: -1 },
+  ] };
+  assert.deepEqual(evaluateCase(mod, tests, tests.cases[0]).got, 4);
+  assert.equal(runCase(mod, tests, tests.cases[0]).ok, true);
+  const wrong = runCase(mod, tests, tests.cases[1]);
+  assert.equal(wrong.ok, false);
+  assert.deepEqual([wrong.error, wrong.got, wrong.expected], ['Wrong answer', 4, 5]);
+  assert.equal(runCase(mod, tests, tests.cases[2]).ok, false); // never throws, reports the time limit
+  assert.match(runCase({}, tests, tests.cases[0]).error, /Function double is not exported/);
+  assert.deepEqual(selectCases(tests.cases, 'examples').map((c) => c.name), ['ok']);
+  // runTests is the same loop over runCase
+  const report = runTests(mod, tests);
+  assert.deepEqual(report.cases.map((c) => c.name), ['ok', 'wrong', 'slow']);
+});
+
+// ---------- runTests is unchanged by the runCase refactor (TASK-005) ----------
+// Reports of the reference solution and of a stub that always answers null, for every card with tests.json,
+// recorded before the refactor. `ms` is dropped; error texts are cut at the first colon so that the
+// wording of engine errors cannot make the file machine-dependent. Regenerate: UPDATE_GOLDEN=1 node test-lib.mjs
+const GOLDEN = path.join(path.dirname(new URL(import.meta.url).pathname), 'fixtures', 'runner-golden.json');
+const CONTENT = path.join(path.dirname(new URL(import.meta.url).pathname), '..', 'content');
+
+const trimReport = (report) => ({
+  passed: report.passed,
+  total: report.total,
+  cases: report.cases.map(({ ms, error, ...rest }) => ({ ...rest, error: error?.split(':')[0] })),
+});
+
+async function goldenReports() {
+  const out = {};
+  for (const folder of ['problems', 'ladder']) {
+    for (const dir of readdirSync(path.join(CONTENT, folder)).sort()) {
+      const base = path.join(CONTENT, folder, dir);
+      if (!existsSync(path.join(base, 'tests.json'))) continue;
+      const tests = JSON.parse(readFileSync(path.join(base, 'tests.json'), 'utf8'));
+      const solution = await import(pathToFileURL(path.join(base, 'solution.js')).href);
+      const name = tests.class ?? tests.function;
+      const stub = tests.class ? { [name]: class {} } : { [name]: () => null };
+      out[dir] = { solution: trimReport(runTests(solution, tests)), stub: trimReport(runTests(stub, tests)) };
+    }
+  }
+  return out;
+}
+
+if (process.env.UPDATE_GOLDEN) {
+  writeFileSync(GOLDEN, `${JSON.stringify(await goldenReports(), null, 1)}\n`);
+  console.log('golden reports written');
+} else {
+  // Through JSON, like the file: `error: undefined` must equal an absent key.
+  const actual = JSON.parse(JSON.stringify(await goldenReports()));
+  const expected = JSON.parse(readFileSync(GOLDEN, 'utf8'));
+  assert.deepEqual(actual, expected);
+  n++;
+  console.log(`✓ runTests reports match the golden file (${Object.keys(actual).length} cards)`);
+}
 
 console.log(`\n${n} lib tests passed`);

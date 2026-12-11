@@ -9,7 +9,7 @@ import type {
 export type {
   Roadmap, Week, PatternNode, Checkpoint, CheckpointId, Criterion, Resource,
   ProblemFrontmatter, LadderFrontmatter, LadderLevel, PatternLadder, TheoryFrontmatter, ProblemSource,
-  WeekId, Phase, Format, PatternId, ProblemId, ISODate, Difficulty,
+  WeekId, Phase, Format, PatternId, ProblemId, ISODate, Difficulty, TestsFile, CompareMode,
 } from '../../../content/schema';
 
 /** A plan or pool card, or an optional ladder step (content/ladder/). */
@@ -56,6 +56,7 @@ export interface ProblemIndexItem {
   poolLevel: 1 | 2 | 3 | null;
   level: LadderLevel | null;     // ladder steps only: 0 warm-up, 1 easy, 2 into medium
   hasCard: boolean;
+  hasTests: boolean;             // tests.json (with starter.js and solution.js) exists: the card has a solve mode
   note?: string;
 }
 
@@ -67,7 +68,7 @@ export interface ContentIndex {
   theoryIds: PatternId[];
 }
 
-// ---------- system design (TASK-005): own index and chunks, never part of `problems` ----------
+// ---------- system design (TASK-006): own index and chunks, never part of `problems` ----------
 
 export type {
   SdId, SdWeekRef, SdTier, SdLevel, SdEvidence, SdTopicId, SdFrontmatter, SdTopic, SdWeek, SdPlan, SdExtraGroup,
@@ -94,7 +95,7 @@ export interface SdCard {
   frontmatter: SdFrontmatter;
   task: SdSection;
   solution: SdSection;
-  diagrams: number; // mermaid blocks rendered to SVG at build time (ADR-010)
+  diagrams: number; // mermaid blocks rendered to SVG at build time (ADR-013)
   links: string[];
 }
 

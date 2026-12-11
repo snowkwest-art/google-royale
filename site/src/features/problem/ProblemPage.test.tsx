@@ -1,7 +1,10 @@
 import { act, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
-import { STORAGE_KEY } from '../../progress/store';
+import { problems } from '../../content';
+import { todayISO } from '../../domain/calendar';
+import { codeActions } from '../../progress/codeStore';
+import { progressActions, STORAGE_KEY, progressStore } from '../../progress/store';
 import { renderApp } from '../../test/renderApp';
 
 const open = async (path: string, title: string) => {
@@ -180,5 +183,65 @@ describe('ProblemPage: other states', () => {
     await open('/problems/w01-01', 'Pair With Target Sum');
     fireEvent.keyDown(window, { key: 'j' });
     expect(await screen.findByRole('heading', { level: 1, name: 'Tile Rearrangement Check' })).toBeInTheDocument();
+  });
+});
+
+describe('ProblemPage: solve mode entry (TASK-005)', () => {
+  it('offers «Решать здесь» and the e key only when the card has tests', async () => {
+    const { router } = await open('/problems/w01-01', 'Pair With Target Sum');
+    expect(screen.getByRole('link', { name: 'Решать здесь' })).toHaveAttribute('href', '/problems/w01-01/solve');
+    fireEvent.keyDown(window, { key: 'e' });
+    await waitFor(() => expect(router.state.location.pathname).toBe('/problems/w01-01/solve'));
+  });
+
+  it('has neither for a card without tests', async () => {
+    const noTests = problems.find((p) => p.hasCard && !p.hasTests && p.kind === 'ladder')!;
+    const { router } = renderApp(`/problems/${noTests.id}`);
+    await screen.findByRole('heading', { level: 1 });
+    expect(screen.queryByRole('link', { name: 'Решать здесь' })).not.toBeInTheDocument();
+    fireEvent.keyDown(window, { key: 'e' });
+    expect(router.state.location.pathname).toBe(`/problems/${noTests.id}`);
+  });
+});
+
+describe('ProblemPage: last Submit (D1)', () => {
+  const submit = (verdict: 'accepted' | 'wrong', passed = 10) =>
+    codeActions.recordSubmit('w01-01', { at: 'x', date: todayISO(), passed, total: 10, verdict }, null);
+
+  it('shows the line and suggests «Чисто» without setting anything', async () => {
+    submit('accepted');
+    await open('/problems/w01-01', 'Pair With Target Sum');
+    expect(outcome()).toHaveTextContent('Submit сегодня: 10/10 ✓');
+    expect(within(outcome()).getByRole('button', { name: 'Чисто' })).toHaveClass('is-suggested');
+    expect(progressStore.getState().progress.problems['w01-01']).toBeUndefined();
+  });
+
+  it('shows a failed Submit without a suggestion', async () => {
+    submit('wrong', 8);
+    await open('/problems/w01-01', 'Pair With Target Sum');
+    expect(outcome()).toHaveTextContent('Submit сегодня: 8/10, неверный ответ');
+    expect(within(outcome()).getByRole('button', { name: 'Чисто' })).not.toHaveClass('is-suggested');
+  });
+
+  it('does not suggest after a hint was opened today', async () => {
+    submit('accepted');
+    progressActions.openNextHint('w01-01');
+    await open('/problems/w01-01', 'Pair With Target Sum');
+    expect(within(outcome()).getByRole('button', { name: 'Чисто' })).not.toHaveClass('is-suggested');
+  });
+
+  it('does not suggest for a group problem', async () => {
+    const group = problems.find((p) => p.format === 'group' && p.hasTests)!;
+    codeActions.recordSubmit(group.id, { at: 'x', date: todayISO(), passed: 5, total: 5, verdict: 'accepted' }, null);
+    renderApp(`/problems/${group.id}`);
+    await screen.findByRole('heading', { level: 1 });
+    expect(within(outcome()).getByRole('button', { name: 'Чисто' })).not.toHaveClass('is-suggested');
+  });
+
+  it('does not suggest what is already marked clean', async () => {
+    submit('accepted');
+    progressActions.setOutcome('w01-01', 'clean', 'solo');
+    await open('/problems/w01-01', 'Pair With Target Sum');
+    expect(within(outcome()).getByRole('button', { name: 'Чисто' })).not.toHaveClass('is-suggested');
   });
 });

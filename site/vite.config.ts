@@ -13,7 +13,10 @@ export default defineConfig(({ command }) => {
     base: repo ? `/${repo}/` : '/',
     plugins: [react(), contentPlugin({ contentDir: path.resolve(import.meta.dirname, '../content') })],
     server: { fs: { allow: ['..'] } },
+    // Module workers: the worker bundle may contain import() of a runtime blob: URL, which IIFE output cannot hold.
+    worker: { format: 'es' as const },
     // Fonts stay files: an inlined data: font breaks the CSP (font-src falls back to 'self').
-    build: { assetsInlineLimit: (file: string) => (file.endsWith('.woff2') ? false : undefined) },
+    // The manifest lets check-bundle.mjs find the solve chunks (TASK-005).
+    build: { manifest: true, assetsInlineLimit: (file: string) => (file.endsWith('.woff2') ? false : undefined) },
   };
 });

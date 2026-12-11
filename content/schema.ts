@@ -311,7 +311,7 @@ export interface Roadmap {
   audit: { row: number; title: string }[];
 }
 
-// ---------- system-design/ (TASK-005): a separate scope, outside the algorithm plan ----------
+// ---------- system-design/ (TASK-006): a separate scope, outside the algorithm plan ----------
 
 /** w00-d1 … w14-d2 (mandatory, by plan week) or ex-01 … (extra, outside the weeks). */
 export type SdId = string;

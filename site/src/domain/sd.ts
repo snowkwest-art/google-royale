@@ -1,4 +1,4 @@
-// System design (TASK-005): pure selectors over the SD index. A separate scope: nothing here touches the plan.
+// System design (TASK-006): pure selectors over the SD index. A separate scope: nothing here touches the plan.
 import type { ISODate, SdIndexItem, SdLevel, SdWeekRef, SiteRoadmap } from '../content/types';
 import { positionOf } from './calendar';
 import type { Status } from './types';

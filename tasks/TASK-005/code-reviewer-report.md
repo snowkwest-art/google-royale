@@ -1,54 +1,167 @@
-# TASK-005 — code review (2026-12-11)
+# TASK-005 · Код-ревью: режим решения (редактор, Run/Submit, gprep.code)
 
-Scope: the uncommitted TASK-005 diff: SD cards and plan, build-time mermaid (ADR-010), `#/sd` and `#/sd/:id`, shared `ui/` components, settings, ESLint zone, CI.
+Дата: 2026-12-10
 
-## Summary
+Ветка: `feature/task-005-editor-solve-mode`, `git diff main...HEAD` (21 коммит, 95 файлов). Эталон: `specs/architect-architecture.md` §14 (ADR-010–012), `tasks/TASK-005/brainstorming-design.md` (D1–D5), `writing-plans-plan.md`.
 
-The work is solid and ready to commit after a few small fixes. The SD scope is isolated: separate virtual modules, a separate plan, and an ESLint zone, all covered by tests. The build validates content strictly. Diagrams render at build time, are cached, and are tested with a stub renderer. All checks are green: lint, typecheck, 284 vitest tests, build (131.2 KB of a 200 KB budget), 21 e2e tests, and 141 verify checks.
+## Итог
 
-There are no Critical issues. Of the 4 Major issues, two are visible bugs: global `.prose` styles changed the look of booklets, and the import preview counts SD cards as problems. The other two are accessibility of the diagrams and losing the first key of a hotkey after `g`.
+Слияние можно, но лучше после правки двух Major: черновик, совпавший со стартовым кодом, записывается в `gprep.code` и в экспорт (нарушает D5), а черновик больше 100 000 символов превращает всё хранилище кода в «повреждённое». Остальное либо мелочи, либо граничные случаи. Критичных проблем нет.
 
-## Issues Found
+Сильные стороны: путь запуска (сторож, terminate, поздние сообщения) устроен аккуратно. D1, D4, безопасность вывода и слои проверены и держатся. Новые зоны ESLint реально срабатывают.
+
+Что проверено руками (не только чтением кода):
+- 11 синтетических нарушений через `eslint --stdin`: `features/A → features/B`, `ProblemPage/OutcomePanel → solve/*`, `@codemirror/*` вне `editor/` (в `features/today`, `ui/`, `solve/`, `runner/`), `tools/` из `editor/` и из `solve/`, `progress → features`. Все дают ошибку. Исключение `routeModel.ts` работает. Разрешённый импорт `tools/runner.js` из `runner/` проходит.
+- Цикл и BigInt в ответе пользователя не роняют страницу: `compareValues` использует `JSON.stringify` внутри `try` в `runCase`, поэтому вместо `got` попадает `entry.error`. Это ложная тревога, в находки не входит.
+- Загрузка Web Interface Guidelines (`command.md`) удалась. Правила применены в разделе «Доступность».
+
+Счёт: Critical 0, Major 4, Minor 12.
+
+## Находки
+
+### Critical
+Нет.
+
+### Major
+
+- [ ] **M1. Совпавший со стартовым черновик пишется в `gprep.code` и в экспорт (D5).** `site/src/features/problem/solve/EditorPane.tsx:88`, `site/src/progress/codeActions.ts:18`. `onChange` вызывает `setDraft` для любого изменения документа. Сценарий: открыть задачу, набрать символ, стереть (или Ctrl+Z до начала). Документ равен `starter`, но `draft = starter` сохраняется как «код пользователя», с `starterHash` текущего старта. Последствия: (1) стартовый текст лежит в `gprep.code` и попадает в экспорт, хотя D5 это запрещает; (2) когда автор поменяет `starter.js`, пользователь продолжает видеть старый старт и плашку «стартовый код обновился» за код, которого не писал. Та же дыра у `accepted`: Submit нетронутого старта, если он пройдёт тесты, запишет старт как принятое решение (`useRun.ts:54`). Исправление: в `setDraft` (или в `onChange`) при `text` равном стартовому (после нормализации EOL) вызывать `clearDraft`; в `recordSubmit` не записывать `accepted`, если `code === starter`. Тест: правка и откат оставляют `problems[id]` без `draft`.
+
+- [ ] **M2. Размер черновика не ограничен при записи, а гард отвергает >100 000 символов при чтении.** `site/src/progress/codeSchema.ts:47,57` (читает), `codeActions.ts:18` и `CodeEditor.tsx` (не ограничивают). Сценарий: пользователь вставляет 150 КБ (большой тестовый ввод) в редактор. Запись проходит, `isCodeV1` при следующей загрузке возвращает false, и всё хранилище считается повреждённым: `load()` ставит `health: 'recovered'`, начинает чистое и при первой правке перезаписывает ключ. Пользователь теряет черновики и принятые решения по всем задачам (сырой дубль остаётся в `gprep.code.corrupt-<ts>`, но восстановить его можно только руками). Экспорт такого состояния при импорте даёт `codeInvalid`. Исправление: ограничить длину на записи (в `setDraft`/`recordSubmit` и/или `EditorState.changeFilter` в редакторе) с понятным сообщением, а в гарде при превышении усекать/отбрасывать только одну запись, а не всё хранилище.
+
+- [ ] **M3. Вывод `console` обрезается по числу строк, но не по длине одной строки.** `site/src/features/problem/solve/runner/execute.ts:115-123`. Проверка `chars >= MAX_LOG_CHARS` идёт до добавления строки, а сама строка не усекается. Сценарий: `console.log(input)` на perf-кейсе (вход сотни КБ) или `console.log('x'.repeat(5e7))` добавляет одну строку на мегабайты. Она целиком уходит в `postMessage`, хранится в `entries` и при открытии `<details>` рендерится в `<pre>` (`ResultView.tsx:47`). Лимит «≤ 200 строк / 16 КБ» из дизайна не работает. Заодно `JSON.stringify` огромного значения выполняется внутри измеряемого времени кейса. Исправление: усекать строку до остатка бюджета (`slice(0, MAX_LOG_CHARS - chars)`) и считать `truncated`.
+
+- [ ] **M4. Результат запуска не объявляется скринридеру.** `site/src/features/problem/solve/ResultView.tsx:55,66`. `role="status"` стоит только на «Выполняется…»; когда прогон завершается, этот узел размонтируется, а итог (`role="region"`) не живая область. Пользователь скринридера нажимает Run и не слышит вердикт. Исправление: постоянный контейнер `aria-live="polite"` (или `role="status"`), внутри которого меняется содержимое, с коротким текстом «Принято, 11/11».
+
+### Minor
+
+Ошибки и мелкие риски:
+
+- [ ] **m1. Общий потолок срабатывает между кейсами и выдаёт ложное «Код не загрузился».** `runner/client.ts:98-106,152`. `abort()` при `current === null` всегда записывает `loadError.kind = 'timeout'`, даже если код загрузился и часть кейсов уже прошла. Сообщение вводит в заблуждение, а `ResultView` при `loadError` скрывает список кейсов (`ResultView.tsx:69`). Нужно различать «не загрузился» и «общее время вышло».
+- [ ] **m2. Запуск после ухода со страницы.** `useRun.ts:30-41`. `handle.current` устанавливается только после `await` загрузчиков. Если уйти со страницы за это время, cleanup (`cancel`) ничего не отменит, и воркер стартует уже без страницы (до 20 с), а по завершении Submit запишет `lastSubmit`. Нужен флаг «размонтировано» после `await`.
+- [ ] **m3. `$gen` в своих кейсах раскрывается раннером.** `domain/customCases.ts` (`parseCustomCase`), `tools/testgen.js:80`. Ключ `{"$gen":"range","end":1e12}` в 20 КБ JSON заставит воркер выделять память до срабатывания сторожа (2 с). Воркер убивается, но пик памяти возможен; то же получается из импортированного файла при первом Run (сам по себе импорт код не запускает). Лучше отвергать `$gen` в пользовательских кейсах.
+- [ ] **m4. Перехват `console` может сам бросить исключение.** `execute.ts:106-113`. В `show()` `String(v)` в `catch` падает на объектах без прототипа (`Object.create(null)`), и `console.log` в коде пользователя бросает `TypeError` вместо вывода.
+- [ ] **m5. Кросс-вкладочная запись всего документа.** `progress/codeStore.ts:77-82`. Вкладка A с несброшенной правкой (`dirty`) игнорирует событие `storage` и через ≤500 мс записывает свой снимок поверх вкладки B: принятое решение, записанное в B по другой задаче, теряется. Окно мало, но данные принятых решений единственные. Можно сливать по `problems[id]` с `draftAt`/`lastSubmit.at`.
+- [ ] **m6. Строгий гард: одна битая запись уничтожает всё.** `codeSchema.ts:65-68`. Одна невалидная `lastSubmit` (например, будущий новый вердикт) переводит весь `gprep.code` в `recovered` и сбрасывает его (при записи copy `...corrupt-<ts>` сохраняется только если хватило квоты, `storage.ts:48-52`). Лучше отбрасывать только плохую запись. Файл с `code.version: 2` показывает «не прошёл проверку» вместо «из более новой версии».
+- [ ] **m7. Импорт заменяет весь `gprep.code`, а текст диалога читается как «заменит только эти задачи».** `SettingsPage.tsx:105` и `:115`. «Код и свои тесты по 3 задачам заменят текущие» на деле стирает черновики и принятые решения по остальным 37 задачам (так заложено в дизайне). Стоит показать число локальных задач, которые пропадут, или слить по задачам. Резервная копия перед `replace` не делается.
+- [ ] **m8. Мёртвый код.** `progress/codeStore.ts:124` (`codeActions.reset` нигде не используется; «Сбросить все отметки» намеренно не трогает код, но тогда и метод лишний, YAGNI).
+- [ ] **m9. `navigator.clipboard?.writeText` без обработки отказа.** `SolveToolbar.tsx:40`, `StarterNotice.tsx:17`. Отклонённый промис никому не виден: ни сообщения, ни фокуса.
+- [ ] **m10. Перерисовки при наборе и при перетаскивании разделителя.** `codeStore.ts:103` (`useCodeState` меняет снимок на каждую правку, `Banners` перерисовывается), `EditorPane.tsx:32` (запись `ProblemCode` новая на каждую правку, перерисовывается вся правая панель: тулбар, `OutcomePanel`, `TestsPanel`). Дёшево, но заметно можно срезать селектором по `health` и `memo`. Разделитель: `SplitPane.tsx:31` вызывает `settingsStore.set` на каждый `pointermove`, то есть синхронная запись в `localStorage` и перерисовка `SolveView` при 60+ Гц. Стоит держать долю локально и писать на `pointerup`.
+- [ ] **m11. В ESLint нет запрета `eval`/`new Function`.** `site/eslint.config.js`. Безопасность сейчас держится только на отсутствии этих вызовов (проверено поиском: их нет). Правила `no-eval`, `no-new-func`, `no-implied-eval` дешёвая страховка.
+
+Информационно (не дефект): воркер создаётся из того же origin и CSP из `<meta>` его не ограничивает, поэтому `script-src 'self'` не мешает `import(blob:)`, а код пользователя в воркере может обращаться в сеть. Секретов в воркере нет (нет DOM и `localStorage`), но «CSP не изменён» не равно «воркер ограничен CSP». Стоит записать это в ADR-011.
+
+### Доступность (Web Interface Guidelines, `file:line`)
+
+- [ ] **m12.** `TestsPanel.tsx:79-82,85,142` и `StatementPane.tsx:43-50`: `role="tab"` без паттерна WAI-ARIA Tabs: нет стрелок и roving `tabindex`, в `TestsPanel` нет `aria-controls`/`id` у вкладок и `aria-labelledby` у панелей.
+- [ ] `SolveToolbar.tsx:22`: `role="toolbar"` вокруг `OutcomePanel` (заголовки, textarea заметки, `details`). Toolbar обещает стрелочную навигацию, которой нет. Лучше `role="group"`.
+- [ ] `styles/app.css` (`.sp__bar:focus-visible { outline: none }`): единственный индикатор фокуса разделителя это смена фона 6-пиксельной полосы; контраст не гарантирован. Нужен заметный `outline`.
+- [ ] `StarterNotice.tsx:7`: `role="status"` вокруг интерактивных кнопок; при появлении сообщение не озвучивается как задумано, при этом кнопки в живой области. Лучше `role="region"` с `aria-label`.
+- [ ] `EditorPane.tsx:111-115`: `Kbd` показывает «Ctrl + '» и на macOS, где работает `Cmd`; `aria-keyshortcuts` при этом верный.
+- Выход из редактора по Esc реализован (`CodeEditor.tsx:42`, фокус на Run), подсказка в тулбаре есть. `Escape` перехватывается на `Prec.highest`, поэтому из контента редактора не закрывает панель поиска (из поля панели закрывает). Мелочь.
+- Метки полей, `aria-invalid`/`aria-describedby`, подтверждение сброса и «Вернуть» в порядке. `touch-action: none` на разделителе есть.
+
+## Проверка по пунктам задания
+
+1. **Путь запуска.** Сторож: поздние сообщения после `terminate` отбрасываются флагом `finished` (`client.ts:116`), `stop()` сбрасывает оба таймера. Устаревший прогон не может перезаписать новый: запуск возможен только при `running === null`, а `cancel()` предыдущего не разрешает его промис. Очистка при размонтировании есть (`useRun.ts:21`), кроме окна m2. Таймауты по кейсам и общий потолок соответствуют дизайну (замечание m1). Эталон для своих кейсов: подгружается только при Run со своими кейсами без `expected`; `evaluateCase` и `structuredClone` аргументов в `runner.js` исключают мутацию входа эталоном. `encodeResult` на циклах и BigInt: см. выше, безопасно. Функции в `got` ловит `clonable`.
+2. **Данные (D5).** Нарушения: M1, M2. Остальное: дебаунс 500 мс, `flush` при размонтировании и `pagehide` есть. Сброс удаляет только `draft`, `accepted` и `custom` остаются; «Вернуть» восстанавливает черновик и хеш. Логика `starterHash` верна: хеш запоминается при начале черновика, «Скрыть» обновляет его. Старые файлы экспорта (без `code`) импортируются без изменений кода, новые файлы читаются старой версией (поле игнорируется). Импорт кода не исполняет: он только заменяет хранилище (m7).
+3. **D1.** Submit пишет только в `gprep.code` (`useRun.ts:48-53`); `progressActions` в solve использует только `StatementPane` для подсказок и разбора, как на странице чтения. `suggestClean` точно соответствует условиям (сегодняшний принятый Submit, нет подсказок/разбора сегодня, не группа, статус не «чисто»), `OutcomePanel.tsx` считает `revealedToday` так же, как раньше.
+4. **D4.** В `extensions.ts` закрытый список без `autocompletion`, `lintGutter`, `hoverTooltip`; ESLint не пускает `@codemirror/*` за пределы `editor/`. Языковые данные `javascript()` содержат источник автодополнения, но без расширения `autocompletion()` он неактивен.
+5. **Безопасность.** Вывод пользователя рендерится как текст (`<pre>`), `Html` только для собранного контента карточки. `eval`/`new Function` нет (код превращается в модуль через `blob:` в воркере). CSP (`index.html:9`) не менялся. Импортированный код сам не запускается.
+6. **Архитектура.** Зоны ESLint эффективны (проверено выше). Рефакторинг `progress/storage.ts` сохраняет поведение: `readRaw`/`tryWrite`/`setAsideCorrupt`/`onStorageKey` повторяют прежние ветки `store.ts`, `corruptRaw` стал безопаснее при исключении `getItem`.
+7. **React.** Эффекты очищаются (редактор уничтожается, слушатели снимаются). `useEffectEvent` исключает устаревшие замыкания в CodeMirror и хоткеях. Горячие клавиши: `Ctrl+Enter` и `Ctrl+'` работают из редактора, одиночные `j/k/h/s` игнорируются в `contenteditable` (`isTypingTarget`). Перерисовки: m10.
+8. **Доступность.** M4, m12 и пункты выше.
+
+### Что сделано хорошо
+- Строгое разделение ответственности: чистое ядро `execute.ts` общее для воркера, Node-тестов и теста паритета; клиент `client.ts` не знает про `Worker`, только про `WorkerLike`.
+- Корректная обработка гонок воркера: единый `finish`, флаг `finished`, `cancel` без разрешения промиса.
+- `starterHash`, недеструктивная плашка и сохранение `accepted`/`custom` при сбросе.
+- Явная граница D1 (`submitHint`, `submitLine`) и честная подсказка «Чисто» без записи в журнал.
+- Границы слоёв закреплены ESLint, а не только словами, и покрыты тестами.
+- Разделитель по WAI-ARIA window splitter, стрелки, Home/End, двойной клик.
+
+## Следующие шаги
+
+Исправить M1–M4 (M1 и M2 обязательны перед слиянием), затем `/test-generator` для тестов на M1 (правка и откат), M2 (длинный черновик) и M3 (длинная строка лога).
+
+## Исправления
+
+| Находка | Коммит | Статус |
+|---|---|---|
+| M1 (черновик = старт, `accepted` для нетронутого старта) | 230d3f4 | исправлено |
+| M2 (лимит размера при записи, плашка, битая запись не ломает хранилище) + m6 + m8 (`codeActions.reset` удалён) | cc07fa2 | исправлено |
+| M3 + m4 (жёсткий потолок 16 КБ на лог, устойчивый захват `console`) | c033374 | исправлено |
+| M4 (постоянная живая область `role="status"` с вердиктом) | 97cfb3d | исправлено |
+| m1 (общий лимит между кейсами: «время вышло», а не «не загрузился») | f746f5f | исправлено |
+| m2 (запуск и запись результата после ухода со страницы) | d10804a | исправлено |
+| m7 (текст подтверждения импорта: заменяется ВЕСЬ код) | 6b6e2b0 | исправлено (резервная копия не добавлена) |
+| m11 (`no-eval`, `no-implied-eval`, `no-new-func`) | 5794b0e | исправлено |
+
+Остаются без изменений: m3 (`$gen` в своих кейсах), m5 (две вкладки, last-write-wins), m9 (clipboard), m10 (перерисовки), m12 и доступность (WAI-ARIA tabs, `role="toolbar"`, фокус разделителя, `role="status"` в `StarterNotice`, `Kbd` на macOS), заметка про CSP в ADR-011.
+
+---
+
+## Ревью D6 и правок интерфейса (2026-12-11)
+
+Объём: `git diff 5794b0e..HEAD`, 10 коммитов (`c03b07c`…`41be795`), 36 файлов. Проверено: `vitest run` (56 файлов, 539 тестов, зелёные), `tsc -b`, `eslint src`, `vite build` и `check:bundle` (начальный JS 133,3 КБ gzip при бюджете 200, solve-режим 163,3 КБ при бюджете 180). Дополнительно две мутации: убрана проверка дубликата в `classifySolution` (падают 5 тестов, в том числе `EditorPane.run` «the same accepted code twice») и убран `codeStore.flush()` в `close` (падает «saves the draft before leaving»). Тесты D6 реально ловят поломку.
+
+**Вердикт: можно сливать. Critical 0, Major 0, Minor 9.** Потери данных и записи дважды не найдено. Известные Minor из первого ревью (m3, m5, m9, m10, m12 для `TestsPanel` и т. д.) не повторяются.
+
+### Что проверено и в порядке
+
+1. **Данные.**
+   - Принятый Submit попадает в `solutions` в том же `update` с `immediate: true` (`codeStore.ts:129-133`). Дубль отсекается `classifySolution` по EOL-нормализованному коду (`codeActions.ts:56-60`), лимит 20 блокирует добавление, ничего не вытесняется.
+   - Двойной записи нет: `outcome` считается до `update` по тому же состоянию, JS однопоточный.
+   - Гонка Submit и «Открыть в редакторе»: Submit пишет код, переданный в `start` (`useRun.ts:60-68`), а не текущий черновик, поэтому открытое решение его не подменяет. Черновик Submit не трогает.
+   - `applySolution`, `deleteSolution`, `clearDraft` не меняют остальные поля записи. «Вернуть» после `openSolution` для пустого черновика вызывает `clearDraft`, а не пишет стартовый код.
+   - Стартовый код не сохраняется как решение: `!isStarterText(code, starter)` (`useRun.ts:66`), тест есть.
+   - `close` вызывает `codeStore.flush()` до `navigate` (`SolveToolbar.tsx:25-28`), и ещё раз при размонтировании (`useRun.ts:37`).
+   - Старое `accepted` читается как `solutions: [{id:'accepted-1',…}]` (`codeSchema.ts:81-86`), плохое решение отбрасывается одно (`:88-92`), дубли id и лимит 20 учтены. В `dropped` попадает только реально отброшенное, поэтому конвертация не переводит хранилище в `recovered`.
+   - Импорт остаётся строгим (`isProblemCode`), решение владельца.
+2. **D1 и D4.** Submit пишет только в `gprep.code` (`useRun.ts`), `progressActions` в solve использует лишь `StatementPane` (подсказки и разбор, как раньше). Вкладка Follow-ups ничего не пишет. `OutcomePanel` изменён только обёрткой `outcome__pop`, «Чисто» и `revealedToday` не тронуты. `highlight.ts` лежит в `editor/` (граница ESLint соблюдена), берёт `lang-javascript` и `@lezer/highlight`, `autocompletion`/`lintGutter` не подключает. Чанк: `highlight` грузится динамическим `import()` из `CodeView`, а `CodeView` только внутри solve-маршрута.
+3. **Безопасность.** Код решения выводится только как текст React (`<code>{…}</code>`, `<span>` с классом из закрытого списка `hl-*`) и в `<code className="sols__preview">`. `Html` получает только контент карточки (`statement`, `checklist`). `innerHTML` для кода нет.
+4. **React и доступность.** Вкладки левой панели: roving `tabindex`, стрелки с циклом, Home/End, один `tabpanel` с `aria-labelledby`, `aria-controls` у каждой вкладки. Хоткей `e` не срабатывает в редакторе (`isContentEditable`), `input`, `textarea`, под `dialog[open]` и с модификаторами (`ui/hooks.ts:19-24`). `SolvePage` монтируется с `key={item.id}`, поэтому `undo` не переживает переход к другой задаче. Сайдбар: локальное состояние сбрасывается при входе в маршрут через `wasFull` (setState при рендере, корректный приём), сохранённая настройка не пишется (три теста это проверяют). Фокус после «Открыть в редакторе» переходит в `.cm-content` (тест проверяет `toHaveFocus`).
 
 ### Critical (Must Fix)
-None.
+
+Нет.
 
 ### Major (Should Fix)
-- [ ] **Global `.prose` overrides leak into algorithm pages.** The TASK-005 block redefines `.prose blockquote` (italic display font, `--rule-strong` instead of `--marker`), `.prose table` (`display: block`) and `.prose th/td` for every `.prose`, not just SD. The booklets (`content/booklets/W00–W04.md…`) use `>` quotes and tables, so their look has changed. On top of that the rules at lines 669–672 and 684–689 are duplicates. Fix: scope the new rules to `.sd-card .prose …`, or merge them into the existing ones on purpose. — `site/src/styles/app.css:684-689`
-- [ ] **The import preview counts SD cards as problems.** «В файле отметки по {problemsWord(pending.problems)}» mixes SD ids into the count, while the export line next to it already counts them apart («и N карточкам system design»). Fix: split the count the same way. — `site/src/features/settings/SettingsPage.tsx:99`
-- [ ] **Diagrams are not accessible.** `figure.diagram` is a horizontal scroll region without `tabIndex={0}` or `aria-label`, so it cannot be scrolled from the keyboard. The SVG has no `role="img"` and no accessible name, and the cached SVGs have no `<title>`. A screen reader gets either nothing or the labels of every node. Fix: in `rehypeDiagrams` add `tabindex=0`, `role="group"`, `aria-label="Схема N"` on the figure and `role="img"` + `aria-label` on the svg; the mermaid source can go into a `<details>`. — `site/build/diagrams.ts:146`
-- [ ] **`g` followed by a non-go key swallows that key.** After `g`, `useHotkey` ignores every key for 1.2 s, and `useGoKeys` disarms only when it sees the key. So `g j` does nothing: neither a go action nor `j`. Fix: if `run(e.key)` returned false, let the key through to page shortcuts (for example, clear `armedUntil` before page listeners run, or check the map of go keys in `useHotkey`). — `site/src/ui/hooks.ts:30`, `site/src/ui/hooks.ts:56-59`
+
+Нет.
 
 ### Minor (Consider)
-- [ ] `collectMermaid` recognises only a ```` ```mermaid ```` fence at column 0. An indented fence or one with `~~~` reaches `rehypeDiagrams` without an SVG and fails with the confusing «diagram N has no SVG». Either widen the regex or say «use ```mermaid at column 0» in the error. — `site/build/diagrams.ts:37-38`
-- [ ] The `takenIds` check in `crossCheckSd` can never fire: problem ids (`w06-01`) never match `SD_ID`, and a mismatch fails earlier. The test with `takenIds: new Set(['w06-01'])` checks something else than its name says. Either remove the check or test a real collision. — `site/build/content-core.ts:322`, `site/build/system-design.test.ts:66`
-- [ ] The diagram cache `node_modules/.cache/gprep-diagrams` never evicts stale SVGs (already 90 files for 48 cards). After the build, remove files whose keys were not used. — `site/build/content-plugin.ts:152`
-- [ ] Without Chromium, `npm run dev` fails for the whole site, not just SD. That is documented in the README, but the error could be softer: in dev, render a figure saying «схема не собрана, установите chromium» and fail only on build. — `site/build/content-plugin.ts:155`
-- [ ] Topic chips are rendered as `span.chip`, and `.chip` has `cursor: pointer` and a hover style, so they look clickable but do nothing. Add a modifier class `chip--static`. — `site/src/features/system-design/SdCardPage.tsx:105,110,112`
-- [ ] `formatMinutes(...).replace('~', '≈ ')` depends on the format of another function. Better to give `formatMinutes` an option, or write the text directly. — `site/src/features/system-design/SdPage.tsx:151`
-- [ ] `tocFor(card, opened)` builds a new array on every render, so `SectionToc` re-subscribes its IntersectionObserver each time (the timer re-renders the page every second). Use `useMemo`. `ProblemPage` has the same pattern. — `site/src/features/system-design/SdCardPage.tsx:143`
-- [ ] WeeksView scrolls to the current week on every mount of `/sd`, so the position is lost when you come back from a card. Scroll only on the first visit, or when there is no `history.state`. — `site/src/features/system-design/SdPage.tsx:44-45`
-- [ ] SD pages are not in Lighthouse CI: `lighthouserc.cjs` checks only base, `#/problems`, `#/problems/w01-01` and `#/patterns`. Add `#/sd` and a card with diagrams. — `site/lighthouserc.cjs:10`
+
+- [x] **m13. Повторная отрисовка всей левой панели на каждый символ.** `SolvePage.tsx:23`. `useDraftActions` подписан на `useProblemCode`, поэтому `SolveLayout` перерисовывается при каждой правке (запись `ProblemCode` новая), а вместе с ним `StatementPane` (условие через `Html`, вкладки) и `SplitPane`. Раньше перерисовывалась только правая панель. Это усугубляет m10. Сценарий: быстрый набор в длинной задаче, лишняя работа React на каждый символ. Лечится `memo` на `StatementPane` плюс стабильными колбэками или селектором только по `solutions` и `draft`.
+- [x] **m14. `aria-valuenow` и `aria-valuemax` разделителя не совпадают с реальностью.** `SplitPane.tsx:67-69`. Значения берутся из сохранённого `ratio` и статического `max`, а действующий предел `maxNow()` (`:47`) зависит от ширины окна. Сценарий: на широком экране сохранено 0,6, окно 1000 px, фактически панель стоит на 0,43, а скринридер читает 60 из 70. `ArrowLeft` восемь раз ничего не меняет на экране (0,58…0,50, всё ещё выше 0,43), `ArrowRight` при `ratio` выше `top` даже сдвигает значение назад к `top`. Нужно приводить `ratio` к `maxNow()` для показа и для шага, и отдавать его как `aria-valuemax`.
+- [x] **m15. Стрелки вкладок перехватывают Alt+←/→.** `StatementPane.tsx:33-39`. Нет проверки `e.altKey/ctrlKey/metaKey`. Сценарий: фокус на вкладке, Alt+← («назад» в браузере) вместо этого переключает вкладку и вызывает `preventDefault`.
+- [x] **m16. Фокус теряется после «Удалить» и «← Все решения».** `SolutionsTab.tsx:31,35`. Кнопка, на которой стоял фокус, размонтируется, фокус уходит на `body`; клавиатурный пользователь начинает путь по странице заново (а `e` на `body` закроет редактор). Нужно переносить фокус на заголовок списка или на выбранный ранее пункт.
+- [x] **m17. `aria-label` на `<pre>` без роли.** `CodeView.tsx:18`. У `pre` роль generic, имя на ней запрещено и не озвучивается. Нужен `role="region"` (или `group`) вместе с `aria-label` и `tabIndex`.
+- [x] **m18. Плашка «Список решений заполнен» появляется уже с `role="status"` и не озвучивается.** `EditorPane.tsx:71`. Это та же проблема, что M4 первого ревью: живая область, вставленная вместе с текстом, надёжно не читается. При этом `RunAnnouncer` объявляет «Принято», и слепой пользователь не узнает, что решение не сохранено. Сообщение стоит добавить в постоянную область `RunAnnouncer`. Плюс плашка остаётся после правки кода, пока не будет нового запуска или удаления решения.
+- [x] **m19. Принятый, но не сохранённый код при полном списке живёт только в черновике и легко затирается.** `useDraftActions.ts:36-44`. Текст подтверждения «Текущий черновик будет заменён этим решением» не говорит, что этот черновик принят и нигде больше не хранится (при полном списке). Сценарий: 20 решений, Submit принят, плашка пропущена, «Открыть в редакторе» другого решения, подтверждение, и принятый код остался только в «Вернуть» до первой правки. Поведение соответствует D6 (блокировка без вытеснения), но предупреждение стоит усилить, если `solutionOutcome === 'full'` и черновик равен принятому коду.
+- [x] **m20. `import('./editor/highlight')` без `catch`.** `CodeView.tsx:9`. При сбое загрузки чанка (офлайн, новый деплой) получаем необработанный отказ промиса; текст при этом виден без подсветки, то есть деградация нормальная, но шум в консоли и в мониторинге. Достаточно `.catch(() => {})`. Заодно `javascript()` в `highlight.ts:21` собирается заново на каждый вызов, парсер можно взять один раз.
+- [x] **m21. Документы и тесты расходятся с кодом.** `brainstorming-design.md` (D6) и `specs/architect-architecture.md` называют «Решения (n)» четвёртой вкладкой и порядок «Условие | Подсказки | Разбор | Решения (n)», в коде она пятая после «Follow-ups». Название теста `EditorPane.solutions.test.tsx:38` («fourth tab»). Кроме того `solutionPreview.ts:19` пропускает любую строку, начинающуюся с `*`, в том числе `*[Symbol.iterator]() {` (метод-генератор класса), и превью такого решения покажет следующую строку.
 
 ### Positive Notes
-- The SD scope is truly separate: `problems`/`planProblems` are unchanged, which is tested, and the ESLint zone `NOT_SD_IMPORTERS` was checked with a probe.
-- The build fails early and clearly: the card skeleton (H2/H3), duplicate ids across halves, plan cross-references, and a hint when Chromium is missing.
-- Diagrams cost nothing at runtime: SVGs are inlined, ids are made unique (`renameIds`), the width is pinned with `naturalWidth`, and the cache key covers mermaid version, config and source.
-- Code was reused instead of copied: `SolutionLock`, `OutcomeSegment` and `CardSection` moved to `ui/` with props for labels.
-- The old bug where `g s`/`g t` also triggered page shortcuts is fixed with a test.
-- CI now installs Chromium before tests, so the `build` project runs the same as it does locally.
 
-## Web Interface Guidelines (terse)
+- `useDraftActions` убрал дублирование между тулбаром и вкладкой «Решения», «Вернуть» работает для обоих путей одним механизмом.
+- `recoverRecord` восстанавливает по решениям: одно битое решение или лишнее сверх лимита не уничтожает запись, а старый `accepted` читается без миграции.
+- Тесты D6 проверены мутациями, а не только запуском: дедуп, лимит с удалением и повторным Submit, подтверждение при открытии, сброс, фокус и `close` с `flush`.
+- Подсветка read-only использует тот же парсер и те же группы тегов, что и редактор, без автодополнения; solve-чанк остаётся под бюджетом.
+- Сайдбар на solve-странице: простое локальное состояние и три теста на то, что сохранённая настройка не затрагивается.
+- SplitPane: пиксельный минимум и в стрелках, и в сетке (`min(560px, 75%)`), чтобы два минимума не давали переполнения.
 
-```
-site/build/diagrams.ts:146 - scrollable figure: no tabIndex/aria-label (keyboard can't scroll)
-site/build/diagrams.ts:146 - svg diagram: no role="img"/accessible name
-site/src/styles/app.css:687 - table display:block + overflow without focusable wrapper
-site/src/features/system-design/SdPage.tsx:110 - search input: no name/autocomplete="off" (label is present, OK)
-site/src/features/system-design/SdCardPage.tsx:105 - non-interactive chip has hover/pointer affordance
-site/src/features/system-design/SdPage.tsx:151 - "≈ " use non-breaking space before number
-```
+### Следующие шаги
 
-## Verdict
+Слияние возможно без правок. До или после слияния желательно m14 (честность `aria-value*`) и m13 (перерисовки), остальное по желанию. Если нужны тесты на m14 и m15, `/test-generator`.
 
-Approve with changes. The two visible Major issues (booklet styles, import preview) take minutes to fix. Diagram accessibility and `g`+key are worth fixing in the same batch. The Minor items are optional.
+### Исправления m13–m21
+
+- m13, повторная отрисовка левой панели: `a2eb866`. `useDraftActions` больше не подписан на запись и отдаёт стабильные колбэки, которые читают хранилище при вызове. `StatementPane` обёрнут в `memo` и подписан только на `useSolutions`, запись `EditorPane` читает сам. Тест считает рендеры `Html` при наборе.
+- m14, разделитель: `fa43da0`, `c69d648`. Действующий предел хранится в состоянии и обновляется через `ResizeObserver` (в jsdom его нет, есть защита). `aria-valuenow` и `aria-valuemax` показывают действующие значения, шаги стрелок идут от ограниченного значения.
+- m15, Alt/Ctrl/Meta со стрелками: `c8e9a5c`.
+- m16, фокус после «Удалить» и «← Все решения»: `551ed64`. Удаление переносит фокус на следующую строку, иначе на предыдущую, иначе на вкладку «Решения»; «← Все решения» возвращает фокус на открытую строку.
+- m17, роль у блока кода: `c770b49` (`role="region"` на `<pre>`).
+- m18, плашка «Список решений заполнен» и m19, предупреждение при открытии решения: `7cee375`. Объявление идёт через `RunAnnouncer`, плашка без `role`, скрывается после правки кода или удаления решения. Подтверждение получает фразу про принятый, но не сохранённый черновик.
+- m20, загрузка подсветки: `c770b49` (`.catch`, парсер `javascript()` создаётся один раз).
+- m21, тексты и превью: `8f9b443`. Вкладка «Решения» названа пятой в `brainstorming-design.md` и в имени теста; превью пропускает только комментарии (`*`, за которой пробел, `*/`, `//`, `/*`).
+

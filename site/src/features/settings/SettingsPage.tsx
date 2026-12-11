@@ -1,13 +1,14 @@
 import { useState, type ChangeEvent } from 'react';
 import { problems } from '../../content';
 import { sdById } from '../../content/sd';
+import { codeActions, useCodeState } from '../../progress/codeStore';
 import { exportProgress, parseImport, type ImportResult } from '../../progress/io';
 import { settingsStore, useSettings, type Theme } from '../../progress/settings';
 import { progressActions, useProgress } from '../../progress/store';
 import { formatStamp, plural } from '../../ui/format';
 import { downloadText } from '../../ui/hooks';
 
-// Import keeps progress of problems and of system design cards (TASK-005: one journal, ids never overlap).
+// Import keeps progress of problems and of system design cards (TASK-006: one journal, ids never overlap).
 const KNOWN_IDS = new Set([...problems.map((p) => p.id), ...sdById.keys()]);
 const THEMES: [Theme, string][] = [['system', 'как в системе'], ['light', 'светлая'], ['dark', 'тёмная']];
 const problemsWord = (n: number) => `${n} ${plural(n, 'задача', 'задачи', 'задач')}`;
@@ -16,6 +17,9 @@ const problemsWord = (n: number) => `${n} ${plural(n, 'задача', 'зада�
 export default function SettingsPage() {
   const progress = useProgress();
   const settings = useSettings();
+  const { code } = useCodeState();
+  const [includeCode, setIncludeCode] = useState(true);
+  const codeCount = Object.keys(code.problems).length;
   const [pending, setPending] = useState<Extract<ImportResult, { ok: true }> | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [confirmText, setConfirmText] = useState('');
@@ -73,11 +77,15 @@ export default function SettingsPage() {
       <section className="card" aria-labelledby="export-h">
         <h2 id="export-h" className="t-label card__title">Экспорт</h2>
         <p>Отметки по {problemsWord(count)}{sdCount > 0 && ` и ${sdCount} ${plural(sdCount, 'карточке', 'карточкам', 'карточкам')} system design`}, обновлено <span className="mono">{formatStamp(progress.updatedAt)}</span>.</p>
+        <label className="check">
+          <input type="checkbox" checked={includeCode} onChange={(e) => setIncludeCode(e.target.checked)} />
+          <span>Включить мой код и свои тесты ({problemsWord(codeCount)})</span>
+        </label>
         <button
           type="button"
           className="btn"
           onClick={() => {
-            const { filename, json } = exportProgress(progress);
+            const { filename, json } = exportProgress(progress, new Date(), includeCode ? code : null);
             downloadText(filename, json);
           }}
         >
@@ -98,6 +106,8 @@ export default function SettingsPage() {
             <p>
               В файле отметки по {problemsWord(pending.problems)}, обновлён {formatStamp(pending.updatedAt)}.
               {pending.dropped.length > 0 && ` Неизвестные задачи будут пропущены: ${pending.dropped.join(', ')}.`}
+              {pending.code && ` Весь сохранённый код (черновики, принятые решения, свои тесты) будет заменён кодом из файла (${problemsWord(pending.codeProblems ?? 0)}); по остальным задачам он пропадёт. Код из файла не запускается сам: он откроется в редакторе, запускаете его вы.`}
+              {pending.codeInvalid && ' Код в файле не прошёл проверку и будет пропущен.'}
               {' '}Текущие отметки будут заменены.
             </p>
             <div className="confirm__actions">
@@ -106,6 +116,7 @@ export default function SettingsPage() {
                 className="btn btn--primary"
                 onClick={() => {
                   progressActions.replace(pending.progress);
+                  if (pending.code) codeActions.replace(pending.code);
                   setPending(null);
                   setMessage('Прогресс загружен.');
                 }}

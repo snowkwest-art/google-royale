@@ -14,7 +14,7 @@ const PATHS = {
   check: <path d="M5 12.5l4.5 4.5L19 7.5" />,
   close: <path d="M6 6l12 12M18 6L6 18" />,
   lock: <><rect x="5" y="11" width="14" height="9" rx="1.5" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></>,
-  // Three blocks and an arrow: a system diagram (TASK-005).
+  // Three blocks and an arrow: a system diagram (TASK-006).
   sd: <><rect x="3" y="4" width="7" height="5" rx="1" /><rect x="3" y="15" width="7" height="5" rx="1" /><rect x="14" y="9.5" width="7" height="5" rx="1" /><path d="M10 6.5h2v11h-2M12 12h2" /></>,
   keyboard: <><rect x="3" y="6" width="18" height="12" rx="2" /><path d="M7 10h.01M11 10h.01M15 10h.01M7 14h10" /></>,
 } as const;

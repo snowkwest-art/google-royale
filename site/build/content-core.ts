@@ -95,7 +95,7 @@ function rehypeCollectHeadings() {
 const noop = () => undefined;
 
 /**
- * Sanitize first (safety net, ADR-008), then the trusted transforms: diagrams (SVG drawn at build, ADR-010),
+ * Sanitize first (safety net, ADR-008), then the trusted transforms: diagrams (SVG drawn at build, ADR-013),
  * slugs, highlighting, links. `allowDangerousHtml` only lets out the raw SVG nodes rehypeDiagrams adds:
  * remark-rehype drops raw HTML from markdown before it gets here.
  */
@@ -194,20 +194,24 @@ export const isLadderCard = (fm: CardFrontmatter | undefined): fm is LadderFront
   fm !== undefined && 'level' in fm;
 
 /** Flat list of all plan, pool and ladder problems, in roadmap order. */
-export function buildIndex(roadmap: SiteRoadmap, cards: Map<string, CardFrontmatter>): ProblemIndexItem[] {
+export function buildIndex(
+  roadmap: SiteRoadmap,
+  cards: Map<string, CardFrontmatter>,
+  withTests: ReadonlySet<string> = new Set(),
+): ProblemIndexItem[] {
   const plan = roadmap.weeks.flatMap((w) =>
     w.problems.map((p): ProblemIndexItem => ({
       id: p.id, kind: 'plan', title: cards.get(p.id)?.title ?? null, source: p.source,
       week: w.id, phase: w.phase, date: p.date, order: p.order, format: p.format,
       timer_minutes: p.timer_minutes, patterns: p.patterns, grind75: p.grind75,
-      poolLevel: null, level: null, hasCard: cards.has(p.id), ...(p.note ? { note: p.note } : {}),
+      poolLevel: null, level: null, hasCard: cards.has(p.id), hasTests: withTests.has(p.id), ...(p.note ? { note: p.note } : {}),
     })),
   );
   const pool = roadmap.pool.levels.flatMap((l) =>
     l.problems.map((p): ProblemIndexItem => ({
       id: p.id, kind: 'pool', title: cards.get(p.id)?.title ?? null, source: p.source,
       week: null, phase: null, date: null, order: null, format: null, timer_minutes: null,
-      patterns: p.patterns, grind75: p.grind75, poolLevel: l.level, level: null, hasCard: cards.has(p.id),
+      patterns: p.patterns, grind75: p.grind75, poolLevel: l.level, level: null, hasCard: cards.has(p.id), hasTests: withTests.has(p.id),
     })),
   );
   const ladder = roadmap.ladders.flatMap((lad) =>
@@ -218,7 +222,7 @@ export function buildIndex(roadmap: SiteRoadmap, cards: Map<string, CardFrontmat
           id: p.id, kind: 'ladder', title: card?.title ?? null, source: p.source,
           week: null, phase: null, date: null, order: i + 1, format: null,
           timer_minutes: isLadderCard(card) ? card.timer_minutes : null,
-          patterns: [lad.pattern], grind75: false, poolLevel: null, level: lv.level, hasCard: card !== undefined,
+          patterns: [lad.pattern], grind75: false, poolLevel: null, level: lv.level, hasCard: card !== undefined, hasTests: withTests.has(p.id),
         };
       }),
     ),
@@ -253,7 +257,7 @@ export function crossCheck(fm: CardFrontmatter, index: ProblemIndexItem[]): stri
   return errors;
 }
 
-// ---------- system design (TASK-005): a separate scope with its own index ----------
+// ---------- system design (TASK-006): a separate scope with its own index ----------
 
 /** w00-d1 … w14-d9: mandatory, in a plan week; ex-01 …: extra, in the «Дополнительно» pool. */
 export const SD_ID = /^(w(0\d|1[0-4])-d\d+|ex-\d{2})$/;

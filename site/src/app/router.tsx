@@ -29,6 +29,7 @@ export const routes: RouteObject[] = [
           { path: 'weeks/:weekId', lazy: page(() => import('../features/week/WeekPage')) },
           { path: 'problems', lazy: page(() => import('../features/problems/ProblemsPage')) },
           { path: 'problems/:id', lazy: page(() => import('../features/problem/ProblemPage')) },
+          { path: 'problems/:id/solve', handle: { layout: 'full' }, lazy: page(() => import('../features/problem/solve/SolvePage')) },
           { path: 'patterns', lazy: page(() => import('../features/patterns/PatternsPage')) },
           { path: 'patterns/:id', lazy: page(() => import('../features/patterns/PatternPage')) },
           { path: 'sd', lazy: page(() => import('../features/system-design/SdPage')) },

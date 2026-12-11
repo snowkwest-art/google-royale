@@ -1,4 +1,4 @@
-// System design (TASK-005): its own index and card chunks. Imported only by features/system-design and
+// System design (TASK-006): its own index and card chunks. Imported only by features/system-design and
 // features/settings (ESLint zone), so the SD index never reaches the initial bundle.
 import { use } from 'react';
 import sd from 'virtual:sd-index';
@@ -32,7 +32,7 @@ const sdLoaders = new Map(
   }),
 );
 
-/** The compiled card (diagrams already SVG, ADR-010). Suspends while its chunk loads. */
+/** The compiled card (diagrams already SVG, ADR-013). Suspends while its chunk loads. */
 export function useSdCard(id: string): SdCard | null {
   const load = sdLoaders.get(id);
   return load ? use(cached(`sd:${id}`, load)) : null;
