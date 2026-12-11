@@ -2,7 +2,7 @@
 // Self-tests for content/lib and tools/testgen + runner compare modes.
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
-import { pathToFileURL } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import path from 'node:path';
 import { MinHeap } from '../content/lib/heap.js';
 import { ListNode, TreeNode } from '../content/lib/structures.js';
@@ -167,8 +167,8 @@ test('runCase and evaluateCase work one case at a time', () => {
 // Reports of the reference solution and of a stub that always answers null, for every card with tests.json,
 // recorded before the refactor. `ms` is dropped; error texts are cut at the first colon so that the
 // wording of engine errors cannot make the file machine-dependent. Regenerate: UPDATE_GOLDEN=1 node test-lib.mjs
-const GOLDEN = path.join(path.dirname(new URL(import.meta.url).pathname), 'fixtures', 'runner-golden.json');
-const CONTENT = path.join(path.dirname(new URL(import.meta.url).pathname), '..', 'content');
+const GOLDEN = path.join(path.dirname(fileURLToPath(import.meta.url)), 'fixtures', 'runner-golden.json');
+const CONTENT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'content');
 
 const trimReport = (report) => ({
   passed: report.passed,
@@ -195,6 +195,18 @@ async function goldenReports() {
 if (process.env.UPDATE_GOLDEN) {
   writeFileSync(GOLDEN, `${JSON.stringify(await goldenReports(), null, 1)}\n`);
   console.log('golden reports written');
+} else if (process.env.ADD_GOLDEN) {
+  // Cards added after the recording: append their reports, never touch the recorded ones.
+  const expected = JSON.parse(readFileSync(GOLDEN, 'utf8'));
+  const actual = JSON.parse(JSON.stringify(await goldenReports()));
+  const added = Object.keys(actual).filter((k) => !(k in expected));
+  for (const k of added) expected[k] = actual[k];
+  const gone = Object.keys(expected).filter((k) => !(k in actual));
+  if (gone.length) throw new Error(`golden has cards that no longer exist: ${gone.join(', ')}`);
+  // Card order as goldenReports walks them (problems, then ladder), like a full regeneration.
+  const ordered = Object.fromEntries(Object.keys(actual).map((k) => [k, expected[k]]));
+  writeFileSync(GOLDEN, `${JSON.stringify(ordered, null, 1)}\n`);
+  console.log(`golden: added ${added.length} cards (${added.join(', ')})`);
 } else {
   // Through JSON, like the file: `error: undefined` must equal an absent key.
   const actual = JSON.parse(JSON.stringify(await goldenReports()));

@@ -2789,6 +2789,1027 @@
    ]
   }
  },
+ "w05-01-repeat-within-reach": {
+  "solution": {
+   "passed": 13,
+   "total": 13,
+   "cases": [
+    {
+     "name": "example-close-repeat",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "example-too-far",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "example-adjacent",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "k-zero",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "single",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "k-larger-than-array",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "no-repeats",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "old-repeat-then-close",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "negatives-and-extremes",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "exactly-k-apart",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "k-plus-one-apart",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "perf-distinct-1e5",
+     "perf": true,
+     "ok": true
+    },
+    {
+     "name": "perf-repeat-every-k-plus-one",
+     "perf": true,
+     "ok": true
+    }
+   ]
+  },
+  "stub": {
+   "passed": 0,
+   "total": 13,
+   "cases": [
+    {
+     "name": "example-close-repeat",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": true,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "example-too-far",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": false,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "example-adjacent",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": true,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "k-zero",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": false,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "single",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": false,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "k-larger-than-array",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": true,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "no-repeats",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": false,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "old-repeat-then-close",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": true,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "negatives-and-extremes",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": true,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "exactly-k-apart",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": true,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "k-plus-one-apart",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": false,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "perf-distinct-1e5",
+     "perf": true,
+     "ok": false,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "perf-repeat-every-k-plus-one",
+     "perf": true,
+     "ok": false,
+     "error": "Wrong answer"
+    }
+   ]
+  }
+ },
+ "w05-02-longest-unique-run": {
+  "solution": {
+   "passed": 12,
+   "total": 12,
+   "cases": [
+    {
+     "name": "example-repeat-inside",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "example-all-same",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "example-not-prefix",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "empty",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "single",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "all-unique",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "old-repeat-left-of-window",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "spaces-and-digits",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "repeat-at-end",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "case-sensitive",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "perf-alphabet-cycle-5e4",
+     "perf": true,
+     "ok": true
+    },
+    {
+     "name": "perf-random-5e4",
+     "perf": true,
+     "ok": true
+    }
+   ]
+  },
+  "stub": {
+   "passed": 0,
+   "total": 12,
+   "cases": [
+    {
+     "name": "example-repeat-inside",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 3,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "example-all-same",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 1,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "example-not-prefix",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 3,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "empty",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 0,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "single",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 1,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "all-unique",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 6,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "old-repeat-left-of-window",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 2,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "spaces-and-digits",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 4,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "repeat-at-end",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 3,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "case-sensitive",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 4,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "perf-alphabet-cycle-5e4",
+     "perf": true,
+     "ok": false,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "perf-random-5e4",
+     "perf": true,
+     "ok": false,
+     "error": "Wrong answer"
+    }
+   ]
+  }
+ },
+ "w05-03-merge-meeting-blocks": {
+  "solution": {
+   "passed": 13,
+   "total": 13,
+   "cases": [
+    {
+     "name": "example-two-merge",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "example-touching",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "example-unsorted",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "single",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "nested",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "chain",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "duplicates",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "points",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "string-sort-trap",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "contained-at-end",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "perf-same-block-1e5",
+     "perf": true,
+     "ok": true
+    },
+    {
+     "name": "perf-disjoint-shuffled-1e5",
+     "perf": true,
+     "ok": true
+    },
+    {
+     "name": "perf-two-groups-1e5",
+     "perf": true,
+     "ok": true
+    }
+   ]
+  },
+  "stub": {
+   "passed": 0,
+   "total": 13,
+   "cases": [
+    {
+     "name": "example-two-merge",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": [
+      [
+       1,
+       6
+      ],
+      [
+       8,
+       10
+      ],
+      [
+       15,
+       18
+      ]
+     ],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "example-touching",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": [
+      [
+       1,
+       5
+      ]
+     ],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "example-unsorted",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": [
+      [
+       1,
+       2
+      ],
+      [
+       3,
+       5
+      ],
+      [
+       9,
+       12
+      ]
+     ],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "single",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": [
+      [
+       0,
+       0
+      ]
+     ],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "nested",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": [
+      [
+       1,
+       10
+      ]
+     ],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "chain",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": [
+      [
+       1,
+       6
+      ]
+     ],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "duplicates",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": [
+      [
+       2,
+       4
+      ]
+     ],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "points",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": [
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       3,
+       3
+      ]
+     ],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "string-sort-trap",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": [
+      [
+       2,
+       3
+      ],
+      [
+       9,
+       9
+      ],
+      [
+       10,
+       11
+      ]
+     ],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "contained-at-end",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       4
+      ]
+     ],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "perf-same-block-1e5",
+     "perf": true,
+     "ok": false,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "perf-disjoint-shuffled-1e5",
+     "perf": true,
+     "ok": false,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "perf-two-groups-1e5",
+     "perf": true,
+     "ok": false,
+     "error": "Wrong answer"
+    }
+   ]
+  }
+ },
+ "w05-04-book-into-the-calendar": {
+  "solution": {
+   "passed": 12,
+   "total": 12,
+   "cases": [
+    {
+     "name": "example-merge-one",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "example-merge-many",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "example-empty-calendar",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "before-all",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "after-all",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "gap-between",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "touch-left",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "touch-right",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "covers-everything",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "inside-one",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "perf-merge-middle-1e5",
+     "perf": true,
+     "ok": true
+    },
+    {
+     "name": "perf-append-1e5",
+     "perf": true,
+     "ok": true
+    }
+   ]
+  },
+  "stub": {
+   "passed": 0,
+   "total": 12,
+   "cases": [
+    {
+     "name": "example-merge-one",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": [
+      [
+       1,
+       5
+      ],
+      [
+       6,
+       9
+      ]
+     ],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "example-merge-many",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": [
+      [
+       1,
+       2
+      ],
+      [
+       3,
+       10
+      ],
+      [
+       12,
+       16
+      ]
+     ],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "example-empty-calendar",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": [
+      [
+       5,
+       7
+      ]
+     ],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "before-all",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": [
+      [
+       0,
+       1
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       6,
+       8
+      ]
+     ],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "after-all",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": [
+      [
+       3,
+       4
+      ],
+      [
+       6,
+       8
+      ],
+      [
+       10,
+       12
+      ]
+     ],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "gap-between",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": [
+      [
+       1,
+       2
+      ],
+      [
+       4,
+       5
+      ],
+      [
+       8,
+       9
+      ]
+     ],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "touch-left",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": [
+      [
+       1,
+       4
+      ],
+      [
+       7,
+       9
+      ]
+     ],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "touch-right",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": [
+      [
+       1,
+       3
+      ],
+      [
+       5,
+       9
+      ]
+     ],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "covers-everything",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": [
+      [
+       0,
+       100
+      ]
+     ],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "inside-one",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": [
+      [
+       1,
+       10
+      ]
+     ],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "perf-merge-middle-1e5",
+     "perf": true,
+     "ok": false,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "perf-append-1e5",
+     "perf": true,
+     "ok": false,
+     "error": "Wrong answer"
+    }
+   ]
+  }
+ },
+ "w05-05-widest-water-tank": {
+  "solution": {
+   "passed": 11,
+   "total": 11,
+   "cases": [
+    {
+     "name": "example-classic",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "example-two",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "zeros",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "one-zero-wall",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "increasing",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "decreasing",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "equal-walls",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "tall-middle",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "wide-low-vs-narrow-high",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "perf-random-1e5",
+     "perf": true,
+     "ok": true
+    },
+    {
+     "name": "perf-flat-1e5",
+     "perf": true,
+     "ok": true
+    }
+   ]
+  },
+  "stub": {
+   "passed": 0,
+   "total": 11,
+   "cases": [
+    {
+     "name": "example-classic",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 49,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "example-two",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 1,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "zeros",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 0,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "one-zero-wall",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 0,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "increasing",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 6,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "decreasing",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 6,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "equal-walls",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 12,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "tall-middle",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 100,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "wide-low-vs-narrow-high",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 36,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "perf-random-1e5",
+     "perf": true,
+     "ok": false,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "perf-flat-1e5",
+     "perf": true,
+     "ok": false,
+     "error": "Wrong answer"
+    }
+   ]
+  }
+ },
  "big-o-l0-1-min-max-sum": {
   "solution": {
    "passed": 7,
