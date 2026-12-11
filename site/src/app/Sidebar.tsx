@@ -42,9 +42,9 @@ function contextWeek(pathname: string): string | null {
  * FR-006 + TASK-002 (A-01): mini route and day line, four sections, this week by day,
  * all weeks one line each, progress and settings at the bottom.
  */
-export function Sidebar({ onHelp }: { onHelp: () => void }) {
+export function Sidebar({ onHelp, collapsed, onToggle }: { onHelp: () => void; collapsed: boolean; onToggle: () => void }) {
   const progress = useProgress();
-  const { sidebarCollapsed: collapsed, weeksOpen } = useSettings();
+  const { weeksOpen } = useSettings();
   const { pathname } = useLocation();
   const today = useToday();
   const status = (id: string) => statusOf(progress, id);
@@ -68,7 +68,7 @@ export function Sidebar({ onHelp }: { onHelp: () => void }) {
             className="icon-btn"
             aria-label={collapsed ? 'Развернуть панель' : 'Свернуть панель'}
             aria-expanded={!collapsed}
-            onClick={() => settingsStore.set({ sidebarCollapsed: !collapsed })}
+            onClick={onToggle}
           >
             <Icon name={collapsed ? 'expand' : 'collapse'} />
           </button>

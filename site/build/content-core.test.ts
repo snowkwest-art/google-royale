@@ -171,8 +171,13 @@ describe('buildIndex and crossCheck', () => {
 
   it('takes the title from the card and marks hasCard', () => {
     const item = index.find((p) => p.id === 'w01-01')!;
-    expect(item).toMatchObject({ title: 'Pair With Target Sum', hasCard: true, week: 'W1', phase: 1, format: 'solo' });
+    expect(item).toMatchObject({ title: 'Pair With Target Sum', hasCard: true, hasTests: false, week: 'W1', phase: 1, format: 'solo' });
     expect(index.find((p) => p.id === 'w05-01')).toMatchObject({ title: null, hasCard: false });
+  });
+
+  it('sets hasTests from the ids passed in', () => {
+    const withTests = buildIndex(roadmap, new Map<string, CardFrontmatter>([[card.frontmatter.id, card.frontmatter]]), new Set(['w01-01']));
+    expect(withTests.find((p) => p.id === 'w01-01')?.hasTests).toBe(true);
   });
 
   it('accepts a matching card and reports a wrong date', () => {

@@ -182,20 +182,24 @@ export const isLadderCard = (fm: CardFrontmatter | undefined): fm is LadderFront
   fm !== undefined && 'level' in fm;
 
 /** Flat list of all plan, pool and ladder problems, in roadmap order. */
-export function buildIndex(roadmap: SiteRoadmap, cards: Map<string, CardFrontmatter>): ProblemIndexItem[] {
+export function buildIndex(
+  roadmap: SiteRoadmap,
+  cards: Map<string, CardFrontmatter>,
+  withTests: ReadonlySet<string> = new Set(),
+): ProblemIndexItem[] {
   const plan = roadmap.weeks.flatMap((w) =>
     w.problems.map((p): ProblemIndexItem => ({
       id: p.id, kind: 'plan', title: cards.get(p.id)?.title ?? null, source: p.source,
       week: w.id, phase: w.phase, date: p.date, order: p.order, format: p.format,
       timer_minutes: p.timer_minutes, patterns: p.patterns, grind75: p.grind75,
-      poolLevel: null, level: null, hasCard: cards.has(p.id), ...(p.note ? { note: p.note } : {}),
+      poolLevel: null, level: null, hasCard: cards.has(p.id), hasTests: withTests.has(p.id), ...(p.note ? { note: p.note } : {}),
     })),
   );
   const pool = roadmap.pool.levels.flatMap((l) =>
     l.problems.map((p): ProblemIndexItem => ({
       id: p.id, kind: 'pool', title: cards.get(p.id)?.title ?? null, source: p.source,
       week: null, phase: null, date: null, order: null, format: null, timer_minutes: null,
-      patterns: p.patterns, grind75: p.grind75, poolLevel: l.level, level: null, hasCard: cards.has(p.id),
+      patterns: p.patterns, grind75: p.grind75, poolLevel: l.level, level: null, hasCard: cards.has(p.id), hasTests: withTests.has(p.id),
     })),
   );
   const ladder = roadmap.ladders.flatMap((lad) =>
@@ -206,7 +210,7 @@ export function buildIndex(roadmap: SiteRoadmap, cards: Map<string, CardFrontmat
           id: p.id, kind: 'ladder', title: card?.title ?? null, source: p.source,
           week: null, phase: null, date: null, order: i + 1, format: null,
           timer_minutes: isLadderCard(card) ? card.timer_minutes : null,
-          patterns: [lad.pattern], grind75: false, poolLevel: null, level: lv.level, hasCard: card !== undefined,
+          patterns: [lad.pattern], grind75: false, poolLevel: null, level: lv.level, hasCard: card !== undefined, hasTests: withTests.has(p.id),
         };
       }),
     ),

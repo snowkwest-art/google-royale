@@ -5,6 +5,7 @@
 //   import { runTests } from './runner.js';
 //   const report = runTests(userModule, testsJson, { only: 'all' | 'examples' | 'perf' });
 //   // -> { passed, total, cases: [{ name, ok, ms, perf, error?, got?, expected? }] }
+//   const entry = runCase(userModule, testsJson, testsJson.cases[0]);  // one case at a time (the site watches each one)
 
 import { resolve } from './testgen.js';
 import {
@@ -117,7 +118,7 @@ function matches(got, testCase, mode) {
 
 // ---------- running ----------
 
-function selectCases(cases, only) {
+export function selectCases(cases, only) {
   if (only === 'perf') return cases.filter((c) => c.perf);
   if (only === 'examples') return cases.filter((c) => c.example);
   return cases;
@@ -154,32 +155,41 @@ function runClassCase(mod, tests, testCase) {
   return { got: out, ms: now() - t0 };
 }
 
+/** Run one case and return the encoded answer { got, ms }, without comparing. Throws on a runtime error. */
+export function evaluateCase(mod, tests, testCase) {
+  return tests.class ? runClassCase(mod, tests, testCase) : runFunctionCase(mod, tests, testCase);
+}
+
+/** Run one case against `expected` / `expectedAnyOf`. Never throws: an exception becomes entry.error. */
+export function runCase(mod, tests, testCase) {
+  const mode = testCase.compare ?? tests.compare ?? 'exact';
+  const entry = { name: testCase.name, perf: Boolean(testCase.perf), ok: false, ms: 0 };
+  try {
+    const { got, ms } = evaluateCase(mod, tests, testCase);
+    entry.ms = Math.round(ms * 100) / 100;
+    const limit = testCase.timeLimitMs;
+    if (!matches(got, testCase, mode)) {
+      entry.error = 'Wrong answer';
+      if (!testCase.perf) {
+        entry.got = got;
+        entry.expected = testCase.expectedAnyOf ?? testCase.expected;
+      }
+    } else if (limit && ms > limit) {
+      entry.error = `Time limit exceeded: ${entry.ms} ms > ${limit} ms`;
+    } else {
+      entry.ok = true;
+    }
+  } catch (err) {
+    entry.error = `${err?.name ?? 'Error'}: ${err?.message ?? err}`;
+  }
+  return entry;
+}
+
 export function runTests(mod, tests, { only = 'all' } = {}) {
   const cases = selectCases(tests.cases, only);
   const report = { passed: 0, total: cases.length, cases: [] };
   for (const testCase of cases) {
-    const mode = testCase.compare ?? tests.compare ?? 'exact';
-    const entry = { name: testCase.name, perf: Boolean(testCase.perf), ok: false, ms: 0 };
-    try {
-      const { got, ms } = tests.class
-        ? runClassCase(mod, tests, testCase)
-        : runFunctionCase(mod, tests, testCase);
-      entry.ms = Math.round(ms * 100) / 100;
-      const limit = testCase.timeLimitMs;
-      if (!matches(got, testCase, mode)) {
-        entry.error = 'Wrong answer';
-        if (!testCase.perf) {
-          entry.got = got;
-          entry.expected = testCase.expectedAnyOf ?? testCase.expected;
-        }
-      } else if (limit && ms > limit) {
-        entry.error = `Time limit exceeded: ${entry.ms} ms > ${limit} ms`;
-      } else {
-        entry.ok = true;
-      }
-    } catch (err) {
-      entry.error = `${err?.name ?? 'Error'}: ${err?.message ?? err}`;
-    }
+    const entry = runCase(mod, tests, testCase);
     if (entry.ok) report.passed++;
     report.cases.push(entry);
   }

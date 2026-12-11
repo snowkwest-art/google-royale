@@ -1,12 +1,12 @@
 import { useState, type ReactNode } from 'react';
-import { useNavigate, useParams } from 'react-router';
-import { ladderLevelTitle, patternTitle, phaseTitle, problemById, problems } from '../../content';
+import { Link, useNavigate, useParams } from 'react-router';
+import { ladderLevelTitle, patternTitle, problemById, problems } from '../../content';
 import { useProblemCard } from '../../content/hooks';
 import type { ProblemCard, ProblemIndexItem } from '../../content/types';
 import { neighbours } from '../../domain/selectors';
 import type { Reveal } from '../../progress/schema';
 import { progressActions, useProblemProgress } from '../../progress/store';
-import { DifficultyBadge, FormatBadge, PatternChip, SourceLink } from '../../ui/Badges';
+import { DifficultyBadge, FormatBadge, Kbd, PatternChip, SourceLink } from '../../ui/Badges';
 import { CodeBlock } from '../../ui/CodeBlock';
 import { dayKey } from '../../domain/calendar';
 import { formatShort } from '../../ui/format';
@@ -14,11 +14,12 @@ import { useHotkey } from '../../ui/hooks';
 import { Html } from '../../ui/Html';
 import { Icon } from '../../ui/Icon';
 import { DAY_LABEL, FORMAT_LABEL } from '../../ui/labels';
-import { ContextBar, NotFound, type Crumb, type NavTarget } from '../../ui/Nav';
+import { ContextBar, NotFound } from '../../ui/Nav';
 import { SectionToc, type TocItem } from '../../ui/SectionToc';
 import { Timer } from '../../ui/Timer';
 import { OutcomePanel } from './OutcomePanel';
-import { FollowUps, HintsStepper, SolutionSpoiler } from './Reveal';
+import { crumbsFor, target } from './crumbs';
+import { FollowUps, HintsStepper, SolutionContent, SolutionSpoiler } from './Reveal';
 
 /** Table of contents: a ladder step or a problem.md-only card has no starter, follow-ups or checklist. */
 function tocFor(card: ProblemCard): TocItem[] {
@@ -76,13 +77,7 @@ function CardBody({ card, id, reveal, asking, onCancelAsk }: {
           asking={asking}
           onCancel={onCancelAsk}
         >
-          <Html html={card.html.solution} />
-          <h3>Почему работает</h3>
-          <Html html={card.html.whyItWorks} />
-          <h3>Сложность</h3>
-          <Html html={card.html.complexity} />
-          <h3>Частые ошибки</h3>
-          <Html html={card.html.commonMistakes} />
+          <SolutionContent card={card} />
         </SolutionSpoiler>
       </Section>
       {card.followUps.length > 0 && (
@@ -94,34 +89,6 @@ function CardBody({ card, id, reveal, asking, onCancelAsk }: {
     </>
   );
 }
-
-function crumbsFor(item: ProblemIndexItem): Crumb[] {
-  if (item.kind === 'ladder') {
-    const pattern = item.patterns[0];
-    return [
-      { label: 'Паттерны', to: '/patterns' },
-      { label: patternTitle(pattern), to: `/patterns/${pattern}` },
-      { label: item.id, mono: true },
-    ];
-  }
-  if (item.kind === 'pool') {
-    return [{ label: 'Задачи', to: '/problems' }, { label: `Пул ${item.poolLevel}`, to: `/problems?scope=pool-${item.poolLevel}` }, { label: item.id, mono: true }];
-  }
-  return [
-    { label: `Фаза ${item.phase} · ${phaseTitle(item.phase ?? 0)}`, to: '/roadmap' },
-    { label: item.week ?? '', to: `/weeks/${item.week}` },
-    { label: item.id, mono: true },
-  ];
-}
-
-const target = (p: ProblemIndexItem | null, hotkey: string, from: ProblemIndexItem): NavTarget | null =>
-  p && {
-    to: `/problems/${p.id}`,
-    id: p.id,
-    title: p.title ?? p.source.title,
-    hotkey,
-    crossing: p.week && from.week && p.week !== from.week ? p.week : undefined,
-  };
 
 /** «Пн 04.01 · W1 · соло» for a plan problem, «Пул 2» or «Ступени · Лёгкие» otherwise (E-01). */
 function eyebrowOf(item: ProblemIndexItem): string {
@@ -141,6 +108,7 @@ function ProblemView({ item }: { item: ProblemIndexItem }) {
 
   useHotkey('j', () => next && navigate(`/problems/${next.id}`));
   useHotkey('k', () => prev && navigate(`/problems/${prev.id}`));
+  useHotkey('e', () => navigate(`/problems/${item.id}/solve`), item.hasTests);
   useHotkey('h', () => progressActions.openNextHint(item.id), card !== null);
   const [asking, setAsking] = useState(false);
   useHotkey('s', () => {
@@ -186,6 +154,13 @@ function ProblemView({ item }: { item: ProblemIndexItem }) {
           )}
         </article>
         <aside className="rail" aria-label="Сессия">
+          {item.hasTests && (
+            <section className="rail__block" aria-labelledby="solve-title">
+              <h2 id="solve-title" className="t-label">Решать здесь</h2>
+              <p className="t-small meta">Редактор, Run и Submit на тестах карточки <Kbd>e</Kbd></p>
+              <Link className="btn btn--primary" to={`/problems/${item.id}/solve`}>Решать здесь</Link>
+            </section>
+          )}
           {item.timer_minutes && (
             <section className="rail__block" aria-labelledby="timer-title">
               <h2 id="timer-title" className="t-label">Таймер</h2>

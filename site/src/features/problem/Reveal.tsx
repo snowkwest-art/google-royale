@@ -70,6 +70,21 @@ export function SolutionSpoiler({ opened, onOpen, asking = false, onCancel, chil
   return <div className="solution">{children}</div>;
 }
 
+/** The opened solution: approach, why it works, complexity, common mistakes. */
+export function SolutionContent({ card }: { card: ProblemCard }) {
+  return (
+    <>
+      <Html html={card.html.solution} />
+      <h3>Почему работает</h3>
+      <Html html={card.html.whyItWorks} />
+      <h3>Сложность</h3>
+      <Html html={card.html.complexity} />
+      <h3>Частые ошибки</h3>
+      <Html html={card.html.commonMistakes} />
+    </>
+  );
+}
+
 export function FollowUps({ items }: { items: ProblemCard['followUps'] }) {
   return (
     <div className="followups">

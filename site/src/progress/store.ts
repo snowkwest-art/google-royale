@@ -1,4 +1,4 @@
-// The only module that touches localStorage (ADR-004). Own store: getState/subscribe + useSyncExternalStore.
+// Progress store (ADR-004): getState/subscribe + useSyncExternalStore. Storage access goes through storage.ts (ADR-012).
 import { useSyncExternalStore } from 'react';
 import type { Format } from '../content/types';
 import { todayISO } from '../domain/calendar';
@@ -6,17 +6,14 @@ import type { Outcome, Status } from '../domain/types';
 import * as actions from './actions';
 import { migrate } from './io';
 import { emptyProgress, statusOf, type ProblemProgress, type ProgressV1 } from './schema';
+import {
+  browserStorage, onStorageKey, readCorrupt, readRaw, setAsideCorrupt, tryWrite,
+  type Health, type KeyValueStorage,
+} from './storage';
+
+export type { Health, KeyValueStorage } from './storage';
 
 export const STORAGE_KEY = 'gprep.progress';
-
-export interface KeyValueStorage {
-  getItem(key: string): string | null;
-  setItem(key: string, value: string): void;
-  removeItem(key: string): void;
-}
-
-/** ok; memory = nothing is saved (storage unavailable or full); recovered = stored data was broken and set aside. */
-export type Health = 'ok' | 'memory' | 'recovered';
 
 export interface StoreState { progress: ProgressV1; health: Health; corruptKey: string | null }
 
@@ -26,30 +23,18 @@ export function createProgressStore(storage: KeyValueStorage | null, now: () => 
   function load(): StoreState {
     const fresh = (health: Health, corruptKey: string | null = null): StoreState =>
       ({ progress: emptyProgress(now()), health, corruptKey });
-    if (!storage) return fresh('memory');
-    let raw: string | null;
-    try {
-      raw = storage.getItem(STORAGE_KEY);
-    } catch {
-      return fresh('memory');
-    }
-    if (raw === null) return fresh('ok');
+    const read = readRaw(storage, STORAGE_KEY);
+    if (read.kind === 'unavailable') return fresh('memory');
+    if (read.kind === 'missing') return fresh('ok');
     let parsed: unknown = null;
     try {
-      parsed = JSON.parse(raw);
+      parsed = JSON.parse(read.raw);
     } catch {
       // broken JSON: handled below like any invalid data
     }
     const progress = migrate(parsed);
     if (progress) return { progress, health: 'ok', corruptKey: null };
-    // Keep the raw data so the user can download it, then start clean (NFR-006).
-    const corruptKey = `${STORAGE_KEY}.corrupt-${now().getTime()}`;
-    try {
-      storage.setItem(corruptKey, raw);
-    } catch {
-      // nothing more we can do
-    }
-    return fresh('recovered', corruptKey);
+    return fresh('recovered', setAsideCorrupt(storage, STORAGE_KEY, read.raw, now()));
   }
 
   let state = load();
@@ -59,10 +44,9 @@ export function createProgressStore(storage: KeyValueStorage | null, now: () => 
   function commit(progress: ProgressV1) {
     let health = state.health;
     if (storage) {
-      try {
-        storage.setItem(STORAGE_KEY, JSON.stringify(progress));
+      if (tryWrite(storage, STORAGE_KEY, JSON.stringify(progress))) {
         if (health === 'memory') health = 'ok'; // the quota freed up: everything in memory is saved now
-      } catch {
+      } else {
         health = 'memory';
       }
     }
@@ -98,32 +82,16 @@ export function createProgressStore(storage: KeyValueStorage | null, now: () => 
       emit();
     },
     corruptRaw(): string | null {
-      return state.corruptKey && storage ? storage.getItem(state.corruptKey) : null;
+      return state.corruptKey ? readCorrupt(storage, state.corruptKey) : null;
     },
   };
 }
 
 export type ProgressStore = ReturnType<typeof createProgressStore>;
 
-/** localStorage if it works (it may throw in private mode or when disabled), otherwise null. */
-export function browserStorage(): KeyValueStorage | null {
-  try {
-    const s = window.localStorage;
-    s.setItem('__gprep_probe__', '1');
-    s.removeItem('__gprep_probe__');
-    return s;
-  } catch {
-    return null;
-  }
-}
-
 export const progressStore = createProgressStore(typeof window === 'undefined' ? null : browserStorage());
 
-if (typeof window !== 'undefined') {
-  window.addEventListener('storage', (e) => {
-    if (e.key === STORAGE_KEY) progressStore.reloadFromStorage();
-  });
-}
+onStorageKey(STORAGE_KEY, () => progressStore.reloadFromStorage());
 
 // ---------- hooks ----------
 

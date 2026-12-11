@@ -1,6 +1,6 @@
 import { Suspense, useEffect, useLayoutEffect, useState } from 'react';
-import { Outlet, useLocation, useNavigate } from 'react-router';
-import { useSettings } from '../progress/settings';
+import { Outlet, useLocation, useMatches, useNavigate } from 'react-router';
+import { settingsStore, useSettings } from '../progress/settings';
 import { useGoKeys, useHotkey } from '../ui/hooks';
 import { Banners } from './Banners';
 import { HotkeysHelp } from './HotkeysHelp';
@@ -32,6 +32,18 @@ export function Layout() {
   const navigate = useNavigate();
   const { pathname } = useLocation();
   const [help, setHelp] = useState(false);
+  // A route with handle.layout === 'full' (the solve page) takes the whole width: the sidebar folds for the page only.
+  const full = useMatches().some((m) => (m.handle as { layout?: string } | undefined)?.layout === 'full');
+  // On such a page the sidebar starts folded, but the toggle must still work. The page keeps its own state, so the
+  // saved preference of the normal pages is neither used nor overwritten there. Entering the route folds it again.
+  const [solveCollapsed, setSolveCollapsed] = useState(true);
+  const [wasFull, setWasFull] = useState(full);
+  if (full !== wasFull) {
+    setWasFull(full);
+    setSolveCollapsed(true);
+  }
+  const collapsed = full ? solveCollapsed : settings.sidebarCollapsed;
+  const toggleSidebar = () => (full ? setSolveCollapsed(!solveCollapsed) : settingsStore.set({ sidebarCollapsed: !collapsed }));
 
   // Braces matter: an effect must return a cleanup function or nothing, and Chromium's scrollTo now returns a Promise.
   useEffect(() => {
@@ -51,12 +63,12 @@ export function Layout() {
   });
 
   return (
-    <div className={settings.sidebarCollapsed ? 'shell shell--collapsed' : 'shell'}>
+    <div className={collapsed ? 'shell shell--collapsed' : 'shell'}>
       <button type="button" className="skip" onClick={() => document.getElementById('main')?.focus()}>
         К содержимому
       </button>
-      <Sidebar onHelp={() => setHelp(true)} />
-      <main id="main" tabIndex={-1} className="main">
+      <Sidebar onHelp={() => setHelp(true)} collapsed={collapsed} onToggle={toggleSidebar} />
+      <main id="main" tabIndex={-1} className={full ? 'main main--full' : 'main'}>
         <Banners />
         <Suspense fallback={<PageSkeleton />}>
           <Outlet />

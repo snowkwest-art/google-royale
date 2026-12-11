@@ -72,6 +72,52 @@ describe('app shell', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Развернуть панель' }));
   });
 
+  describe('the sidebar on the solve page', () => {
+    const settings = () => localStorage.getItem('gprep.settings');
+    const toggle = (name: 'Свернуть панель' | 'Развернуть панель') => screen.getByRole('button', { name });
+    const openSolve = async () => {
+      const r = renderApp('/problems/w01-01/solve');
+      await screen.findByRole('textbox', { name: 'Код решения' });
+      return r;
+    };
+
+    it('starts collapsed, and the toggle expands and collapses it without touching the saved preference', async () => {
+      await openSolve();
+      expect(toggle('Развернуть панель')).toHaveAttribute('aria-expanded', 'false');
+      expect(document.querySelector('.shell')).toHaveClass('shell--collapsed');
+      fireEvent.click(toggle('Развернуть панель'));
+      expect(toggle('Свернуть панель')).toHaveAttribute('aria-expanded', 'true');
+      expect(document.querySelector('.shell')).not.toHaveClass('shell--collapsed');
+      fireEvent.click(toggle('Свернуть панель'));
+      expect(document.querySelector('.shell')).toHaveClass('shell--collapsed');
+      expect(settings() ?? '').not.toContain('"sidebarCollapsed":true');
+    });
+
+    it('leaving restores the saved preference, and entering again collapses it again', async () => {
+      const { router } = await openSolve();
+      fireEvent.click(toggle('Развернуть панель'));
+      await act(() => router.navigate('/roadmap'));
+      await screen.findByRole('heading', { level: 1, name: 'Роадмап' });
+      expect(document.querySelector('.shell')).not.toHaveClass('shell--collapsed'); // saved: expanded
+      await act(() => router.navigate('/problems/w01-01/solve'));
+      await screen.findByRole('textbox', { name: 'Код решения' });
+      expect(document.querySelector('.shell')).toHaveClass('shell--collapsed');
+    });
+
+    it('a saved collapsed preference stays collapsed after leaving, and the normal toggle still writes it', async () => {
+      const { router } = renderApp('/roadmap');
+      fireEvent.click(await screen.findByRole('button', { name: 'Свернуть панель' }));
+      expect(settings()).toContain('"sidebarCollapsed":true');
+      await act(() => router.navigate('/problems/w01-01/solve'));
+      await screen.findByRole('textbox', { name: 'Код решения' });
+      fireEvent.click(toggle('Развернуть панель'));
+      expect(settings()).toContain('"sidebarCollapsed":true'); // untouched by the solve page
+      await act(() => router.navigate('/roadmap'));
+      await screen.findByRole('heading', { level: 1, name: 'Роадмап' });
+      expect(document.querySelector('.shell')).toHaveClass('shell--collapsed');
+    });
+  });
+
   it('survives a scrollTo that returns a Promise (current Chromium) on navigation', async () => {
     vi.mocked(window.scrollTo).mockReturnValue(Promise.resolve() as never);
     const { router } = renderApp('/nope');

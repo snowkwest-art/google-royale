@@ -17,7 +17,13 @@ describe('settings store', () => {
     const s = storage(null);
     const store = createSettingsStore(s);
     store.set({ theme: 'dark' });
-    expect(store.getState()).toEqual({ theme: 'dark', sidebarCollapsed: false, weeksOpen: true });
-    expect(JSON.parse(s.data.get(SETTINGS_KEY)!)).toEqual({ theme: 'dark', sidebarCollapsed: false, weeksOpen: true });
+    expect(store.getState()).toEqual({ theme: 'dark', sidebarCollapsed: false, weeksOpen: true, solveSplit: [0.42, 0.35] });
+    expect(JSON.parse(s.data.get(SETTINGS_KEY)!)).toEqual({ theme: 'dark', sidebarCollapsed: false, weeksOpen: true, solveSplit: [0.42, 0.35] });
+  });
+
+  it('keeps a valid split and repairs a broken one', () => {
+    expect(createSettingsStore(storage('{"solveSplit":[0.5,0.3]}')).getState().solveSplit).toEqual([0.5, 0.3]);
+    expect(createSettingsStore(storage('{"solveSplit":[5,"x"]}')).getState().solveSplit).toEqual([0.42, 0.35]);
+    expect(createSettingsStore(storage('{"solveSplit":7}')).getState().solveSplit).toEqual([0.42, 0.35]);
   });
 });

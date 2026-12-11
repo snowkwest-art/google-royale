@@ -27,6 +27,7 @@ export function compileAll(contentDir: string): CompiledContent {
 
   const cards = new Map<string, ProblemCard>();
   const frontmatters = new Map<string, CardFrontmatter>();
+  const withTests = new Set<string>();
   // problems/ holds plan and pool cards; ladder/ the optional steps (no follow-ups, not re-solved).
   for (const [folder, kind] of [['problems', 'plan'], ['ladder', 'ladder']] as const) {
     const root = path.join(contentDir, folder);
@@ -36,18 +37,35 @@ export function compileAll(contentDir: string): CompiledContent {
       if (!existsSync(file)) continue;
       // Since 2026-12-09 a new card ships problem.md only; starter.js is optional.
       const starter = existsSync(path.join(root, dir, 'starter.js')) ? read(folder, dir, 'starter.js') : null;
+      const hasTestsFile = existsSync(path.join(root, dir, 'tests.json'));
       try {
         const card = compileCard(read(folder, dir, 'problem.md'), starter, kind);
         if (!dir.startsWith(`${card.frontmatter.id}-`)) errors.push(`${dir}: folder must start with id ${card.frontmatter.id}`);
         cards.set(posix(file), card);
         frontmatters.set(card.frontmatter.id, card.frontmatter);
+        if (hasTestsFile) {
+          // TASK-005 (ADR-011): the solve mode needs the starter to show and the reference for custom cases.
+          if (starter === null || !existsSync(path.join(root, dir, 'solution.js'))) {
+            errors.push(`${dir}: tests.json requires starter.js and solution.js`);
+          } else {
+            const fm = card.frontmatter;
+            const tests = JSON.parse(read(folder, dir, 'tests.json')) as { function?: string; class?: string };
+            if ((tests.function ?? null) !== (('function' in fm ? fm.function : undefined) ?? null)) {
+              errors.push(`${fm.id}: tests.json function is ${JSON.stringify(tests.function)}, card says ${JSON.stringify('function' in fm ? fm.function : undefined)}`);
+            }
+            if ((tests.class ?? null) !== (('class' in fm ? fm.class : undefined) ?? null)) {
+              errors.push(`${fm.id}: tests.json class is ${JSON.stringify(tests.class)}, card says ${JSON.stringify('class' in fm ? fm.class : undefined)}`);
+            }
+            withTests.add(card.frontmatter.id);
+          }
+        }
       } catch (e) {
         errors.push((e as Error).message);
       }
     }
   }
 
-  const problems = buildIndex(roadmap, frontmatters);
+  const problems = buildIndex(roadmap, frontmatters, withTests);
   for (const fm of frontmatters.values()) errors.push(...crossCheck(fm, problems));
 
   const theory = new Map<string, TheoryDoc>();

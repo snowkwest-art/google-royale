@@ -1,4 +1,4 @@
-import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { EventEmitter } from 'node:events';
@@ -39,6 +39,16 @@ describe('compileAll on the real content', () => {
     expect(doc.links).toContain('#/problems?scope=ladder&pattern=hash-map');
   });
 
+  it('marks hasTests exactly for the cards that ship tests.json', () => {
+    const withTests = ['problems', 'ladder'].flatMap((folder) =>
+      readdirSync(path.join(CONTENT, folder)).filter((d) => existsSync(path.join(CONTENT, folder, d, 'tests.json'))),
+    );
+    expect(index.problems.filter((p) => p.hasTests)).toHaveLength(withTests.length);
+    expect(withTests.length).toBeGreaterThanOrEqual(33);
+    expect(index.problems.find((p) => p.id === 'w01-01')?.hasTests).toBe(true);
+    expect(index.problems.find((p) => p.id === 'w05-01')?.hasTests).toBe(false); // no card at all
+  });
+
   it('drops the audit table from the roadmap', () => {
     expect('audit' in index.roadmap).toBe(false);
     expect(index.roadmap.weeks).toHaveLength(17);
@@ -54,10 +64,25 @@ describe('compileAll content checks', { timeout: 30_000 }, () => {
     expect(() => compileAll(dir)).toThrow(/w01-01: date is "2027-01-05"/);
   });
 
-  it('compiles a card whose starter.js is missing', () => {
-    const dir = fixture((d) => rmSync(path.join(d, 'problems/w01-01-pair-with-target-sum/starter.js')));
+  it('compiles a card without starter.js and tests.json', () => {
+    const dir = fixture((d) => {
+      rmSync(path.join(d, 'problems/w01-01-pair-with-target-sum/starter.js'));
+      rmSync(path.join(d, 'problems/w01-01-pair-with-target-sum/tests.json'));
+    });
     const card = [...compileAll(dir).cards.values()].find((c) => c.frontmatter.id === 'w01-01')!;
     expect(card.starter).toBeNull();
+  });
+
+  it.each(['starter.js', 'solution.js'])('fails when a card has tests.json but no %s', (file) => {
+    const dir = fixture((d) => rmSync(path.join(d, 'problems/w01-01-pair-with-target-sum', file)));
+    expect(() => compileAll(dir)).toThrow(/w01-01-pair-with-target-sum: tests\.json requires starter\.js and solution\.js/);
+  });
+
+  it('fails when tests.json disagrees with the frontmatter', () => {
+    const dir = fixture((d) =>
+      editFile(d, 'problems/w01-01-pair-with-target-sum/tests.json', (t) => t.replace('"function": "pairWithTargetSum"', '"function": "other"')),
+    );
+    expect(() => compileAll(dir)).toThrow(/w01-01: tests\.json function is "other", card says "pairWithTargetSum"/);
   });
 
   it('fails when a ladder card disagrees with roadmap.json', () => {

@@ -8,7 +8,7 @@ import type {
 export type {
   Roadmap, Week, PatternNode, Checkpoint, CheckpointId, Criterion, Resource,
   ProblemFrontmatter, LadderFrontmatter, LadderLevel, PatternLadder, TheoryFrontmatter, ProblemSource,
-  WeekId, Phase, Format, PatternId, ProblemId, ISODate, Difficulty,
+  WeekId, Phase, Format, PatternId, ProblemId, ISODate, Difficulty, TestsFile, CompareMode,
 } from '../../../content/schema';
 
 /** A plan or pool card, or an optional ladder step (content/ladder/). */
@@ -55,6 +55,7 @@ export interface ProblemIndexItem {
   poolLevel: 1 | 2 | 3 | null;
   level: LadderLevel | null;     // ladder steps only: 0 warm-up, 1 easy, 2 into medium
   hasCard: boolean;
+  hasTests: boolean;             // tests.json (with starter.js and solution.js) exists: the card has a solve mode
   note?: string;
 }
 

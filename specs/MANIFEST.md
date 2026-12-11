@@ -28,6 +28,7 @@
 |---|---|---|
 | [architect-architecture.md](architect-architecture.md) | Архитектура: слои, правила зависимостей, ADR, сущности, ступени, дизайн-система | 2026-12-10 (раздел 14: TASK-005, ADR-010–012) |
 | [../tasks/TASK-001/writing-plans-plan.md](../tasks/TASK-001/writing-plans-plan.md) | План реализации TASK-001 (31 задача, TDD) | 2026-12-08 |
+| [../tasks/TASK-005/writing-plans-plan.md](../tasks/TASK-005/writing-plans-plan.md) | План реализации TASK-005: режим решения (21 задача, TDD) | 2026-12-10 |
 | [frontend-design-spec.md](frontend-design-spec.md) | Дизайн-система «Полевой журнал»: токены, типографика, навигация, компоненты, экраны | 2026-12-09 (TASK-002, TASK-003) |
 | [../tasks/TASK-002/frontend-design-audit.md](../tasks/TASK-002/frontend-design-audit.md) | Аудит дизайна: навигация, UX, визуальная система (35 находок) | 2026-12-09 |
 
@@ -71,4 +72,4 @@
 | TASK-002 · Аудит и дизайн-система | Внедрено в `site/`, код-ревью пройдено, готово к деплою | `tasks/TASK-002/frontend-design-audit.md`, `tasks/TASK-002/frontend-design-preview.html`, `specs/frontend-design-spec.md`, `tasks/TASK-002/code-reviewer-report.md` |
 | TASK-003 · Доп. задачи в календаре и роадмапе | Реализовано | `tasks/TASK-003/brainstorming-design.md`, `specs/architect-architecture.md#13-task-003-дополнительные-задачи-в-календаре-и-роадмапе-выделение-главных-2026-12-09` |
 | TASK-004 · Ступени для matrix и W5–W10 | В работе: пакет 0 и matrix готовы, W5–W10 — пакетами по неделям | `tasks/TASK-004/brainstorming-design.md`, `tasks/TASK-004/writing-plans-plan.md` |
-| TASK-005 · Режим решения: редактор, Run / Submit, свои тесты | Спроектировано (дизайн + архитектура), план не написан | `tasks/TASK-005/brainstorming-design.md`, `specs/architect-architecture.md` §14 |
+| TASK-005 · Режим решения: редактор, Run / Submit, свои тесты | Реализовано | `tasks/TASK-005/brainstorming-design.md`, `tasks/TASK-005/writing-plans-plan.md`, `specs/architect-architecture.md` §14 |
