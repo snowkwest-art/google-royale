@@ -2,9 +2,17 @@
 import tseslint from 'typescript-eslint';
 import reactHooks from 'eslint-plugin-react-hooks';
 import importX, { createNodeResolver } from 'eslint-plugin-import-x';
+import { readdirSync } from 'node:fs';
 
 /** Runtime content modules. content/types.ts is types only and may be imported from any layer. */
-const CONTENT_RUNTIME = ['./src/content/index.ts', './src/content/hooks.ts', './src/content/loaders.ts'];
+const CONTENT_RUNTIME = ['./src/content/index.ts', './src/content/hooks.ts', './src/content/loaders.ts', './src/content/sd.ts'];
+/** TASK-005: the system design index stays out of the initial bundle; only its section and settings import it. */
+const SD_IMPORTERS = new Set(['system-design', 'settings']);
+const NOT_SD_IMPORTERS = [
+  './src/app',
+  './src/content/index.ts', './src/content/hooks.ts', './src/content/loaders.ts',
+  ...readdirSync(new URL('./src/features', import.meta.url)).filter((f) => !SD_IMPORTERS.has(f)).map((f) => `./src/features/${f}`),
+];
 const zone = (target, from, message) => ({ target, from, message });
 
 export default tseslint.config(
@@ -29,6 +37,7 @@ export default tseslint.config(
           zone(['./src/progress', './src/content'], ['./src/features', './src/ui', './src/app'], 'state and data layers do not import UI'),
           zone('./src/features', './src/app', 'features do not import the app shell'),
           zone('./src', './build', 'build/ is Node-only; the app gets content through virtual modules'),
+          zone(NOT_SD_IMPORTERS, './src/content/sd.ts', 'system design is its own scope: only features/system-design and settings import content/sd.ts'),
         ],
       }],
       'no-restricted-syntax': ['error',

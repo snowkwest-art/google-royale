@@ -30,12 +30,13 @@ jobs:
         run: npm run verify -w tools
       - run: npm run lint -w site
       - run: npm run typecheck -w site
-      - run: npm test -w site
-      - run: npm run build -w site
-      - run: npm run check:bundle -w site
+      # Before tests and build: the content plugin draws mermaid diagrams in Chromium (ADR-010); e2e uses all three.
       - name: Install Playwright browsers
         run: npx playwright install --with-deps chromium firefox webkit
         working-directory: site
+      - run: npm test -w site
+      - run: npm run build -w site
+      - run: npm run check:bundle -w site
       - run: npm run e2e -w site
       - name: Lighthouse (desktop, uses the runner's preinstalled Chrome)
         run: npm run lhci -w site

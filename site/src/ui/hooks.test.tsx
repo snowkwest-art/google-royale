@@ -51,3 +51,22 @@ describe('useGoKeys', () => {
     expect(onT).not.toHaveBeenCalled();
   });
 });
+
+function PageWithTimer({ onGo, onTimer }: { onGo: () => void; onTimer: () => void }) {
+  useHotkey('t', onTimer); // a page shortcut registers before the layout's go keys (child effects run first)
+  return <GoProbe onT={onGo} />;
+}
+
+describe('useGoKeys with a page shortcut on the same letter', () => {
+  it('g t goes, a lone t stays the page shortcut', () => {
+    const onGo = vi.fn();
+    const onTimer = vi.fn();
+    render(<PageWithTimer onGo={onGo} onTimer={onTimer} />);
+    fireEvent.keyDown(window, { key: 'g' });
+    fireEvent.keyDown(window, { key: 't' });
+    expect(onGo).toHaveBeenCalledTimes(1);
+    expect(onTimer).not.toHaveBeenCalled();
+    fireEvent.keyDown(window, { key: 't' });
+    expect(onTimer).toHaveBeenCalledTimes(1);
+  });
+});

@@ -48,6 +48,7 @@ export function Layout() {
     r: () => navigate('/roadmap'),
     p: () => navigate('/problems'),
     m: () => navigate('/patterns'),
+    s: () => navigate('/sd'),
   });
 
   return (

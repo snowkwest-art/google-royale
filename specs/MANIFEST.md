@@ -17,7 +17,7 @@
 |---|---|
 | Контент | Markdown + YAML frontmatter, JSON; типы в TypeScript (`schema.ts`) |
 | Инструменты | Node.js 24, ES modules, `yaml` |
-| Сайт | Vite 8, React 19, TypeScript 6.0, React Router 8 (hash), unified (remark/rehype) — только при сборке, глобальные стили + CSS-переменные |
+| Сайт | Vite 8, React 19, TypeScript 6.0, React Router 8 (hash), unified (remark/rehype) и mermaid-isomorphic (схемы → SVG через Playwright Chromium) — только при сборке, глобальные стили + CSS-переменные |
 | Тесты | Vitest, Testing Library, Playwright, Lighthouse CI |
 | Хостинг и CI | GitHub Pages, GitHub Actions, npm workspaces |
 
@@ -25,9 +25,9 @@
 
 | Документ | Назначение | Last Updated |
 |---|---|---|
-| [architect-architecture.md](architect-architecture.md) | Архитектура: слои, правила зависимостей, ADR, сущности, ступени, дизайн-система | 2026-12-09 (разделы 11–13: ступени, TASK-002, TASK-003, TASK-004) |
+| [architect-architecture.md](architect-architecture.md) | Архитектура: слои, правила зависимостей, ADR, сущности, ступени, дизайн-система | 2026-12-11 (разделы 11–14: ступени, TASK-002, TASK-003, TASK-004, TASK-005; ADR-010) |
 | [../tasks/TASK-001/writing-plans-plan.md](../tasks/TASK-001/writing-plans-plan.md) | План реализации TASK-001 (31 задача, TDD) | 2026-12-08 |
-| [frontend-design-spec.md](frontend-design-spec.md) | Дизайн-система «Полевой журнал»: токены, типографика, навигация, компоненты, экраны | 2026-12-09 (TASK-002, TASK-003) |
+| [frontend-design-spec.md](frontend-design-spec.md) | Дизайн-система «Полевой журнал»: токены, типографика, навигация, компоненты, экраны | 2026-12-11 (TASK-002, TASK-003, TASK-005) |
 | [../tasks/TASK-002/frontend-design-audit.md](../tasks/TASK-002/frontend-design-audit.md) | Аудит дизайна: навигация, UX, визуальная система (35 находок) | 2026-12-09 |
 
 Шаблон `spec-desc.md`, на который ссылается навык `architect`, в репозитории отсутствует. Структура `architect-architecture.md` задана в его вступлении.
@@ -45,6 +45,8 @@
 | Деплой через GitHub Actions с гейтами контента и тестов | ADR-007 | TASK-001 |
 | Ступени по желанию: вне плана и КТ, все уровни открыты, «Пропустить» ничего не отмечает | architect-architecture.md §11 | TASK-001 |
 | Ступени в календаре как «доп.»: предложенный день по правилу (`domain/extras.ts`), не дата плана; главные задачи с чернильной полосой | architect-architecture.md §13 | TASK-003 |
+| System design — отдельный скоуп: свой `plan.json` (W0–W14 на датах роадмапа, W0–W5 — теория), раздел `#/sd`, индекс `virtual:sd-index`; вне плана, КТ и «Сегодня» | architect-architecture.md §14 | TASK-005 |
+| Схемы mermaid рендерятся в SVG при сборке, без JS в рантайме | ADR-010 | TASK-005 |
 | Дизайн-система «Полевой журнал»: у каждого цвета одна роль (ручка, маркер, статусы), статус = форма + цвет | frontend-design-spec.md | TASK-002 |
 | Самохостинг шрифтов: Golos Text, Source Serif 4, JetBrains Mono (`@fontsource`) | frontend-design-spec.md | TASK-002 |
 | Навигация: «Эта неделя» + «Все недели» вместо полного дерева, единая ContextBar, маршрут из 17 станций | frontend-design-spec.md | TASK-002 |
@@ -66,3 +68,4 @@
 | TASK-002 · Аудит и дизайн-система | Внедрено в `site/`, код-ревью пройдено, готово к деплою | `tasks/TASK-002/frontend-design-audit.md`, `tasks/TASK-002/frontend-design-preview.html`, `specs/frontend-design-spec.md`, `tasks/TASK-002/code-reviewer-report.md` |
 | TASK-003 · Доп. задачи в календаре и роадмапе | Реализовано | `tasks/TASK-003/brainstorming-design.md`, `specs/architect-architecture.md#13-task-003-дополнительные-задачи-в-календаре-и-роадмапе-выделение-главных-2026-12-09` |
 | TASK-004 · Ступени для matrix и W5–W10 | В работе: пакет 0, matrix и W5 готовы; W6–W10 — пакетами по неделям | `tasks/TASK-004/brainstorming-design.md`, `tasks/TASK-004/writing-plans-plan.md` |
+| TASK-005 · System design: раздел и план W0–W14 | Реализовано: контент (48 карточек, `plan.json`), сборка со схемами в SVG, раздел `#/sd` и карточка `#/sd/:id`; не задеплоено | `tasks/TASK-005/brainstorming-design.md`, `specs/architect-architecture.md#14-task-005-system-design-отдельный-раздел-и-план-w0w14-2026-12-11` |

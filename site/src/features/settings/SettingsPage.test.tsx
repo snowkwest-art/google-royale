@@ -38,6 +38,17 @@ describe('SettingsPage', () => {
     expect(screen.getByRole('status')).toHaveTextContent('Прогресс загружен.');
   });
 
+  it('keeps system design progress on import and counts it apart (TASK-005)', async () => {
+    const withPlan = setOutcome(emptyProgress(clock.now), 'w02-01', 'clean', 'solo', clock);
+    const incoming = setOutcome(withPlan, 'w06-d1', 'hint', null, clock);
+    renderApp('/settings');
+    await screen.findByRole('heading', { name: 'Настройки' });
+    await userEvent.upload(fileInput(), file(exportProgress(incoming).json));
+    await userEvent.click(await screen.findByRole('button', { name: 'Заменить' }));
+    expect(statusOf(progressStore.getState().progress, 'w06-d1')).toBe('hint');
+    expect(screen.getByText(/Отметки по 1 задача и 1 карточке system design/)).toBeInTheDocument();
+  });
+
   it('resets only after typing the confirmation word', async () => {
     progressActions.setOutcome('w01-01', 'hint', 'solo');
     renderApp('/settings');

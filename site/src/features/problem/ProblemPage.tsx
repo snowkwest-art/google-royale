@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react';
+import { useState } from 'react';
 import { useNavigate, useParams } from 'react-router';
 import { ladderLevelTitle, patternTitle, phaseTitle, problemById, problems } from '../../content';
 import { useProblemCard } from '../../content/hooks';
@@ -7,6 +7,7 @@ import { neighbours } from '../../domain/selectors';
 import type { Reveal } from '../../progress/schema';
 import { progressActions, useProblemProgress } from '../../progress/store';
 import { DifficultyBadge, FormatBadge, PatternChip, SourceLink } from '../../ui/Badges';
+import { CardSection } from '../../ui/CardSection';
 import { CodeBlock } from '../../ui/CodeBlock';
 import { dayKey } from '../../domain/calendar';
 import { formatShort } from '../../ui/format';
@@ -16,9 +17,10 @@ import { Icon } from '../../ui/Icon';
 import { DAY_LABEL, FORMAT_LABEL } from '../../ui/labels';
 import { ContextBar, NotFound, type Crumb, type NavTarget } from '../../ui/Nav';
 import { SectionToc, type TocItem } from '../../ui/SectionToc';
+import { SolutionLock } from '../../ui/SolutionLock';
 import { Timer } from '../../ui/Timer';
 import { OutcomePanel } from './OutcomePanel';
-import { FollowUps, HintsStepper, SolutionSpoiler } from './Reveal';
+import { FollowUps, HintsStepper } from './Reveal';
 
 /** Table of contents: a ladder step or a problem.md-only card has no starter, follow-ups or checklist. */
 function tocFor(card: ProblemCard): TocItem[] {
@@ -34,31 +36,19 @@ function tocFor(card: ProblemCard): TocItem[] {
   ];
 }
 
-function Section({ id, title, aside, children }: { id: string; title: string; aside?: ReactNode; children: ReactNode }) {
-  return (
-    <section id={id} className="card-section" aria-labelledby={`${id}-h`}>
-      <div className="card-section__head">
-        <h2 id={`${id}-h`} className="t-h2">{title}</h2>
-        {aside}
-      </div>
-      {children}
-    </section>
-  );
-}
-
 function CardBody({ card, id, reveal, asking, onCancelAsk }: {
   card: ProblemCard; id: string; reveal: Reveal | null; asking: boolean; onCancelAsk: () => void;
 }) {
   return (
     <>
       <pre className="signature"><code>{card.frontmatter.signature}</code></pre>
-      <Section id="sec-statement" title="Условие"><Html html={card.html.statement} /></Section>
-      <Section id="sec-examples" title="Примеры"><Html html={card.html.examples} /></Section>
-      <Section id="sec-constraints" title="Ограничения"><Html html={card.html.constraints} /></Section>
+      <CardSection id="sec-statement" title="Условие"><Html html={card.html.statement} /></CardSection>
+      <CardSection id="sec-examples" title="Примеры"><Html html={card.html.examples} /></CardSection>
+      <CardSection id="sec-constraints" title="Ограничения"><Html html={card.html.constraints} /></CardSection>
       {card.starter !== null && card.starterHtml !== null && (
-        <Section id="sec-starter" title="Стартовый код"><CodeBlock code={card.starter} html={card.starterHtml} /></Section>
+        <CardSection id="sec-starter" title="Стартовый код"><CodeBlock code={card.starter} html={card.starterHtml} /></CardSection>
       )}
-      <Section
+      <CardSection
         id="sec-hints"
         title="Подсказки"
         aside={reveal && (
@@ -68,9 +58,9 @@ function CardBody({ card, id, reveal, asking, onCancelAsk }: {
         )}
       >
         <HintsStepper hints={card.hints} opened={reveal?.hints ?? 0} onOpenNext={() => progressActions.openNextHint(id)} />
-      </Section>
-      <Section id="sec-solution" title="Решение">
-        <SolutionSpoiler
+      </CardSection>
+      <CardSection id="sec-solution" title="Решение">
+        <SolutionLock
           opened={reveal?.solution ?? false}
           onOpen={() => { progressActions.openSolution(id); onCancelAsk(); }}
           asking={asking}
@@ -83,13 +73,13 @@ function CardBody({ card, id, reveal, asking, onCancelAsk }: {
           <Html html={card.html.complexity} />
           <h3>Частые ошибки</h3>
           <Html html={card.html.commonMistakes} />
-        </SolutionSpoiler>
-      </Section>
+        </SolutionLock>
+      </CardSection>
       {card.followUps.length > 0 && (
-        <Section id="sec-followups" title="Follow-ups"><FollowUps items={card.followUps} /></Section>
+        <CardSection id="sec-followups" title="Follow-ups"><FollowUps items={card.followUps} /></CardSection>
       )}
       {card.checklist !== null && (
-        <Section id="sec-checklist" title="Чек-лист перерешивания"><Html html={card.checklist} /></Section>
+        <CardSection id="sec-checklist" title="Чек-лист перерешивания"><Html html={card.checklist} /></CardSection>
       )}
     </>
   );

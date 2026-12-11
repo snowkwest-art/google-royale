@@ -11,10 +11,11 @@ import { visit } from 'unist-util-visit';
 import { toString } from 'hast-util-to-string';
 import type { Root, Element } from 'hast';
 import { parseProblemMd } from '../../tools/verify.mjs';
-import { LADDER_SECTIONS, PROBLEM_SECTIONS } from '../../content/schema.ts';
+import { LADDER_SECTIONS, PROBLEM_SECTIONS, SD_SECTIONS } from '../../content/schema.ts';
+import { collectMermaid, rehypeDiagrams } from './diagrams.ts';
 import type {
   CardFrontmatter, CardHtmlKey, CardKind, Heading, LadderFrontmatter, ProblemCard,
-  ProblemIndexItem, SiteRoadmap, TheoryDoc, TheoryFrontmatter,
+  ProblemIndexItem, SdCard, SdFrontmatter, SdIndexItem, SdPlan, SdSection, SiteRoadmap, TheoryDoc, TheoryFrontmatter,
 } from '../src/content/types';
 
 /** CRLF -> LF. A Windows checkout with core.autocrlf=true would otherwise break frontmatter parsing (ADR-006). */
@@ -53,7 +54,10 @@ export function rewriteHref(href: string): string | null {
 interface CompileResult { html: string; headings: Heading[]; links: string[] }
 
 /** What the plugins below collect while one document is processed; lives in the vfile's data. */
-type Collected = { errors: string[]; links: string[]; headings: Heading[] };
+type Collected = {
+  errors: string[]; links: string[]; headings: Heading[];
+  diagrams?: { svgs: ReadonlyMap<string, string>; owner: string };
+};
 const collected = (file: { data: unknown }) => file.data as Collected;
 
 function rehypeSiteLinks() {
@@ -90,26 +94,34 @@ function rehypeCollectHeadings() {
 
 const noop = () => undefined;
 
-/** Sanitize first (safety net, ADR-008), then the trusted transforms: slugs, highlighting, links. */
+/**
+ * Sanitize first (safety net, ADR-008), then the trusted transforms: diagrams (SVG drawn at build, ADR-010),
+ * slugs, highlighting, links. `allowDangerousHtml` only lets out the raw SVG nodes rehypeDiagrams adds:
+ * remark-rehype drops raw HTML from markdown before it gets here.
+ */
 const pipeline = (slug: boolean) =>
   unified()
     .use(remarkParse)
     .use(remarkGfm)
     .use(remarkRehype)
     .use(rehypeSanitize)
+    .use(rehypeDiagrams)
     .use(slug ? rehypeSlug : noop, { prefix: 'sec-' })
     .use(rehypeHighlight, { detect: false })
     .use(rehypeSiteLinks)
     .use(rehypeCollectHeadings)
-    .use(rehypeStringify)
+    .use(rehypeStringify, { allowDangerousHtml: true })
     .freeze();
 
 // Built once: setting up the pipeline costs far more than running it, and there are ~1500 sections to compile.
 const PROCESSORS = { plain: pipeline(false), slug: pipeline(true) };
 
 /** Markdown -> HTML, plus the internal links and h2/h3 headings found. Throws on an unsupported link. */
-export function compileMarkdown(md: string, opts: { slug?: boolean } = {}): CompileResult {
-  const data: Collected = { errors: [], links: [], headings: [] };
+export function compileMarkdown(
+  md: string,
+  opts: { slug?: boolean; diagrams?: Collected['diagrams'] } = {},
+): CompileResult {
+  const data: Collected = { errors: [], links: [], headings: [], diagrams: opts.diagrams };
   const file = PROCESSORS[opts.slug ? 'slug' : 'plain'].processSync({ value: md, data });
   const { errors, links, headings } = collected(file);
   if (errors.length) throw new Error(errors.join('; '));
@@ -239,4 +251,125 @@ export function crossCheck(fm: CardFrontmatter, index: ProblemIndexItem[]): stri
     same('format', fm.format, item.format);
   }
   return errors;
+}
+
+// ---------- system design (TASK-005): a separate scope with its own index ----------
+
+/** w00-d1 … w14-d9: mandatory, in a plan week; ex-01 …: extra, in the «Дополнительно» pool. */
+export const SD_ID = /^(w(0\d|1[0-4])-d\d+|ex-\d{2})$/;
+const SD_HALVES = Object.keys(SD_SECTIONS) as (keyof typeof SD_SECTIONS)[];
+
+/**
+ * design.md -> SdCard. The body is two H2 halves, «Задача» and «Решение», each with a fixed list of H3
+ * subsections (SD_SECTIONS). The page shows the task at once and keeps the solution behind a lock.
+ * With `svgs` the mermaid blocks become ready SVG; without (unit tests) they stay code.
+ */
+export function compileSdCard(text: string, svgs?: ReadonlyMap<string, string>): SdCard {
+  const { fm, body, sections } = parseProblemMd(normalizeEol(text)) as {
+    fm: SdFrontmatter; body: string; sections: { title: string; content: string }[];
+  };
+  const titles = sections.map((s) => s.title);
+  if (titles.join('|') !== SD_HALVES.join('|')) {
+    throw new Error(`${fm.id}: sections must be ${SD_HALVES.join(', ')}; got ${titles.join(', ')}`);
+  }
+  const links: string[] = [];
+  const [task, solution] = sections.map(({ title, content }): SdSection => {
+    let compiled: CompileResult;
+    try {
+      compiled = compileMarkdown(content, { slug: true, diagrams: svgs && { svgs, owner: fm.id } });
+    } catch (e) {
+      throw new Error(`${fm.id} / ${title}: ${(e as Error).message}`, { cause: e });
+    }
+    // Compare compiled headings, not raw lines: a "### " inside a code block is not a section.
+    const got = compiled.headings.filter((h) => h.level === 3).map((h) => h.title);
+    const expected: readonly string[] = SD_SECTIONS[title as keyof typeof SD_SECTIONS];
+    if (got.join('|') !== expected.join('|')) {
+      throw new Error(`${fm.id} / ${title}: subsections must be ${expected.join(', ')}; got ${got.join(', ')}`);
+    }
+    links.push(...compiled.links);
+    return { html: compiled.html, toc: compiled.headings };
+  });
+  const ids = [...task.toc, ...solution.toc].map((h) => h.id);
+  const dup = ids.find((id, i) => ids.indexOf(id) !== i);
+  if (dup) throw new Error(`${fm.id}: heading id ${dup} occurs in both halves`);
+  return { frontmatter: fm, task, solution, diagrams: collectMermaid(body).length, links };
+}
+
+/** plan.json against roadmap weeks: exactly W0…W14 in order, every topic named once and known, extra groups well-formed. */
+export function checkSdPlan(plan: SdPlan, roadmapWeekIds: readonly string[]): string[] {
+  const errors: string[] = [];
+  const expected = Array.from({ length: 15 }, (_, i) => `W${i}`);
+  const got = plan.weeks.map((w) => w.id);
+  if (got.join('|') !== expected.join('|')) errors.push(`plan.json: weeks must be ${expected.join(', ')}; got ${got.join(', ')}`);
+  for (const id of got) if (!roadmapWeekIds.includes(id)) errors.push(`plan.json: week ${id} is not in roadmap.json`);
+  const known = new Set(plan.topics.map((t) => t.id));
+  if (known.size !== plan.topics.length) errors.push('plan.json: a topic is listed twice in topics');
+  const placed = plan.weeks.flatMap((w) => w.topics);
+  for (const t of placed) if (!known.has(t)) errors.push(`plan.json: unknown topic ${t}`);
+  for (const t of new Set(placed)) if (placed.indexOf(t) !== placed.lastIndexOf(t)) errors.push(`plan.json: topic ${t} is in two weeks`);
+  for (const t of known) if (!placed.includes(t)) errors.push(`plan.json: topic ${t} is in no week`);
+  const grouped = (plan.extra?.groups ?? []).flatMap((g) => g.ids);
+  for (const id of grouped) if (!/^ex-\d{2}$/.test(id)) errors.push(`plan.json: extra group lists ${id}, not an ex-NN card`);
+  for (const id of new Set(grouped)) if (grouped.indexOf(id) !== grouped.lastIndexOf(id)) errors.push(`plan.json: ${id} is in two extra groups`);
+  return errors;
+}
+
+/** Every extra card in exactly one group, and every grouped id is a real card. */
+export function checkSdExtraGroups(plan: SdPlan, cardIds: readonly string[]): string[] {
+  const grouped = new Set((plan.extra?.groups ?? []).flatMap((g) => g.ids));
+  const errors: string[] = [];
+  for (const id of cardIds) if (id.startsWith('ex-') && !grouped.has(id)) errors.push(`${id}: extra card is in no group of plan.json`);
+  for (const id of grouped) if (!cardIds.includes(id)) errors.push(`plan.json: extra group lists ${id}, but there is no such card`);
+  return errors;
+}
+
+const sdWeekOfId = (id: string) => (id.startsWith('ex-') ? 'extra' : `W${Number(id.slice(1, 3))}`);
+
+/** Card frontmatter against its folder, its own id and the plan. Returns the mismatches (empty = ok). */
+export function crossCheckSd(fm: SdFrontmatter, dir: string, ctx: { plan: SdPlan; takenIds: ReadonlySet<string> }): string[] {
+  const id = String(fm.id);
+  if (!SD_ID.test(id)) return [`${dir}: id ${id} must look like w00-d1 or ex-01`];
+  const errors: string[] = [];
+  const err = (msg: string) => errors.push(`${id}: ${msg}`);
+  if (dir !== `${id}-${fm.slug}`) err(`folder must be ${id}-${fm.slug}, got ${dir}`);
+  if (ctx.takenIds.has(id)) err('id is already used by a problem or a ladder step');
+  if (fm.week !== sdWeekOfId(id)) err(`week is ${fm.week}, the id says ${sdWeekOfId(id)}`);
+  const tier = id.startsWith('ex-') ? 'extra' : 'mandatory';
+  if (fm.tier !== tier) err(`tier is ${fm.tier}, the id says ${tier}`);
+  if (!['L0', 'L1', 'L2'].includes(fm.level)) err(`level ${fm.level} is not L0, L1 or L2`);
+  else if (fm.timer !== (fm.level === 'L0' ? 30 : 45)) err(`timer ${fm.timer} does not fit level ${fm.level} (L0: 30, else 45)`);
+  if (!['A', 'B', 'C', 'D'].includes(fm.evidence)) err(`evidence ${fm.evidence} is not A–D`);
+  if (!fm.title || !fm.evidence_note) err('title and evidence_note are required');
+  const topics = new Set(ctx.plan.topics.map((t) => t.id));
+  for (const t of fm.theory ?? []) if (!topics.has(t)) err(`unknown theory topic ${t} (not in plan.json)`);
+  // A mandatory card comes no earlier than the theory it relies on.
+  if (fm.week !== 'extra') {
+    const weekNo = (w: string) => Number(w.slice(1));
+    for (const t of fm.theory ?? []) {
+      const at = ctx.plan.weeks.find((w) => w.topics.includes(t));
+      if (at && weekNo(at.id) > weekNo(fm.week)) err(`theory ${t} is in ${at.id}, after the card's week ${fm.week}`);
+    }
+  }
+  if (!fm.sources?.length) err('sources are empty');
+  for (const s of fm.sources ?? []) {
+    if (s.url !== null && !/^https:\/\//.test(s.url)) err(`source url must be https or null: ${s.url}`);
+  }
+  return errors;
+}
+
+const sdWeekRank = (week: string) => (week === 'extra' ? 99 : Number(week.slice(1)));
+const sdNumber = (id: string) => Number(id.match(/\d+$/)![0]);
+
+/** Plan order: week W0…W14, then the extra pool; inside, the number in the id. */
+export function buildSdIndex(fms: readonly SdFrontmatter[]): SdIndexItem[] {
+  return [...fms]
+    .sort((a, b) =>
+      sdWeekRank(a.week) - sdWeekRank(b.week) ||
+      Number(a.tier === 'extra') - Number(b.tier === 'extra') ||
+      sdNumber(a.id) - sdNumber(b.id))
+    .map((fm, i): SdIndexItem => ({
+      id: fm.id, title: fm.title, week: fm.week, tier: fm.tier, level: fm.level, timer: fm.timer,
+      evidence: fm.evidence, evidenceNote: fm.evidence_note, theory: fm.theory ?? [],
+      algorithms: fm.related?.algorithms ?? [], js: fm.related?.js ?? [], order: i + 1,
+    }));
 }

@@ -677,3 +677,36 @@ textarea { width: 100%; resize: vertical; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0s !important; animation-duration: 0s !important; }
 }
+
+/* ---------- TASK-005: system design ---------- */
+
+/* Design cards bring tables, h4, quotes (the English prompt) and self-check lists into prose. */
+.prose h4 { font: 600 14px/20px var(--font-ui); margin: var(--s-5) 0 var(--s-2); color: var(--ink-2); }
+.prose blockquote { margin: 0 0 14px; padding: 2px 0 2px var(--s-4); border-left: 3px solid var(--rule-strong); font-family: var(--font-display); font-style: italic; color: var(--ink-2); }
+.prose blockquote p:last-child { margin-bottom: 0; }
+.prose table { display: block; overflow-x: auto; border-collapse: collapse; margin: 0 0 14px; font-size: 14px; line-height: 20px; }
+.prose th, .prose td { text-align: left; vertical-align: top; padding: 6px 10px; border-bottom: 1px solid var(--rule); }
+.prose th { font-weight: 600; border-bottom-color: var(--rule-strong); }
+.prose .contains-task-list { list-style: none; padding-left: 0; }
+.prose .task-list-item input { margin: 0 8px 0 0; vertical-align: -2px; }
+
+/* Diagrams are drawn at build time in mermaid's light theme (ADR-010): a light sheet in both themes,
+   at natural width; a wider one scrolls inside the sheet instead of shrinking. */
+.diagram { margin: 0 0 var(--s-4); padding: var(--s-4); background: #fbfaf5; border: 1px solid var(--rule); border-radius: var(--r-md); overflow-x: auto; color-scheme: light; }
+.diagram svg { display: block; height: auto; margin: 0 auto; }
+
+.page--sd > .seg { margin-top: var(--s-4); }
+.sd-week.is-current > .sec-head { box-shadow: inset 3px 0 0 var(--marker); background: var(--paper-raised); padding: var(--s-1) var(--s-2) var(--s-1) var(--s-3); }
+.sd-topics { list-style: none; margin: 0; padding: 0; }
+.sd-topic { display: grid; grid-template-columns: minmax(0, 1fr) 150px 130px auto; align-items: center; gap: var(--s-3); min-height: 40px; padding: 4px var(--s-2) 4px 12px; border-top: 1px solid var(--rule); }
+.sd-topic__title { color: var(--ink-2); }
+.sd-topic__id { font-size: 12px; color: var(--ink-3); }
+.sdrow__ev { font-size: 12px; color: var(--ink-3); text-align: center; }
+.sd-group + .sd-group { margin-top: var(--s-4); }
+.sd-group__title { margin: var(--s-3) 0 var(--s-1); padding-left: 12px; color: var(--ink-3); }
+.sd-filters { display: flex; flex-wrap: wrap; align-items: end; gap: var(--s-3); margin: var(--s-6) 0 var(--s-3); }
+.sd-filters .search { width: 280px; }
+.sd-filter { display: grid; gap: 4px; }
+.sd-filter select { height: 32px; padding: 0 8px; border: 1px solid var(--rule-strong); border-radius: var(--r-sm); background: var(--paper-raised); color: var(--ink); font: 500 13px var(--font-ui); }
+/* .solution is a grid: without this a wide diagram or table stretches its prose past the column. */
+.solution > * { min-width: 0; }

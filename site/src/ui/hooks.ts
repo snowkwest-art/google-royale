@@ -9,6 +9,10 @@ export const isTypingTarget = (t: EventTarget | null): boolean =>
 const isIdleTarget = (t: EventTarget | null): boolean =>
   t === document.body || t === document.documentElement || (t instanceof HTMLElement && t.id === 'main');
 
+const SEQUENCE_MS = 1200;
+/** Shared with useGoKeys: while `g` waits for its second key, single-key shortcuts stay quiet (g t ≠ timer, g s ≠ solution). */
+const goSequence = { armedUntil: 0 };
+
 /**
  * Single-key shortcut (FR-015). Ignored while typing and with Ctrl/Meta/Alt.
  * `idleOnly` keeps keys like Enter for focused controls: the shortcut fires only when nothing is focused.
@@ -23,6 +27,7 @@ export function useHotkey(key: string, handler: (e: KeyboardEvent) => void, enab
     const listener = (e: KeyboardEvent) => {
       if (e.key !== key || e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented) return;
       if (isTypingTarget(e.target) || (idleOnly && !isIdleTarget(e.target))) return;
+      if (Date.now() < goSequence.armedUntil) return; // the second key of "g …" belongs to useGoKeys
       // A modal dialog makes the page inert, but keydown still reaches window: page shortcuts must stay quiet.
       if (document.querySelector('dialog[open]')) return;
       e.preventDefault();
@@ -32,8 +37,6 @@ export function useHotkey(key: string, handler: (e: KeyboardEvent) => void, enab
     return () => window.removeEventListener('keydown', listener);
   }, [key, enabled, idleOnly]);
 }
-
-const SEQUENCE_MS = 1200;
 
 /**
  * Two-key "go to" shortcuts (TASK-002): `g` then a letter within 1.2 s, e.g. g t → Today.
@@ -47,16 +50,15 @@ export function useGoKeys(targets: Record<string, () => void>) {
     return true;
   });
   useLayoutEffect(() => {
-    let armedUntil = 0;
     const listener = (e: KeyboardEvent) => {
       if (e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented) return;
       if (isTypingTarget(e.target) || document.querySelector('dialog[open]')) return;
-      if (Date.now() < armedUntil) {
-        armedUntil = 0;
+      if (Date.now() < goSequence.armedUntil) {
+        goSequence.armedUntil = 0;
         if (run(e.key)) e.preventDefault();
         return;
       }
-      if (e.key === 'g') armedUntil = Date.now() + SEQUENCE_MS;
+      if (e.key === 'g') goSequence.armedUntil = Date.now() + SEQUENCE_MS;
     };
     window.addEventListener('keydown', listener);
     return () => window.removeEventListener('keydown', listener);

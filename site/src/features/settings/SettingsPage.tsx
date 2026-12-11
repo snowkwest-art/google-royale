@@ -1,12 +1,14 @@
 import { useState, type ChangeEvent } from 'react';
 import { problems } from '../../content';
+import { sdById } from '../../content/sd';
 import { exportProgress, parseImport, type ImportResult } from '../../progress/io';
 import { settingsStore, useSettings, type Theme } from '../../progress/settings';
 import { progressActions, useProgress } from '../../progress/store';
 import { formatStamp, plural } from '../../ui/format';
 import { downloadText } from '../../ui/hooks';
 
-const KNOWN_IDS = new Set(problems.map((p) => p.id));
+// Import keeps progress of problems and of system design cards (TASK-005: one journal, ids never overlap).
+const KNOWN_IDS = new Set([...problems.map((p) => p.id), ...sdById.keys()]);
 const THEMES: [Theme, string][] = [['system', 'как в системе'], ['light', 'светлая'], ['dark', 'тёмная']];
 const problemsWord = (n: number) => `${n} ${plural(n, 'задача', 'задачи', 'задач')}`;
 
@@ -42,7 +44,9 @@ export default function SettingsPage() {
     }
   }
 
-  const count = Object.keys(progress.problems).length;
+  const ids = Object.keys(progress.problems);
+  const sdCount = ids.filter((id) => sdById.has(id)).length;
+  const count = ids.length - sdCount;
   return (
     <section className="page page--narrow">
       <header className="page__head">
@@ -68,7 +72,7 @@ export default function SettingsPage() {
 
       <section className="card" aria-labelledby="export-h">
         <h2 id="export-h" className="t-label card__title">Экспорт</h2>
-        <p>Отметки по {problemsWord(count)}, обновлено <span className="mono">{formatStamp(progress.updatedAt)}</span>.</p>
+        <p>Отметки по {problemsWord(count)}{sdCount > 0 && ` и ${sdCount} ${plural(sdCount, 'карточке', 'карточкам', 'карточкам')} system design`}, обновлено <span className="mono">{formatStamp(progress.updatedAt)}</span>.</p>
         <button
           type="button"
           className="btn"

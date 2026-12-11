@@ -7,3 +7,6 @@ site/.lighthouseci/
 .claude/worktrees/
 *.log
 *.tsbuildinfo
+
+# Content archives the owner drops in the root; their contents live in content/
+/google-l5-*.zip

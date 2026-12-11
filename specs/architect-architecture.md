@@ -168,6 +168,13 @@ dangerouslySetInnerHTML вне ui/Html.tsx
 - `useToday()` пересчитывает дату раз в минуту и по `visibilitychange`.
 - Тесты гоняются при `TZ=America/Los_Angeles` и `TZ=Asia/Tokyo`.
 
+**ADR-010. Диаграммы mermaid превращаются в SVG при сборке (TASK-005, 2026-12-11).**
+- Контекст: в карточках SD 90 блоков ` ```mermaid ` (flowchart 53, sequence 29, state 7, er 1). Владелец хочет, чтобы схемы «просто были картинками» без ручных шагов. Рендер в браузере тянет mermaid (сотни KB) в каждую карточку и показывает ошибки синтаксиса только зрителю.
+- Решение: Vite-плагин контента рендерит все блоки mermaid в SVG при сборке через `mermaid-isomorphic` (Playwright Chromium, он уже стоит для e2e) и вставляет их в HTML карточки как `<figure class="diagram">`. Владелец по-прежнему пишет ` ```mermaid ` в markdown, картинки руками не делаются и не коммитятся.
+- Прототип (2026-12-11, все 48 карточек): 87 из 90 схем за ≈ 4 с; SVG ≈ 25 KB, ≈ 5 KB gzip на схему. 3 схемы не разбираются самим mermaid (скобки в подписях без кавычек) — это ошибки контента, их правим кавычками при переносе.
+- Последствия: ноль JS в рантайме, начальный бандл и чанк раздела не растут; ошибка синтаксиса роняет сборку с id карточки. Сборке нужен Chromium: в CI шаг `npx playwright install` переезжает **до** `npm test`/`vite build`; локально он уже есть. Кеш на диске по хешу исходника — повторная сборка не запускает браузер. Цвета схем светлые (тема `neutral`): в тёмной теме схема лежит на светлой «бумажке» — подгонять цвета под тему YAGNI.
+- Отклонено: mermaid в браузере (вес, ошибки у зрителя); исходник как код (не картинка); ручной перегон в SVG скриптом с коммитом файлов (лишний шаг после каждой правки).
+
 #### 5. Сущности и связи
 
 | Сущность | Где живёт | Ключевые поля | Связи |
@@ -284,3 +291,54 @@ dangerouslySetInnerHTML вне ui/Html.tsx
 
 **Тесты.** `domain/extras.test.ts` (фикстура: паттерн без задач плана, нехватка дней, `resolve-only`; реальные данные: все разложены, не больше 8 в день, дни ⊂ `workdays`, L0 = якорь, снимок распределения, план = 62); компонентные — неделя, роадмап, «Сегодня», панель, регрессия `ProblemRow` без `variant`.
 
+
+#### 14. [TASK-005] System design: отдельный раздел и план W0–W14 (2026-12-11)
+
+Дизайн — `tasks/TASK-005/brainstorming-design.md` (ответы владельца Q1–Q4 от 2026-12-11; Q4 уточнён здесь: схемы рендерятся при сборке, ADR-010). 48 карточек SD живут отдельным скоупом: свой план, свой раздел `#/sd`, свой индекс. План алгоритмов, КТ, маршрут, метрики и «Сегодня» не меняются.
+
+**Размещение кода**
+
+| Что | Где | Почему |
+|---|---|---|
+| Контент | `content/system-design/plan.json` (фокус недель W0–W14, словарь тем `sd-*`, текст «После плана»); `content/system-design/cards/<id>-<slug>/design.md` (раскладка архива); `theory/<sd-id>.md` — позже | повторный импорт = распаковать архив поверх; архив `*.zip` в `.gitignore` |
+| Типы | `content/schema.ts`: `SdFrontmatter`, `SdPlan`; `site/src/content/types.ts`: `SdIndexItem`, `SdCard`, `SdIndex` | единый контракт, как у задач |
+| Компиляция | `site/build/content-core.ts`: `compileSdCard`, `buildSdIndex`, `crossCheckSd`, `SD_SECTIONS` | чистые функции, тестируются без Vite |
+| Схемы | `site/build/diagrams.ts` (новый, Node): `collectMermaid(texts)`, `renderDiagrams(sources, { cacheDir, render })` → `Map<hash, svg>`; rehype-плагин `rehypeDiagrams(map)` в `pipeline` | ADR-010; рендерер внедряется, юнит-тесты подставляют заглушку |
+| Плагин | `site/build/content-plugin.ts`: `virtual:sd-index` (отдельно от `virtual:content-index`), `design.md?sd` — чанк на карточку | индекс SD (≈ 4 KB gzip) не попадает в начальный бандл |
+| Рантайм контента | `site/src/content/sd.ts` (новый): `sdPlan`, `sdItems`, `sdById`, `sdWeeks`; `loaders.ts`/`hooks.ts`: `sdLoaders`, `useSdCard(id)` | импортировать `content/sd.ts` могут только `features/system-design` и `features/settings` (новая зона ESLint) |
+| Домен | `site/src/domain/sd.ts` (чистый): фильтры ↔ URL, `filterSd`, `sdNeighbours`, `sdTallyByWeek`, `sdFocusWeek(roadmap, plan, today)` | правило `domain/ is pure` |
+| Фича | `site/src/features/system-design/`: `SdPage` (`#/sd`, «По неделям · Списком»), `SdCardPage` (`#/sd/:id`), `SdRow` | новая фича; не импортирует другие фичи |
+| Общие компоненты | `ui/SolutionLock.tsx` (перенос `SolutionSpoiler` из `features/problem/Reveal.tsx`), `ui/OutcomeSegment.tsx` (плитки исхода, «Отменить», история, заметка из `features/problem/OutcomePanel.tsx`; подписи пропсами) | features/A ↛ features/B; `ProblemPage` переходит на них без изменения поведения |
+| Оболочка | `app/router.tsx` (маршруты `sd`, `sd/:id`), `app/Sidebar.tsx` (пункт «System design», `g s`), `ui/Icon.tsx` | пятый раздел |
+| Прогресс | общий `ProgressV1.problems[<sd-id>]`, исходы `clean/hint/unsolved` с подписями «Уверенно / С пробелами / Не вышло»; `knownIds` импорта = id задач ∪ id SD; счётчик в настройках разделён | Q2: схема не меняется, миграции нет |
+
+**Плагин и схемы (ADR-010)**
+
+- Конвейер остаётся синхронным (`processSync`), `compileAll(contentDir, { diagrams })` — тоже. Асинхронная часть — до него: `prepareDiagrams(contentDir, { cacheDir, render })` собирает исходники mermaid из карточек SD и рендерит недостающие одним пакетом в одной сессии Chromium (`createMermaidRenderer`, префикс `gpdiag`); id в каждом SVG затем переименовываются в `d-<ключ>` (`renameIds`), поэтому SVG не зависит от того, в каком пакете нарисован, и id уникальны на странице. Плагин хранит промис `prepareDiagrams → compileAll`; хуки `buildStart` и `load` — `async`. Без `diagrams` (юнит-тесты) блоки остаются кодом. Реализовано 2026-12-11.
+- `rehypeDiagrams` стоит **после** `rehype-sanitize` (иначе санитайзер вырежет SVG) и **до** `rehype-highlight`: заменяет `pre > code.language-mermaid` на `figure.diagram` с SVG как raw-узлом (`rehype-stringify` с `allowDangerousHtml`: raw-узлы есть только от этого плагина, сырой HTML из markdown `remark-rehype` отбрасывает раньше). Источник SVG — свой контент через mermaid с `securityLevel: 'strict'`; CSP запрещает инлайн-скрипты и обработчики, `style-src 'unsafe-inline'` уже разрешён для `<style>` внутри SVG. ADR-008 дополняется: «второй доверенный источник HTML — SVG mermaid, созданный при сборке».
+- Кеш: `site/node_modules/.cache/gprep-diagrams/<sha256(версия mermaid + конфиг + prefix + исходник)>.svg`. В dev правка карточки перерисовывает только изменённые схемы.
+- Ошибки: синтаксис mermaid → общий список ошибок контента (`<cardId>: схема N: <сообщение mermaid>`), сборка падает; нет Chromium → одна понятная ошибка «выполните `npx playwright install chromium`».
+- Стили: `.diagram` — светлая «бумажка» в обеих темах, `overflow-x: auto`, SVG в натуральную ширину (широкие LR-схемы прокручиваются, а не сжимаются до нечитаемого).
+
+**Ключевые решения**
+
+- **Отдельный скоуп — инвариант.** SD не входит в `problems`, `planProblems`, `problemsOn/OfWeek`, `extrasSchedule`, станции маршрута и КТ. Тест фиксирует 62 задачи плана и отсутствие id SD в `virtual:content-index`.
+- **Недели SD = недели роадмапа** (те же даты и праздники, `weekById`). Неделю задачи задаёт только `week` в её карточке; W0–W5 — недели теории (Q1), темы из `plan.json`, конспекты подключатся позже тем же механизмом.
+- **SD видно только в своём разделе** (Q3): «Сегодня», «Эта неделя», неделя и роадмап не меняются.
+- **Решение под замком**, как у задач; состояние «открыто» — в `reveal.solution`.
+- **`crossCheckSd`**: скелет секций, `id` ↔ папка ↔ `week`, `d ⇔ mandatory`, `L0 ⇔ 30 мин`, известные темы, id SD не пересекаются с id задач, схемы разбираются.
+
+**Безопасность.** Новых входов нет: контент свой, SVG создаётся при сборке (см. выше), заметки и импорт — как раньше (текст). CSP не меняется.
+
+**Производительность.** Начальный JS не меняется (128.5 из 200 KB gzip, проверяет `check:bundle`). Чанк раздела ≈ 4 KB gzip индекса + код страниц; чанк карточки ≈ 10–18 KB gzip HTML + ≈ 5 KB gzip на схему (в среднем 2 схемы). Сборка: +≈ 4 с на холодный рендер схем, 0 с с кешем.
+
+**Тесты.** `content-core`: `compileSdCard` и `crossCheckSd` на фикстурах и на реальных 48 карточках (с заглушкой рендерера); `diagrams.test.ts`: сбор блоков, ключ кеша, замена `pre` на `figure`, порядок с санитайзером; `domain/sd.test.ts`: фильтры, соседи, `sdFocusWeek` у границ плана; компонентные — раздел и карточка (замок, исход с подписями SD); e2e — открыть карточку, открыть решение, увидеть `figure.diagram svg`; регрессия: 62 задачи плана и `ProblemPage` на `ui/SolutionLock`.
+
+**Реализовано (2026-12-11).** Всё по таблице выше, с уточнениями:
+- `content/sd.ts` держит и индекс, и загрузчики карточек (`import.meta.glob(... ?sd)`), а не `content/loaders.ts`: так даже карта загрузчиков не попадает в начальный бандл. Зона ESLint запрещает импорт `content/sd.ts` всем, кроме `features/system-design` и `features/settings` (список фич читается из папки).
+- `ui/CardSection` — общий заголовок секции карточки (был локальным в `ProblemPage`).
+- `naturalWidth` при вставке SVG: ширина из `max-width` mermaid, без сжатия до колонки.
+- Горячие клавиши: пока `g` ждёт вторую букву, одиночные клавиши страницы молчат (`ui/hooks.ts`, общий `goSequence`): раньше `g t` на странице задачи запускал таймер, `g s` спрашивал бы решение.
+- Размеры: начальный JS 131.2 KB gzip (+0.4: пункт меню, иконка, общие компоненты); индекс SD — отдельный чанк ≈ 7.7 KB gzip (раздел и настройки); карточка 13–29 KB gzip, медиана ≈ 23 KB, со схемами.
+
+**CI.** `.github/workflows/deploy.yml`: «Install Playwright browsers» переносится перед `npm test -w site`; зависимости `site`: `mermaid-isomorphic` и `playwright` (пир-зависимость, та же версия, что `@playwright/test`) — только dev, в бандл не попадают.

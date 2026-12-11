@@ -310,3 +310,56 @@ export interface Roadmap {
   ladders: PatternLadder[];
   audit: { row: number; title: string }[];
 }
+
+// ---------- system-design/ (TASK-005): a separate scope, outside the algorithm plan ----------
+
+/** w00-d1 … w14-d2 (mandatory, by plan week) or ex-01 … (extra, outside the weeks). */
+export type SdId = string;
+/** A mandatory card lives in a plan week; every extra card lives in the «Дополнительно» pool. */
+export type SdWeekRef = WeekId | 'extra';
+export type SdTier = 'mandatory' | 'extra';
+/** L0 component (30 min), L1 frontend app, L2 system / backend (45 min). */
+export type SdLevel = 'L0' | 'L1' | 'L2';
+/** How sure we are that Google asks this topic: A sure … D no link found. */
+export type SdEvidence = 'A' | 'B' | 'C' | 'D';
+export type SdTopicId = `sd-${string}`;
+
+/** system-design/cards/<id>-<slug>/design.md frontmatter. */
+export interface SdFrontmatter {
+  id: SdId;
+  slug: string;
+  title: string;
+  week: SdWeekRef;
+  tier: SdTier;
+  level: SdLevel;
+  timer: 30 | 45;
+  evidence: SdEvidence;
+  evidence_note: string;
+  theory: SdTopicId[];
+  related?: { algorithms?: string[]; js?: string[] };
+  sources: { title: string; url: string | null; used: string }[]; // url null = not a web page (e.g. our own plan)
+}
+
+/** Body skeleton of a design card: H2 halves, each with its H3 subsections in this order. */
+export const SD_SECTIONS = {
+  'Задача': ['Prompt', 'Requirements given', 'Out of scope', 'Как это может звучать в Google', 'Как тренироваться'],
+  'Решение': [
+    'Ход ответа по минутам', 'Вопросы интервьюеру', 'Требования и оценки', 'Архитектура', 'Модель данных',
+    'Интерфейсы', 'Глубина', 'Если интервьюер уходит в бэкенд', 'Эксплуатация', 'Где попросят написать код',
+    'Follow-up вопросы', 'Частые ошибки', 'Уровни ответа', 'Чек-лист самопроверки', 'Источники',
+  ],
+} as const;
+
+export interface SdTopic { id: SdTopicId; title: string }
+export interface SdExtraGroup { title: string; ids: SdId[] }
+/** A week of the SD plan: same id and dates as the roadmap week. Every week has mandatory cards; W0–W5 also theory topics. */
+export interface SdWeek { id: WeekId; focus: string; topics: SdTopicId[]; note?: string }
+
+/** system-design/plan.json. */
+export interface SdPlan {
+  version: 1;
+  weeks: SdWeek[];   // exactly W0…W14, in order
+  topics: SdTopic[]; // every topic a card may reference
+  /** Extra cards: not in the weeks, grouped by theme. Every ex-NN card sits in exactly one group. */
+  extra: { title: string; note: string; groups: SdExtraGroup[] };
+}

@@ -5,7 +5,8 @@ import type { ProblemCard, TheoryDoc } from './types';
 
 const cache = new Map<string, Promise<unknown>>();
 
-function cached<T>(key: string, load: () => Promise<T>): Promise<T> {
+/** One promise per key, kept for the session; a failed load is forgotten so the next render retries. */
+export function cached<T>(key: string, load: () => Promise<T>): Promise<T> {
   let promise = cache.get(key) as Promise<T> | undefined;
   if (!promise) {
     promise = load().catch((e: unknown) => {

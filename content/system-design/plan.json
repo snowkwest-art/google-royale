@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "weeks": [
+    { "id": "W0", "focus": "Раунд и каркас ответа", "topics": ["sd-google-round", "sd-radio", "sd-component-api"] },
+    { "id": "W1", "focus": "Клиент и сеть", "topics": ["sd-rendering", "sd-network-api", "sd-client-cache", "sd-request-control"] },
+    { "id": "W2", "focus": "Данные и интерфейс", "topics": ["sd-state", "sd-lists", "sd-perf", "sd-a11y-i18n"] },
+    { "id": "W3", "focus": "Надёжность клиента", "topics": ["sd-security", "sd-media", "sd-offline", "sd-delivery"] },
+    { "id": "W4", "focus": "Реалтайм и совместная работа", "topics": ["sd-realtime", "sd-collab", "sd-canvas", "sd-video"] },
+    { "id": "W5", "focus": "Бэкенд", "topics": ["sd-big-ui", "sd-backend-1", "sd-backend-2", "sd-backend-3"] },
+    { "id": "W6", "focus": "Ленты и каталоги", "topics": [] },
+    { "id": "W7", "focus": "Сообщения и почта", "topics": [] },
+    { "id": "W8", "focus": "Медиа и карты", "topics": [] },
+    { "id": "W9", "focus": "Совместное редактирование", "topics": [] },
+    { "id": "W10", "focus": "Графика и холст", "topics": [] },
+    { "id": "W11", "focus": "Видео и аудио", "topics": [] },
+    { "id": "W12", "focus": "Видеозвонки", "topics": [] },
+    { "id": "W13", "focus": "Лимиты и большие таблицы", "topics": [] },
+    { "id": "W14", "focus": "Финал: совместная таблица", "topics": [] }
+  ],
+  "topics": [
+    { "id": "sd-google-round", "title": "Раунд в Google" },
+    { "id": "sd-radio", "title": "RADIO: каркас ответа" },
+    { "id": "sd-component-api", "title": "API компонента" },
+    { "id": "sd-rendering", "title": "Рендеринг" },
+    { "id": "sd-network-api", "title": "Сетевой API" },
+    { "id": "sd-client-cache", "title": "Клиентский кеш" },
+    { "id": "sd-request-control", "title": "Управление запросами" },
+    { "id": "sd-state", "title": "Состояние" },
+    { "id": "sd-lists", "title": "Списки и виртуализация" },
+    { "id": "sd-perf", "title": "Производительность" },
+    { "id": "sd-a11y-i18n", "title": "Доступность и i18n" },
+    { "id": "sd-security", "title": "Безопасность" },
+    { "id": "sd-media", "title": "Изображения и медиа" },
+    { "id": "sd-offline", "title": "Офлайн и синхронизация" },
+    { "id": "sd-delivery", "title": "Доставка и повторы" },
+    { "id": "sd-realtime", "title": "Реалтайм" },
+    { "id": "sd-collab", "title": "Совместное редактирование" },
+    { "id": "sd-canvas", "title": "Canvas и карты" },
+    { "id": "sd-video", "title": "Видео и аудио" },
+    { "id": "sd-big-ui", "title": "Большие интерфейсы" },
+    { "id": "sd-backend-1", "title": "Бэкенд: хранение и кеш" },
+    { "id": "sd-backend-2", "title": "Бэкенд: очереди и асинхронность" },
+    { "id": "sd-backend-3", "title": "Бэкенд: агрегаты и отчёты" }
+  ],
+  "extra": {
+    "title": "Дополнительно",
+    "note": "Не входят в план и не привязаны к неделям. Берите по теме, когда обязательная задача недели сделана.",
+    "groups": [
+      { "title": "Сайты и кеш", "ids": ["ex-01", "ex-02", "ex-03"] },
+      { "title": "Ленты и сообщения", "ids": ["ex-04", "ex-05", "ex-06", "ex-07", "ex-08"] },
+      { "title": "Карты и совместная работа", "ids": ["ex-09", "ex-10", "ex-11", "ex-12"] },
+      { "title": "Календарь, отчёты, видео", "ids": ["ex-13", "ex-14", "ex-15", "ex-16"] },
+      { "title": "Доски и инструменты", "ids": ["ex-17", "ex-18"] },
+      { "title": "Бэкенд-классика", "ids": ["ex-19", "ex-20", "ex-21", "ex-22", "ex-23", "ex-24", "ex-25", "ex-26", "ex-27"] }
+    ]
+  }
+}

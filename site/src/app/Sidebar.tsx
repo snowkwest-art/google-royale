@@ -19,6 +19,7 @@ const NAV: { to: string; label: string; icon: IconName; keys: string }[] = [
   { to: '/roadmap', label: 'Роадмап', icon: 'roadmap', keys: 'g r' },
   { to: '/problems', label: 'Задачи', icon: 'problems', keys: 'g p' },
   { to: '/patterns', label: 'Паттерны', icon: 'patterns', keys: 'g m' },
+  { to: '/sd', label: 'System design', icon: 'sd', keys: 'g s' }, // TASK-005: a separate scope
 ];
 
 /** The section a path belongs to (TASK-002, navigation rule 2): weeks and checkpoints live under the roadmap. */
@@ -27,6 +28,7 @@ function sectionOf(pathname: string): string {
   if (/^\/(roadmap|weeks|checkpoints)/.test(pathname)) return '/roadmap';
   if (pathname.startsWith('/problems')) return '/problems';
   if (pathname.startsWith('/patterns')) return '/patterns';
+  if (/^\/sd(\/|$)/.test(pathname)) return '/sd';
   return '';
 }
 
@@ -39,7 +41,7 @@ function contextWeek(pathname: string): string | null {
 }
 
 /**
- * FR-006 + TASK-002 (A-01): mini route and day line, four sections, this week by day,
+ * FR-006 + TASK-002 (A-01): mini route and day line, five sections (TASK-005: + system design), this week by day,
  * all weeks one line each, progress and settings at the bottom.
  */
 export function Sidebar({ onHelp }: { onHelp: () => void }) {

@@ -90,3 +90,18 @@ test.describe('at 1280 px', () => {
     expect(overflow).toBe(0);
   });
 });
+
+test('system design: the section opens on its week, a card shows its diagrams after the lock (TASK-005)', async ({ page }) => {
+  await page.goto('#/sd');
+  await expect(h1(page)).toHaveText('System design');
+  await expect(page.getByRole('region', { name: /^W1 · .* · сейчас$/ })).toBeVisible();
+  await page.getByRole('link', { name: /Modal Dialog/ }).click();
+  await expect(h1(page)).toHaveText('Modal Dialog');
+  const solution = page.getByRole('region', { name: 'Решение' });
+  await expect(solution.locator('figure.diagram svg')).toHaveCount(0);
+  await solution.getByRole('button', { name: 'Показать решение' }).click();
+  const diagram = solution.locator('figure.diagram svg').first();
+  await expect(diagram).toBeVisible();
+  // Drawn at its natural width (ADR-010): never squeezed below what mermaid laid out.
+  expect((await diagram.boundingBox())!.width).toBeGreaterThan(200);
+});

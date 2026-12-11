@@ -13,6 +13,7 @@ content/
   ladder/<id>-<slug>/problem.md     # необязательные ступени (генерируются из tools/ladder-src)
   theory/<pattern-id>.md
   booklets/Wxx.md      # генерируются из карточек
+  system-design/       # отдельный скоуп (TASK-005): plan.json (W0–W14) и cards/<id>-<slug>/design.md
 tools/                 # runner, testgen, verify, build-roadmap, build-booklets, build-ladder, test-lib
   ladder-src/          # исходники ступеней: условие, эталон, кейсы, независимая проверка check()
 site/
@@ -25,6 +26,8 @@ specs/, tasks/         # архитектура и задачи
 ## Требования
 
 Node 24 (`.nvmrc`). `npm install` в корне ставит зависимости `tools` и `site` (npm workspaces).
+
+Сборке, dev-серверу и тестам сайта нужен Chromium от Playwright: схемы mermaid из карточек system design рисуются в SVG при сборке (ADR-010). Один раз: `cd site && npx playwright install chromium`. Готовые SVG кешируются в `site/node_modules/.cache/gprep-diagrams`, повторная сборка браузер не запускает.
 
 ## Сайт
 
@@ -48,6 +51,8 @@ npm run verify -w tools         # линтер карточек + тесты + �
 npm run build:booklets -w tools # сборники (node tools/build-booklets.mjs [W0 W1 ... | pattern ...])
 npm run build:ladder -w tools   # content/ladder из tools/ladder-src (node tools/build-ladder.mjs [pattern ...])
 ```
+
+System design (`content/system-design/`) — отдельный план, не входит в 62 задачи, КТ и метрики. Карточки кладутся как есть (раскладка архива: распаковать поверх). Схемы пишутся блоком ` ```mermaid `, картинки руками не нужны; подписи со скобками берите в кавычки (`A -->|"f(x)"| B`), иначе mermaid их не разберёт и сборка упадёт с id карточки и номером схемы. Темы недель W0–W5 и их названия — в `plan.json`.
 
 Ступени (`roadmap.json` → `ladders`, `ladder_rules`) — необязательные задачи внутри паттерна: разогрев → лёгкие → вход в medium. Не входят в 62 задачи плана, не влияют на КТ и не перерешиваются. На сайте все уровни открыты, «Пропустить» ведёт к следующей ступени и ничего не отмечает. Править ступени в `tools/ladder-src`, не в `content/ladder`. `starter.js` у карточки необязателен: без него блок стартового кода не показывается. Лесенки есть у всех паттернов фазы 1, для W5–W10 они добавляются пакетами по неделям вместе с конспектом и карточками плана (TASK-004). В фазе 3 (W11–W14) лесенок нет: там смешанные задачи на таймер и перерешивание; решение пересматривается на КТ 2.
 

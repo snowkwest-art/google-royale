@@ -2,25 +2,90 @@
 //   virtual:content-index         -> ContentIndex  (initial chunk)
 //   <card dir>/problem.md?card    -> ProblemCard   (one lazy chunk per card)
 //   theory/<id>.md?theory         -> TheoryDoc     (one lazy chunk per doc)
+//   virtual:sd-index              -> SdIndex       (system design, TASK-005: only in the SD section's chunk)
+//   <sd card dir>/design.md?sd    -> SdCard        (one lazy chunk per card, diagrams already SVG)
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import path from 'node:path';
 import type { Plugin, ViteDevServer } from 'vite';
-import { buildIndex, compileCard, compileTheory, crossCheck, ladderListHref, normalizeEol } from './content-core.ts';
-import type { CardFrontmatter, ContentIndex, ProblemCard, Roadmap, TheoryDoc } from '../src/content/types';
+import {
+  buildIndex, buildSdIndex, checkSdExtraGroups, checkSdPlan, compileCard, compileSdCard, compileTheory, crossCheck, crossCheckSd,
+  ladderListHref, normalizeEol,
+} from './content-core.ts';
+import { chromiumRenderer, collectMermaid, renderDiagrams, type DiagramJob, type DiagramSet, type RenderFn } from './diagrams.ts';
+import { parseProblemMd } from '../../tools/verify.mjs';
+import type {
+  CardFrontmatter, ContentIndex, ProblemCard, Roadmap, SdCard, SdFrontmatter, SdIndex, SdPlan, TheoryDoc,
+} from '../src/content/types';
 
 const VIRTUAL_INDEX = 'virtual:content-index';
 const RESOLVED_INDEX = '\0' + VIRTUAL_INDEX;
+const VIRTUAL_SD = 'virtual:sd-index';
+const RESOLVED_SD = '\0' + VIRTUAL_SD;
+const SD_DIR = 'system-design';
 
 export interface CompiledContent {
   index: ContentIndex;
   cards: Map<string, ProblemCard>; // key: absolute posix path of problem.md
   theory: Map<string, TheoryDoc>;  // key: absolute posix path of theory/<id>.md
+  sd: { index: SdIndex; cards: Map<string, SdCard> }; // key: absolute posix path of design.md
 }
 
 const posix = (p: string) => p.split(path.sep).join('/');
 
-/** Compile everything and run every content check. Throws one error listing all problems. */
-export function compileAll(contentDir: string): CompiledContent {
+/** The SD card folders, sorted; empty when content/ has no system-design/. */
+function sdCardDirs(contentDir: string): string[] {
+  const root = path.join(contentDir, SD_DIR, 'cards');
+  return existsSync(root) ? readdirSync(root).filter((d) => existsSync(path.join(root, d, 'design.md'))).sort() : [];
+}
+
+/** Every mermaid block of the SD cards, owned by its card id. A card that does not parse is skipped here: compileAll reports it. */
+export function collectSdDiagrams(contentDir: string): DiagramJob[] {
+  return sdCardDirs(contentDir).flatMap((dir) => {
+    try {
+      const { fm, body } = parseProblemMd(readFileSync(path.join(contentDir, SD_DIR, 'cards', dir, 'design.md'), 'utf8')) as {
+        fm: SdFrontmatter; body: string;
+      };
+      return collectMermaid(body).map((source, i) => ({ owner: String(fm.id), n: i + 1, source }));
+    } catch {
+      return [];
+    }
+  });
+}
+
+/** The SD scope: plan, cards and their checks. Never touches `problems`: the scopes do not mix (§14). */
+function compileSd(
+  contentDir: string, roadmap: Omit<Roadmap, 'audit'>, takenIds: ReadonlySet<string>,
+  diagrams: DiagramSet | undefined, errors: string[],
+): CompiledContent['sd'] {
+  const cards = new Map<string, SdCard>();
+  const planFile = path.join(contentDir, SD_DIR, 'plan.json');
+  if (!existsSync(planFile)) return { index: { plan: { version: 1, weeks: [], topics: [], extra: { title: '', note: '', groups: [] } }, items: [], topicIds: [] }, cards };
+  const plan = JSON.parse(readFileSync(planFile, 'utf8')) as SdPlan;
+  errors.push(...checkSdPlan(plan, roadmap.weeks.map((w) => w.id)));
+  if (diagrams) errors.push(...diagrams.errors);
+  const fms: SdFrontmatter[] = [];
+  for (const dir of sdCardDirs(contentDir)) {
+    const file = path.join(contentDir, SD_DIR, 'cards', dir, 'design.md');
+    try {
+      const card = compileSdCard(readFileSync(file, 'utf8'), diagrams?.svgs);
+      const fm = card.frontmatter;
+      if (fms.some((f) => f.id === fm.id)) errors.push(`${dir}: duplicate system design id ${fm.id}`);
+      errors.push(...crossCheckSd(fm, dir, { plan, takenIds }));
+      cards.set(posix(file), card);
+      fms.push(fm);
+    } catch (e) {
+      errors.push(`system-design/${dir}: ${(e as Error).message}`);
+    }
+  }
+  errors.push(...checkSdExtraGroups(plan, fms.map((f) => f.id)));
+  return { index: { plan, items: buildSdIndex(fms), topicIds: [] }, cards };
+}
+
+/**
+ * Compile everything and run every content check. Throws one error listing all problems.
+ * `diagrams` are the SVGs for the SD cards' mermaid blocks (prepareDiagrams); without them the blocks stay code.
+ */
+export function compileAll(contentDir: string, { diagrams }: { diagrams?: DiagramSet } = {}): CompiledContent {
   const read = (...p: string[]) => normalizeEol(readFileSync(path.join(contentDir, ...p), 'utf8'));
   const { audit: _audit, ...roadmap } = JSON.parse(read('roadmap.json')) as Roadmap;
   const errors: string[] = [];
@@ -75,37 +140,60 @@ export function compileAll(contentDir: string): CompiledContent {
     }
   }
 
+  const sd = compileSd(contentDir, roadmap, problemIds, diagrams, errors);
+
   if (errors.length) throw new Error(`content check failed:\n  - ${errors.join('\n  - ')}`);
   const theoryIds = [...theory.values()].map((t) => t.frontmatter.id);
-  return { index: { roadmap, problems, theoryIds }, cards, theory };
+  return { index: { roadmap, problems, theoryIds }, cards, theory, sd };
 }
 
-export function contentPlugin({ contentDir }: { contentDir: string }): Plugin {
-  let compiled: CompiledContent | null = null;
-  const get = () => (compiled ??= compileAll(contentDir));
+const DEFAULT_CACHE = path.resolve(import.meta.dirname, '../node_modules/.cache/gprep-diagrams');
+
+/** SVGs for every SD diagram: from the disk cache, the rest drawn in one Chromium session (ADR-010). */
+export const prepareDiagrams = (contentDir: string, opts: { cacheDir: string | null; render: RenderFn }) =>
+  renderDiagrams(collectSdDiagrams(contentDir), opts);
+
+export function contentPlugin({ contentDir, render = chromiumRenderer(), cacheDir = DEFAULT_CACHE }: {
+  contentDir: string;
+  render?: RenderFn;          // tests pass a stub; the default drives Chromium
+  cacheDir?: string | null;   // null = no disk cache
+}): Plugin {
+  // A promise: diagrams are drawn asynchronously before the (synchronous) compile.
+  let compiled: Promise<CompiledContent> | null = null;
+  const get = () =>
+    (compiled ??= prepareDiagrams(contentDir, { cacheDir, render }).then((diagrams) => compileAll(contentDir, { diagrams })));
   return {
     name: 'gprep-content',
     enforce: 'pre',
     resolveId(id) {
       if (id === VIRTUAL_INDEX) return RESOLVED_INDEX;
+      if (id === VIRTUAL_SD) return RESOLVED_SD;
     },
-    load(id) {
-      if (id === RESOLVED_INDEX) return `export default ${JSON.stringify(get().index)};`;
+    async load(id) {
+      if (id === RESOLVED_INDEX) return `export default ${JSON.stringify((await get()).index)};`;
+      if (id === RESOLVED_SD) return `export default ${JSON.stringify((await get()).sd.index)};`;
       const [file, query] = id.split('?');
+      if (query !== 'card' && query !== 'theory' && query !== 'sd') return;
+      const all = await get();
+      if (query === 'sd') {
+        const card = all.sd.cards.get(posix(file));
+        if (!card) throw new Error(`no compiled system design card for ${file}`);
+        return `export default ${JSON.stringify(card)};`;
+      }
       if (query === 'card') {
-        const card = get().cards.get(posix(file));
+        const card = all.cards.get(posix(file));
         if (!card) throw new Error(`no compiled card for ${file}`);
         return `export default ${JSON.stringify(card)};`;
       }
       if (query === 'theory') {
-        const doc = get().theory.get(posix(file));
+        const doc = all.theory.get(posix(file));
         if (!doc) throw new Error(`no compiled theory for ${file}`);
         return `export default ${JSON.stringify(doc)};`;
       }
     },
-    buildStart() {
+    async buildStart() {
       compiled = null;
-      get(); // fail fast on any content error
+      await get(); // fail fast on any content error
     },
     configureServer(server: ViteDevServer) {
       server.watcher.add(contentDir);

@@ -3,6 +3,7 @@
 import type {
   Roadmap, ProblemFrontmatter, LadderFrontmatter, LadderLevel, TheoryFrontmatter, ProblemSource,
   WeekId, Phase, Format, PatternId, ProblemId, ISODate,
+  SdFrontmatter, SdId, SdWeekRef, SdTier, SdLevel, SdEvidence, SdTopicId, SdPlan,
 } from '../../../content/schema';
 
 export type {
@@ -64,4 +65,41 @@ export interface ContentIndex {
   roadmap: SiteRoadmap;
   problems: ProblemIndexItem[];
   theoryIds: PatternId[];
+}
+
+// ---------- system design (TASK-005): own index and chunks, never part of `problems` ----------
+
+export type {
+  SdId, SdWeekRef, SdTier, SdLevel, SdEvidence, SdTopicId, SdFrontmatter, SdTopic, SdWeek, SdPlan, SdExtraGroup,
+} from '../../../content/schema';
+
+export interface SdIndexItem {
+  id: SdId;
+  title: string;
+  week: SdWeekRef;
+  tier: SdTier;
+  level: SdLevel;
+  timer: number;
+  evidence: SdEvidence;
+  evidenceNote: string;
+  theory: SdTopicId[];
+  algorithms: string[];
+  js: string[];
+  order: number; // position in the SD plan: week, then mandatory before extra, then number
+}
+
+export interface SdSection { html: string; toc: Heading[] }
+
+export interface SdCard {
+  frontmatter: SdFrontmatter;
+  task: SdSection;
+  solution: SdSection;
+  diagrams: number; // mermaid blocks rendered to SVG at build time (ADR-010)
+  links: string[];
+}
+
+export interface SdIndex {
+  plan: SdPlan;
+  items: SdIndexItem[];
+  topicIds: SdTopicId[]; // topics that already have a conspectus (none yet)
 }

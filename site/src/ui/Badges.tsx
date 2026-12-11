@@ -10,10 +10,12 @@ import { FORMAT_LABEL, STATUS_LABEL } from './labels';
  * Status mark: shape and colour (WCAG 1.4.1). Ring = not started, half = with a hint,
  * filled circle with a tick = clean, square = unsolved. `decorative` hides it when a label already says it.
  */
-export function StatusDot({ status, decorative = false }: { status: Status; decorative?: boolean }) {
+export function StatusDot({ status, decorative = false, labels = STATUS_LABEL }: {
+  status: Status; decorative?: boolean; labels?: Record<Status, string>; // system design has its own words
+}) {
   const a11y = decorative
     ? { 'aria-hidden': true as const }
-    : { role: 'img', 'aria-label': STATUS_LABEL[status], title: STATUS_LABEL[status] };
+    : { role: 'img', 'aria-label': labels[status], title: labels[status] };
   return (
     <span className={`sm sm--${status}`} {...a11y}>
       {status === 'clean' && (
@@ -23,8 +25,8 @@ export function StatusDot({ status, decorative = false }: { status: Status; deco
   );
 }
 
-export function StatusBadge({ status }: { status: Status }) {
-  return <span className={`badge badge--${status}`}>{STATUS_LABEL[status]}</span>;
+export function StatusBadge({ status, labels = STATUS_LABEL }: { status: Status; labels?: Record<Status, string> }) {
+  return <span className={`badge badge--${status}`}>{labels[status]}</span>;
 }
 
 const FORMAT_ICON: Partial<Record<Format, 'group' | 'timer'>> = { group: 'group', timed: 'timer' };

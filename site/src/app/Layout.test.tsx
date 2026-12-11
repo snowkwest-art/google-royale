@@ -9,7 +9,7 @@ describe('app shell', () => {
     expect(await screen.findByRole('heading', { name: 'Страница не найдена' })).toBeInTheDocument();
     const sections = screen.getByRole('navigation', { name: 'Разделы' });
     expect(within(sections).getAllByRole('link').map((a) => a.getAttribute('aria-label'))).toEqual(
-      ['Сегодня', 'Роадмап', 'Задачи', 'Паттерны'],
+      ['Сегодня', 'Роадмап', 'Задачи', 'Паттерны', 'System design'],
     );
     expect(screen.getByRole('link', { name: 'Настройки' })).toHaveAttribute('href', '/settings');
   });
