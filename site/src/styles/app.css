@@ -291,6 +291,8 @@ textarea { width: 100%; resize: vertical; }
   border: 1px solid var(--rule); border-radius: var(--r-pill); background: var(--paper-raised); cursor: pointer;
 }
 .chip:hover { border-color: var(--rule-strong); text-decoration: none; }
+/* A label, not a control: no pointer, no hover (SD topics and plain notes on a card). */
+.chip--static, .chip--static:hover { cursor: default; border-color: var(--rule); }
 .chip--pattern::before { content: ''; width: 6px; height: 6px; border-radius: 1px; background: var(--ink-2); transform: rotate(45deg); }
 .chip--active { background: var(--pen-wash); border-color: var(--pen); color: var(--pen); }
 .chip--active .icon { width: 13px; height: 13px; }
@@ -741,11 +743,12 @@ textarea { width: 100%; resize: vertical; }
 .tp > .tabs { flex: none; padding: 0 var(--s-3); }
 .tp__body { flex: 1; min-height: 0; overflow: auto; padding: var(--s-3); display: grid; gap: var(--s-3); align-content: start; }
 .tp__chips { display: flex; flex-wrap: wrap; gap: var(--s-2); align-items: center; }
-.chip { padding: 4px 10px; border: 1px solid var(--rule-strong); border-radius: var(--r-pill); background: var(--paper-raised); font: 500 12px var(--font-mono); cursor: pointer; }
-.chip[aria-pressed='true'] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
-.chip--own { border-style: dashed; }
-.chip.is-bad { border-color: var(--danger); color: var(--danger); }
-.chip.is-bad[aria-pressed='true'] { background: var(--danger); color: var(--on-status); }
+/* Case chips of the tests panel. Scoped: a bare .chip here restyled every chip of the site (patterns, SD topics). */
+.tp__chips .chip { padding: 4px 10px; border: 1px solid var(--rule-strong); border-radius: var(--r-pill); background: var(--paper-raised); font: 500 12px var(--font-mono); cursor: pointer; }
+.tp__chips .chip[aria-pressed='true'] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.tp__chips .chip--own { border-style: dashed; }
+.tp__chips .chip.is-bad { border-color: var(--danger); color: var(--danger); }
+.tp__chips .chip.is-bad[aria-pressed='true'] { background: var(--danger); color: var(--on-status); }
 .tp__form { display: grid; gap: var(--s-3); }
 .tp__field { display: grid; gap: 4px; }
 .tp__label { font-size: 13px; }

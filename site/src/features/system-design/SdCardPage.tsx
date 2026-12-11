@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 import { roadmap, weekById } from '../../content';
 import { sdById, sdGroupTitle, sdItems, sdTopicTitle, useSdCard } from '../../content/sd';
@@ -70,6 +70,8 @@ function SdView({ item }: { item: SdIndexItem }) {
   const { prev, next } = sdNeighbours(sdItems, item.id);
   const opened = pp?.reveal?.solution ?? false;
   const [asking, setAsking] = useState(false);
+  // A stable array: SectionToc re-observes the headings only when the list really changes.
+  const toc = useMemo(() => (card ? tocFor(card, opened) : []), [card, opened]);
 
   useHotkey('j', () => next && navigate(`/sd/${next.id}`));
   useHotkey('k', () => prev && navigate(`/sd/${prev.id}`));
@@ -103,14 +105,14 @@ function SdView({ item }: { item: SdIndexItem }) {
             </p>
             <p className="t-small meta">{item.evidenceNote}</p>
             <p className="chips-inline">
-              {item.theory.map((t) => <span key={t} className="chip" title={t}>{sdTopicTitle(t)}</span>)}
+              {item.theory.map((t) => <span key={t} className="chip chip--static" title={t}>{sdTopicTitle(t)}</span>)}
               {item.algorithms.map((a) => {
                 const w = algoWeekRef(a, WEEK_IDS);
                 return w
                   ? <Link key={a} className="chip" to={`/weeks/${w}`}>алгоритмы: {a}</Link>
-                  : <span key={a} className="chip">алгоритмы: {a}</span>;
+                  : <span key={a} className="chip chip--static">алгоритмы: {a}</span>;
               })}
-              {item.js.map((j) => <span key={j} className="chip">JS: {j}</span>)}
+              {item.js.map((j) => <span key={j} className="chip chip--static">JS: {j}</span>)}
             </p>
           </header>
           <CardSection id="sd-task" title="Задача"><Html html={card.task.html} /></CardSection>
@@ -141,7 +143,7 @@ function SdView({ item }: { item: SdIndexItem }) {
           </section>
           <SdOutcome item={item} />
           <section className="rail__block rail__block--toc">
-            <SectionToc items={tocFor(card, opened)} />
+            <SectionToc items={toc} />
           </section>
         </aside>
       </div>

@@ -18,10 +18,11 @@ export const formatRange = (from: ISODate, to: ISODate) => `${formatShort(from)}
 export const formatStamp = (isoTimestamp: string) => stampFmt.format(new Date(isoTimestamp));
 
 /** "~1 ч 50 мин", "~30 мин": a rough total, so always with a tilde. */
-export function formatMinutes(min: number): string {
+/** «~1 ч 30 мин» for an estimate; `exact` drops the tilde (a sum of fixed timers). */
+export function formatMinutes(min: number, { exact = false }: { exact?: boolean } = {}): string {
   const h = Math.floor(min / 60);
   const m = min % 60;
-  return `~${h ? `${h} ч` : ''}${h && m ? ' ' : ''}${m || !h ? `${m} мин` : ''}`;
+  return `${exact ? '' : '~'}${h ? `${h} ч` : ''}${h && m ? ' ' : ''}${m || !h ? `${m} мин` : ''}`;
 }
 
 /** plural(5, 'день', 'дня', 'дней') -> 'дней' */

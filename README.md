@@ -27,7 +27,7 @@ specs/, tasks/         # архитектура и задачи
 
 Node 24 (`.nvmrc`). `npm install` в корне ставит зависимости `tools` и `site` (npm workspaces).
 
-Сборке, dev-серверу и тестам сайта нужен Chromium от Playwright: схемы mermaid из карточек system design рисуются в SVG при сборке (ADR-013). Один раз: `cd site && npx playwright install chromium`. Готовые SVG кешируются в `site/node_modules/.cache/gprep-diagrams`, повторная сборка браузер не запускает.
+Сборке и тестам сайта нужен Chromium от Playwright: схемы mermaid из карточек system design рисуются в SVG при сборке (ADR-013). Один раз: `cd site && npx playwright install chromium`. Dev-сервер без Chromium не падает: схемы показываются кодом, в консоли предупреждение. Готовые SVG кешируются в `site/node_modules/.cache/gprep-diagrams` (лишние удаляются сами), повторная сборка браузер не запускает.
 
 ## Сайт
 

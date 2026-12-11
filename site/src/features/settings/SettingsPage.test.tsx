@@ -46,6 +46,7 @@ describe('SettingsPage', () => {
     renderApp('/settings');
     await screen.findByRole('heading', { name: 'Настройки' });
     await userEvent.upload(fileInput(), file(exportProgress(incoming).json));
+    expect(await screen.findByText(/В файле отметки по 1 задача и 1 карточке system design/)).toBeInTheDocument();
     await userEvent.click(await screen.findByRole('button', { name: 'Заменить' }));
     expect(statusOf(progressStore.getState().progress, 'w06-d1')).toBe('hint');
     expect(screen.getByText(/Отметки по 1 задача и 1 карточке system design/)).toBeInTheDocument();

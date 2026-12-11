@@ -312,7 +312,14 @@ export function checkSdPlan(plan: SdPlan, roadmapWeekIds: readonly string[]): st
   for (const t of placed) if (!known.has(t)) errors.push(`plan.json: unknown topic ${t}`);
   for (const t of new Set(placed)) if (placed.indexOf(t) !== placed.lastIndexOf(t)) errors.push(`plan.json: topic ${t} is in two weeks`);
   for (const t of known) if (!placed.includes(t)) errors.push(`plan.json: topic ${t} is in no week`);
-  const grouped = (plan.extra?.groups ?? []).flatMap((g) => g.ids);
+  const extra = plan.extra as Partial<SdPlan['extra']> | undefined;
+  if (!extra || typeof extra.title !== 'string' || typeof extra.note !== 'string' || !Array.isArray(extra.groups)) {
+    errors.push('plan.json: extra must be { title, note, groups: [{ title, ids }] }');
+    return errors;
+  }
+  const titles = extra.groups.map((g) => g.title);
+  for (const t of new Set(titles)) if (titles.indexOf(t) !== titles.lastIndexOf(t)) errors.push(`plan.json: extra group title «${t}» is used twice`);
+  const grouped = extra.groups.flatMap((g) => g.ids);
   for (const id of grouped) if (!/^ex-\d{2}$/.test(id)) errors.push(`plan.json: extra group lists ${id}, not an ex-NN card`);
   for (const id of new Set(grouped)) if (grouped.indexOf(id) !== grouped.lastIndexOf(id)) errors.push(`plan.json: ${id} is in two extra groups`);
   return errors;
@@ -330,13 +337,12 @@ export function checkSdExtraGroups(plan: SdPlan, cardIds: readonly string[]): st
 const sdWeekOfId = (id: string) => (id.startsWith('ex-') ? 'extra' : `W${Number(id.slice(1, 3))}`);
 
 /** Card frontmatter against its folder, its own id and the plan. Returns the mismatches (empty = ok). */
-export function crossCheckSd(fm: SdFrontmatter, dir: string, ctx: { plan: SdPlan; takenIds: ReadonlySet<string> }): string[] {
+export function crossCheckSd(fm: SdFrontmatter, dir: string, ctx: { plan: SdPlan }): string[] {
   const id = String(fm.id);
   if (!SD_ID.test(id)) return [`${dir}: id ${id} must look like w00-d1 or ex-01`];
   const errors: string[] = [];
   const err = (msg: string) => errors.push(`${id}: ${msg}`);
   if (dir !== `${id}-${fm.slug}`) err(`folder must be ${id}-${fm.slug}, got ${dir}`);
-  if (ctx.takenIds.has(id)) err('id is already used by a problem or a ladder step');
   if (fm.week !== sdWeekOfId(id)) err(`week is ${fm.week}, the id says ${sdWeekOfId(id)}`);
   const tier = id.startsWith('ex-') ? 'extra' : 'mandatory';
   if (fm.tier !== tier) err(`tier is ${fm.tier}, the id says ${tier}`);
@@ -346,12 +352,15 @@ export function crossCheckSd(fm: SdFrontmatter, dir: string, ctx: { plan: SdPlan
   if (!fm.title || !fm.evidence_note) err('title and evidence_note are required');
   const topics = new Set(ctx.plan.topics.map((t) => t.id));
   for (const t of fm.theory ?? []) if (!topics.has(t)) err(`unknown theory topic ${t} (not in plan.json)`);
-  // A mandatory card comes no earlier than the theory it relies on.
+  // A mandatory card comes no earlier than the theory it relies on (positions in the plan, so a typo cannot slip by).
   if (fm.week !== 'extra') {
-    const weekNo = (w: string) => Number(w.slice(1));
-    for (const t of fm.theory ?? []) {
-      const at = ctx.plan.weeks.find((w) => w.topics.includes(t));
-      if (at && weekNo(at.id) > weekNo(fm.week)) err(`theory ${t} is in ${at.id}, after the card's week ${fm.week}`);
+    const pos = (week: string) => ctx.plan.weeks.findIndex((w) => w.id === week);
+    if (pos(fm.week) < 0) err(`week ${fm.week} is not in plan.json`);
+    else {
+      for (const t of fm.theory ?? []) {
+        const at = ctx.plan.weeks.find((w) => w.topics.includes(t));
+        if (at && pos(at.id) > pos(fm.week)) err(`theory ${t} is in ${at.id}, after the card's week ${fm.week}`);
+      }
     }
   }
   if (!fm.sources?.length) err('sources are empty');
@@ -368,9 +377,7 @@ const sdNumber = (id: string) => Number(id.match(/\d+$/)![0]);
 export function buildSdIndex(fms: readonly SdFrontmatter[]): SdIndexItem[] {
   return [...fms]
     .sort((a, b) =>
-      sdWeekRank(a.week) - sdWeekRank(b.week) ||
-      Number(a.tier === 'extra') - Number(b.tier === 'extra') ||
-      sdNumber(a.id) - sdNumber(b.id))
+      sdWeekRank(a.week) - sdWeekRank(b.week) || sdNumber(a.id) - sdNumber(b.id))
     .map((fm, i): SdIndexItem => ({
       id: fm.id, title: fm.title, week: fm.week, tier: fm.tier, level: fm.level, timer: fm.timer,
       evidence: fm.evidence, evidenceNote: fm.evidence_note, theory: fm.theory ?? [],

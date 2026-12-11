@@ -1,5 +1,5 @@
-import { useEffect } from 'react';
-import { useSearchParams } from 'react-router';
+import { useEffect, useLayoutEffect } from 'react';
+import { useNavigationType, useSearchParams } from 'react-router';
 import { roadmap, weekById } from '../../content';
 import { sdExtraGroups, sdItems, sdItemsOfWeek, sdPlan, sdTopicTitle, sdTopicUsage } from '../../content/sd';
 import type { SdWeek } from '../../content/types';
@@ -39,11 +39,18 @@ function TheoryTopics({ week }: { week: SdWeek }) {
   );
 }
 
+/** Where the weeks view was left: Back from a card returns there instead of jumping to the current week. */
+let savedScroll: number | null = null;
+
 function WeeksView({ status, focus }: { status: (id: string) => ReturnType<typeof statusOf>; focus: string }) {
-  // After Layout's scroll-to-top (a layout effect), bring the current week up.
+  const back = useNavigationType() === 'POP';
+  // After Layout's scroll-to-top (a layout effect): Back restores the old place, any other way in opens the current week.
   useEffect(() => {
-    document.getElementById(`sd-${focus}`)?.scrollIntoView?.({ block: 'start' });
-  }, [focus]);
+    if (back && savedScroll !== null) window.scrollTo(0, savedScroll);
+    else document.getElementById(`sd-${focus}`)?.scrollIntoView?.({ block: 'start' });
+  }, [focus, back]);
+  // Read before the next page's Layout scrolls to the top.
+  useLayoutEffect(() => () => { savedScroll = window.scrollY; }, []);
   const extra = sdItemsOfWeek('extra');
   return (
     <>
@@ -112,7 +119,7 @@ function ListView({ filters, onChange, status }: {
       <div className="sd-filters" role="search">
         <label className="search">
           <span className="sr-only">Поиск по названию и id</span>
-          <input type="search" value={filters.q} placeholder="Поиск: chat, w07-d1…" onChange={(e) => set({ q: e.target.value })} />
+          <input type="search" name="q" autoComplete="off" spellCheck={false} value={filters.q} placeholder="Поиск: chat, w07-d1…" onChange={(e) => set({ q: e.target.value })} />
         </label>
         <Select label="Неделя" value={filters.week} onChange={(week) => set({ week })}
           options={[...SD_WEEK_IDS.filter((w) => sdItemsOfWeek(w).length).map((w) => ({ value: w, label: w })), { value: 'extra' as const, label: 'доп.' }]} />
@@ -151,7 +158,7 @@ export default function SdPage() {
         <h1 className="t-h1">System design</h1>
         <p className="meta-line mono">
           <span>{tallyText(all)}</span>
-          <span>{formatMinutes(mandatoryMinutes).replace('~', '≈ ')} обязательных по таймеру</span>
+          <span>{formatMinutes(mandatoryMinutes, { exact: true })} обязательных по таймеру</span>
         </p>
         <p className="t-small meta">Не входит в план алгоритмов, КТ и прогресс плана. Каждую неделю — обязательная задача, в W0–W5 ещё и теория; доп. задачи — отдельно, внизу.</p>
       </header>

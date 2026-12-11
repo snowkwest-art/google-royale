@@ -69,4 +69,16 @@ describe('useGoKeys with a page shortcut on the same letter', () => {
     fireEvent.keyDown(window, { key: 't' });
     expect(onTimer).toHaveBeenCalledTimes(1);
   });
+
+  it('a key after g that is not a go key still reaches the page: g j = j', () => {
+    const onJ = vi.fn();
+    function PageWithJ() {
+      useHotkey('j', onJ);
+      return <GoProbe onT={vi.fn()} />;
+    }
+    render(<PageWithJ />);
+    fireEvent.keyDown(window, { key: 'g' });
+    fireEvent.keyDown(window, { key: 'j' });
+    expect(onJ).toHaveBeenCalledTimes(1);
+  });
 });

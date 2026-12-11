@@ -23,7 +23,9 @@ describe('SdCardPage', () => {
 
     await userEvent.click(within(solution()).getByRole('button', { name: 'Показать решение' }));
     expect(within(solution()).getByRole('heading', { name: 'Архитектура' })).toBeInTheDocument();
-    expect(solution().querySelector('figure.diagram svg')).not.toBeNull();
+    const figure = within(solution()).getAllByRole('figure')[0];
+    expect(figure).toHaveAttribute('tabindex', '0'); // a wide diagram scrolls: the keyboard must reach it
+    expect(within(figure).getByRole('img', { name: /^Схема 1, / })).toBeInTheDocument();
     expect(solution().querySelector('code.language-mermaid')).toBeNull();
     expect(screen.getByRole('button', { name: 'Чек-лист самопроверки' })).toBeInTheDocument();
   });

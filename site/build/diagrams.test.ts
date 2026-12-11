@@ -1,8 +1,10 @@
-import { mkdtempSync, readdirSync } from 'node:fs';
+import { mkdtempSync, readdirSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
-import { collectMermaid, diagramKey, naturalWidth, renameIds, renderDiagrams, RENDER_PREFIX, type RenderFn } from './diagrams';
+import {
+  collectMermaid, diagramKey, diagramLabel, labelSvg, naturalWidth, renameIds, renderDiagrams, RENDER_PREFIX, type RenderFn,
+} from './diagrams';
 import { compileMarkdown } from './content-core';
 
 const FLOW = 'flowchart LR\n  A --> B';
@@ -26,6 +28,29 @@ describe('collectMermaid', () => {
   it('finds fenced mermaid blocks in order and skips other code', () => {
     const text = md(FLOW, 'sequenceDiagram\n  A->>B: hi') + '\n\n```js\nconst a = 1;\n```\n';
     expect(collectMermaid(text)).toEqual([FLOW, 'sequenceDiagram\n  A->>B: hi']);
+  });
+
+  it('finds what the page renders too: an indented fence, a ~~~ fence, a fence inside a list', () => {
+    const fence = '```';
+    const text = `  ${fence}mermaid\n  ${FLOW}\n  ${fence}\n\n~~~mermaid\nstateDiagram-v2\n  A --> B\n~~~\n\n- item\n\n  ${fence}mermaid\n  erDiagram\n  ${fence}\n`;
+    // Markdown strips the fence's indent from its lines, as the page does.
+    expect(collectMermaid(text)).toEqual(['flowchart LR\nA --> B', 'stateDiagram-v2\n  A --> B', 'erDiagram']);
+    // Same keys as the rendered page: every block gets its SVG.
+    const svgs = new Map(collectMermaid(text).map((src) => [diagramKey('x', src), '<svg></svg>']));
+    expect(() => compileMarkdown(text, { diagrams: { svgs, owner: 'x' } })).not.toThrow();
+  });
+});
+
+describe('diagram labels', () => {
+  it('names a diagram by its number and kind', () => {
+    expect(diagramLabel(2, 'sequenceDiagram\n  A->>B: hi')).toBe('Схема 2, диаграмма последовательности');
+    expect(diagramLabel(1, FLOW)).toBe('Схема 1, блок-схема');
+    expect(diagramLabel(3, 'journey\n  title x')).toBe('Схема 3');
+  });
+
+  it("makes the SVG one image with that name instead of mermaid's document role", () => {
+    const svg = '<svg id="d-1" role="graphics-document document" aria-roledescription="flowchart-v2"><g/></svg>';
+    expect(labelSvg(svg, 'Схема 1, "блок"')).toBe('<svg role="img" aria-label="Схема 1, &quot;блок&quot;" id="d-1" aria-roledescription="flowchart-v2"><g/></svg>');
   });
 });
 
@@ -61,6 +86,14 @@ describe('renderDiagrams', () => {
     expect(b.svgs).toEqual(a.svgs);
   });
 
+  it('drops cached SVGs that no diagram uses any more, and leaves other files alone', async () => {
+    const cacheDir = mkdtempSync(path.join(tmpdir(), 'gprep-diagrams-'));
+    await renderDiagrams([{ owner: 'w00-d1', n: 1, source: FLOW }, { owner: 'w00-d1', n: 2, source: 'flowchart TB\n  X' }], { cacheDir, render: echo() });
+    writeFileSync(path.join(cacheDir, 'notes.txt'), 'keep');
+    await renderDiagrams([{ owner: 'w00-d1', n: 1, source: FLOW }], { cacheDir, render: echo() });
+    expect(readdirSync(cacheDir).sort()).toEqual([`${diagramKey('w00-d1', FLOW)}.svg`, 'notes.txt']);
+  });
+
   it('names the card and the diagram that mermaid could not parse', async () => {
     const render: RenderFn = async () => [{ status: 'rejected', reason: new Error('Parse error on line 2:\n...') }];
     const res = await renderDiagrams([{ owner: 'w07-e2', n: 3, source: 'flowchart LR\n A -->|x(y)| B' }], { cacheDir: null, render });
@@ -71,6 +104,7 @@ describe('renderDiagrams', () => {
     const render = vi.fn<RenderFn>().mockRejectedValue(new Error("browserType.launch: Executable doesn't exist at C:\\pw\\chrome.exe"));
     const res = await renderDiagrams([{ owner: 'w06-d1', n: 1, source: FLOW }], { cacheDir: null, render });
     expect(res.errors).toEqual([expect.stringContaining('npx playwright install chromium')]);
+    expect(res.unavailable).toMatch(/нет Chromium/);
   });
 });
 
@@ -79,7 +113,7 @@ describe('rehypeDiagrams inside compileMarkdown', () => {
 
   it('swaps the code block for a figure with the SVG, after the sanitizer', () => {
     const { html } = compileMarkdown(md(FLOW) + '\n\n<script>alert(1)</script>\n', { diagrams: { svgs, owner: 'w06-d1' } });
-    expect(html).toContain('<figure class="diagram"><svg id="d-x"><style>#d-x{}</style></svg></figure>');
+    expect(html).toContain('<figure class="diagram" tabindex="0" aria-label="Схема 1, блок-схема"><svg role="img" aria-label="Схема 1, блок-схема" id="d-x"><style>#d-x{}</style></svg></figure>');
     expect(html).not.toContain('language-mermaid');
     expect(html).not.toContain('<script>');
   });

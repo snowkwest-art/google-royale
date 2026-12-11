@@ -211,7 +211,12 @@ if (process.env.UPDATE_GOLDEN) {
   // Through JSON, like the file: `error: undefined` must equal an absent key.
   const actual = JSON.parse(JSON.stringify(await goldenReports()));
   const expected = JSON.parse(readFileSync(GOLDEN, 'utf8'));
-  assert.deepEqual(actual, expected);
+  const added = Object.keys(actual).filter((k) => !(k in expected));
+  if (added.length) {
+    throw new Error(`cards with tests.json missing from ${path.basename(GOLDEN)}: ${added.join(', ')}. `
+      + 'Record them with `ADD_GOLDEN=1 node test-lib.mjs` in tools/ (recorded cards are not rewritten).');
+  }
+  assert.deepEqual(actual, expected, 'runTests reports differ from the golden file: the runner changed what it returns');
   n++;
   console.log(`✓ runTests reports match the golden file (${Object.keys(actual).length} cards)`);
 }

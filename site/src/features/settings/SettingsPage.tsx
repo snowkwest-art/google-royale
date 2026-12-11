@@ -12,6 +12,12 @@ import { downloadText } from '../../ui/hooks';
 const KNOWN_IDS = new Set([...problems.map((p) => p.id), ...sdById.keys()]);
 const THEMES: [Theme, string][] = [['system', 'как в системе'], ['light', 'светлая'], ['dark', 'тёмная']];
 const problemsWord = (n: number) => `${n} ${plural(n, 'задача', 'задачи', 'задач')}`;
+/** «5 задач и 2 карточкам system design»: SD cards share the journal but are counted apart, in export and import alike. */
+function marksWord(ids: readonly string[]): string {
+  const sd = ids.filter((id) => sdById.has(id)).length;
+  const sdPart = sd > 0 ? ` и ${sd} ${plural(sd, 'карточке', 'карточкам', 'карточкам')} system design` : '';
+  return problemsWord(ids.length - sd) + sdPart;
+}
 
 /** FR-013 + theme (NFR-008). */
 export default function SettingsPage() {
@@ -48,9 +54,6 @@ export default function SettingsPage() {
     }
   }
 
-  const ids = Object.keys(progress.problems);
-  const sdCount = ids.filter((id) => sdById.has(id)).length;
-  const count = ids.length - sdCount;
   return (
     <section className="page page--narrow">
       <header className="page__head">
@@ -76,7 +79,7 @@ export default function SettingsPage() {
 
       <section className="card" aria-labelledby="export-h">
         <h2 id="export-h" className="t-label card__title">Экспорт</h2>
-        <p>Отметки по {problemsWord(count)}{sdCount > 0 && ` и ${sdCount} ${plural(sdCount, 'карточке', 'карточкам', 'карточкам')} system design`}, обновлено <span className="mono">{formatStamp(progress.updatedAt)}</span>.</p>
+        <p>Отметки по {marksWord(Object.keys(progress.problems))}, обновлено <span className="mono">{formatStamp(progress.updatedAt)}</span>.</p>
         <label className="check">
           <input type="checkbox" checked={includeCode} onChange={(e) => setIncludeCode(e.target.checked)} />
           <span>Включить мой код и свои тесты ({problemsWord(codeCount)})</span>
@@ -104,7 +107,7 @@ export default function SettingsPage() {
         {pending && (
           <div className="confirm">
             <p>
-              В файле отметки по {problemsWord(pending.problems)}, обновлён {formatStamp(pending.updatedAt)}.
+              В файле отметки по {marksWord(Object.keys(pending.progress.problems))}, обновлён {formatStamp(pending.updatedAt)}.
               {pending.dropped.length > 0 && ` Неизвестные задачи будут пропущены: ${pending.dropped.join(', ')}.`}
               {pending.code && ` Весь сохранённый код (черновики, принятые решения, свои тесты) будет заменён кодом из файла (${problemsWord(pending.codeProblems ?? 0)}); по остальным задачам он пропадёт. Код из файла не запускается сам: он откроется в редакторе, запускаете его вы.`}
               {pending.codeInvalid && ' Код в файле не прошёл проверку и будет пропущен.'}

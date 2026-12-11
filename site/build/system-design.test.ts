@@ -1,7 +1,7 @@
 import { cpSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { SD_SECTIONS } from '../../content/schema';
 import type { SdFrontmatter, SdPlan } from '../src/content/types';
 import { buildSdIndex, checkSdExtraGroups, checkSdPlan, compileSdCard, crossCheckSd } from './content-core';
@@ -42,7 +42,7 @@ describe('compileSdCard', () => {
 
   it('turns mermaid into the ready SVG when diagrams are given, and keeps code otherwise', () => {
     const svgs = new Map([[diagramKey('w00-d1', FLOW), '<svg id="d-1"></svg>']]);
-    expect(compileSdCard(cardText(), svgs).solution.html).toContain('<figure class="diagram"><svg id="d-1"></svg></figure>');
+    expect(compileSdCard(cardText(), svgs).solution.html).toContain('<figure class="diagram" tabindex="0" aria-label="Схема 1, блок-схема"><svg role="img" aria-label="Схема 1, блок-схема" id="d-1"></svg></figure>');
     expect(compileSdCard(cardText()).solution.html).toContain('language-mermaid');
   });
 
@@ -63,7 +63,7 @@ describe('compileSdCard', () => {
 });
 
 describe('crossCheckSd', () => {
-  const ctx = { plan: PLAN, takenIds: new Set(['w06-01']) };
+  const ctx = { plan: PLAN };
   const check = (fm: Partial<SdFrontmatter>, dir?: string) => {
     const full = { ...FM, ...fm };
     return crossCheckSd(full, dir ?? `${full.id}-${full.slug}`, ctx);
@@ -74,11 +74,12 @@ describe('crossCheckSd', () => {
   it.each<[string, Partial<SdFrontmatter>, RegExp]>([
     ['id shape', { id: 'w15-d1' }, /must look like w00-d1 or ex-01/],
     ['extra inside a week', { id: 'w06-e1' }, /must look like/],
-    ['id taken by a problem', { id: 'w06-01' as string }, /must look like/],
+    ['a problem id', { id: 'w06-01' as string }, /must look like/], // the id shapes never overlap: scopes stay apart
     ['week vs id', { week: 'W7' }, /week is W7, the id says W0/],
     ['extra vs id', { id: 'ex-01', week: 'W14', tier: 'extra' }, /week is W14, the id says extra/],
     ['tier vs id', { tier: 'extra' }, /tier is extra, the id says mandatory/],
     ['theory after the card', { theory: ['sd-radio', 'sd-realtime'] }, /theory sd-realtime is in W4, after the card's week W0/],
+    ['week outside the plan', { id: 'w00-d1', week: 'W15' }, /week W15 is not in plan.json/],
     ['timer vs level', { level: 'L1' }, /timer 30 does not fit level L1/],
     ['unknown topic', { theory: ['sd-nope'] }, /unknown theory topic sd-nope/],
     ['source url', { sources: [{ title: 'x', url: 'http://x', used: 'y' }] }, /source url must be https or null/],
@@ -115,6 +116,17 @@ describe('checkSdPlan', () => {
       'plan.json: topic sd-radio is in two weeks',
       'plan.json: topic sd-extra is in no week',
     ]);
+  });
+
+  it('reports a plan without a well-formed extra pool', () => {
+    const { extra: _extra, ...noExtra } = PLAN;
+    expect(checkSdPlan(noExtra as SdPlan, weeks)).toEqual(['plan.json: extra must be { title, note, groups: [{ title, ids }] }']);
+    expect(checkSdPlan({ ...PLAN, extra: { ...PLAN.extra, groups: {} as never } }, weeks)).toHaveLength(1);
+  });
+
+  it('reports two extra groups with the same title (the page keys groups by title)', () => {
+    const plan: SdPlan = { ...PLAN, extra: { ...PLAN.extra, groups: [{ title: 'A', ids: ['ex-01'] }, { title: 'A', ids: ['ex-02'] }] } };
+    expect(checkSdPlan(plan, weeks)).toEqual(['plan.json: extra group title «A» is used twice']);
   });
 
   it('reports extra groups with a foreign or repeated id', () => {
@@ -190,7 +202,24 @@ describe('contentPlugin: system design modules', { timeout: 60_000 }, () => { //
     const file = path.join(CONTENT, 'system-design/cards/w00-d1-modal-dialog/design.md').split(path.sep).join('/');
     const card = JSON.parse((await load(`${file}?sd`))!.replace(/^export default /, '').replace(/;$/, ''));
     expect(card.frontmatter.id).toBe('w00-d1');
-    expect(card.solution.html).toMatch(/<figure class=\\?"diagram\\?"><svg id=\\?"d-[0-9a-f]{16}\\?">/);
+    expect(card.solution.html).toMatch(/<figure class="diagram" tabindex="0" aria-label="Схема 1, [^"]+"><svg role="img" aria-label="Схема 1, [^"]+" id="d-[0-9a-f]{16}"/);
+  });
+
+  it('without Chromium the dev server shows diagrams as code, the build still fails', async () => {
+    const noBrowser: RenderFn = async () => { throw new Error("browserType.launch: Executable doesn't exist"); };
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const dev = contentPlugin({ contentDir: CONTENT, render: noBrowser, cacheDir: null });
+    (dev.configResolved as (c: object) => void)({ command: 'serve', mode: 'development' });
+    await (dev.buildStart as () => Promise<void>).call({});
+    const file = path.join(CONTENT, 'system-design/cards/w00-d1-modal-dialog/design.md').split(path.sep).join('/');
+    const html = JSON.parse((await (dev.load as (id: string) => Promise<string>)(`${file}?sd`)).replace(/^export default /, '').replace(/;$/, '')).solution.html;
+    expect(html).toContain('language-mermaid');
+    expect(warn).toHaveBeenCalledWith(expect.stringMatching(/нет Chromium.*показаны кодом/));
+    warn.mockRestore();
+
+    const build = contentPlugin({ contentDir: CONTENT, render: noBrowser, cacheDir: null });
+    (build.configResolved as (c: object) => void)({ command: 'build', mode: 'production' });
+    await expect((build.buildStart as () => Promise<void>).call({})).rejects.toThrow(/нет Chromium/);
   });
 
   it('fails the build on a diagram mermaid cannot parse', async () => {

@@ -54,8 +54,7 @@ export function collectSdDiagrams(contentDir: string): DiagramJob[] {
 
 /** The SD scope: plan, cards and their checks. Never touches `problems`: the scopes do not mix (§15). */
 function compileSd(
-  contentDir: string, roadmap: Omit<Roadmap, 'audit'>, takenIds: ReadonlySet<string>,
-  diagrams: DiagramSet | undefined, errors: string[],
+  contentDir: string, roadmap: Omit<Roadmap, 'audit'>, diagrams: DiagramSet | undefined, errors: string[],
 ): CompiledContent['sd'] {
   const cards = new Map<string, SdCard>();
   const planFile = path.join(contentDir, SD_DIR, 'plan.json');
@@ -70,7 +69,7 @@ function compileSd(
       const card = compileSdCard(readFileSync(file, 'utf8'), diagrams?.svgs);
       const fm = card.frontmatter;
       if (fms.some((f) => f.id === fm.id)) errors.push(`${dir}: duplicate system design id ${fm.id}`);
-      errors.push(...crossCheckSd(fm, dir, { plan, takenIds }));
+      errors.push(...crossCheckSd(fm, dir, { plan }));
       cards.set(posix(file), card);
       fms.push(fm);
     } catch (e) {
@@ -158,7 +157,7 @@ export function compileAll(contentDir: string, { diagrams }: { diagrams?: Diagra
     }
   }
 
-  const sd = compileSd(contentDir, roadmap, problemIds, diagrams, errors);
+  const sd = compileSd(contentDir, roadmap, diagrams, errors);
 
   if (errors.length) throw new Error(`content check failed:\n  - ${errors.join('\n  - ')}`);
   const theoryIds = [...theory.values()].map((t) => t.frontmatter.id);
@@ -176,13 +175,24 @@ export function contentPlugin({ contentDir, render = chromiumRenderer(), cacheDi
   render?: RenderFn;          // tests pass a stub; the default drives Chromium
   cacheDir?: string | null;   // null = no disk cache
 }): Plugin {
+  // The dev server without Chromium shows the diagrams as code and warns; build and tests still fail.
+  let devServer = false;
   // A promise: diagrams are drawn asynchronously before the (synchronous) compile.
   let compiled: Promise<CompiledContent> | null = null;
   const get = () =>
-    (compiled ??= prepareDiagrams(contentDir, { cacheDir, render }).then((diagrams) => compileAll(contentDir, { diagrams })));
+    (compiled ??= prepareDiagrams(contentDir, { cacheDir, render }).then((diagrams) => {
+      if (devServer && diagrams.unavailable) {
+        console.warn(`[gprep-content] ${diagrams.unavailable}: схемы system design показаны кодом`);
+        return compileAll(contentDir);
+      }
+      return compileAll(contentDir, { diagrams });
+    }));
   return {
     name: 'gprep-content',
     enforce: 'pre',
+    configResolved(config) {
+      devServer = config.command === 'serve' && config.mode !== 'test';
+    },
     resolveId(id) {
       if (id === VIRTUAL_INDEX) return RESOLVED_INDEX;
       if (id === VIRTUAL_SD) return RESOLVED_SD;

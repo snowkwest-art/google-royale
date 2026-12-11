@@ -10,8 +10,11 @@ const isIdleTarget = (t: EventTarget | null): boolean =>
   t === document.body || t === document.documentElement || (t instanceof HTMLElement && t.id === 'main');
 
 const SEQUENCE_MS = 1200;
-/** Shared with useGoKeys: while `g` waits for its second key, single-key shortcuts stay quiet (g t ≠ timer, g s ≠ solution). */
-const goSequence = { armedUntil: 0 };
+/**
+ * Shared with useGoKeys: while `g` waits for its second key, a single-key shortcut on a go key stays quiet
+ * (g t ≠ timer, g s ≠ solution). Any other key after `g` still reaches the page: g j = j.
+ */
+const goSequence = { armedUntil: 0, keys: new Set<string>() };
 
 /**
  * Single-key shortcut (FR-015). Ignored while typing and with Ctrl/Meta/Alt.
@@ -27,7 +30,7 @@ export function useHotkey(key: string, handler: (e: KeyboardEvent) => void, enab
     const listener = (e: KeyboardEvent) => {
       if (e.key !== key || e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented) return;
       if (isTypingTarget(e.target) || (idleOnly && !isIdleTarget(e.target))) return;
-      if (Date.now() < goSequence.armedUntil) return; // the second key of "g …" belongs to useGoKeys
+      if (Date.now() < goSequence.armedUntil && goSequence.keys.has(e.key)) return; // "g s" belongs to useGoKeys
       // A modal dialog makes the page inert, but keydown still reaches window: page shortcuts must stay quiet.
       if (document.querySelector('dialog[open]')) return;
       e.preventDefault();
@@ -49,6 +52,10 @@ export function useGoKeys(targets: Record<string, () => void>) {
     go();
     return true;
   });
+  const keys = Object.keys(targets).join(' '); // a primitive: the effect reruns only when the set changes
+  useLayoutEffect(() => {
+    goSequence.keys = new Set(keys.split(' '));
+  }, [keys]);
   useLayoutEffect(() => {
     const listener = (e: KeyboardEvent) => {
       if (e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented) return;

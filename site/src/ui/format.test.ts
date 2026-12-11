@@ -1,10 +1,16 @@
 import { describe, expect, it } from 'vitest';
-import { formatDay, formatRange, formatStamp, plural } from './format';
+import { formatDay, formatMinutes, formatRange, formatStamp, plural } from './format';
 
 describe('format', () => {
   it('formats plan dates without shifting the day', () => {
     expect(formatDay('2027-01-04')).toBe('пн, 4 января');
     expect(formatRange('2027-01-04', '2027-01-08')).toBe('04.01–08.01');
+  });
+
+  it('formats minutes as an estimate, or exactly for a sum of fixed timers', () => {
+    expect(formatMinutes(870)).toBe('~14 ч 30 мин');
+    expect(formatMinutes(870, { exact: true })).toBe('14 ч 30 мин');
+    expect(formatMinutes(120, { exact: true })).toBe('2 ч');
   });
 
   it('formats attempt timestamps in Warsaw time', () => {
