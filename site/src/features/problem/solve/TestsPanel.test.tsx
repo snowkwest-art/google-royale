@@ -7,7 +7,10 @@ import { renderApp } from '../../../test/renderApp';
 const open = async () => {
   renderApp('/problems/w01-01/solve');
   await screen.findByRole('textbox', { name: 'Код решения' });
-  return screen.findByRole('region', { name: 'Тесты' });
+  const panel = await screen.findByRole('region', { name: 'Тесты' });
+  // The examples come from the lazy tests.json chunk: on a slow runner they land after the panel itself.
+  await within(panel).findByRole('button', { name: 'example-basic' });
+  return panel;
 };
 const field = (name: string) => screen.getByRole('textbox', { name });
 // userEvent.type treats [ and { as key descriptors; the fields hold JSON, so set the value directly.
