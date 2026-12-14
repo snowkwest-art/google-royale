@@ -11,11 +11,12 @@ import { visit } from 'unist-util-visit';
 import { toString } from 'hast-util-to-string';
 import type { Root, Element } from 'hast';
 import { parseProblemMd } from '../../tools/verify.mjs';
-import { LADDER_SECTIONS, PROBLEM_SECTIONS, SD_SECTIONS } from '../../content/schema.ts';
+import { LADDER_SECTIONS, PROBLEM_SECTIONS, SD_SECTIONS, SD_TOPIC_SECTIONS } from '../../content/schema.ts';
 import { collectMermaid, rehypeDiagrams } from './diagrams.ts';
 import type {
   BaseDoc, BaseFrontmatter, CardFrontmatter, CardHtmlKey, CardKind, Heading, LadderFrontmatter, ProblemCard,
-  ProblemIndexItem, SdCard, SdFrontmatter, SdIndexItem, SdPlan, SdSection, SiteRoadmap, TheoryDoc, TheoryFrontmatter,
+  ProblemIndexItem, SdCard, SdFrontmatter, SdIndexItem, SdPlan, SdSection, SdTopicDoc, SdTopicFrontmatter, SiteRoadmap,
+  TheoryDoc, TheoryFrontmatter,
 } from '../src/content/types';
 
 /** CRLF -> LF. A Windows checkout with core.autocrlf=true would otherwise break frontmatter parsing (ADR-006). */
@@ -35,6 +36,11 @@ export function extractDetails(md: string): DetailsBlock[] {
 const PROBLEM_LINK = /^(?:\.\.\/)+problems\/((?:w\d{2}|pool)-\d{2})-[^/]+\/problem\.md$/;
 const THEORY_LINK = /^(?:\.\.\/)+theory\/([a-z0-9-]+)\.md$/;
 const LADDER_BOOKLET_LINK = /^(?:\.\.\/)+booklets\/ladder-([a-z0-9-]+)\.md$/;
+// TASK-007: links to SD topics and cards from a conspectus (./sd-x.md, ../cards/…), a card (../../theory/sd-x.md)
+// or «База» (../system-design/…). Pattern ids never start with sd-, so theory/sd-* is a topic, never a pattern.
+const SD_TOPIC_LINK = /^(?:\.\/|(?:\.\.\/)+(?:system-design\/)?theory\/)(sd-[a-z0-9]+(?:-[a-z0-9]+)*)\.md$/;
+const SD_CARD_LINK = /^(?:\.\.\/)+(?:system-design\/)?cards\/(w(?:0\d|1[0-4])-d\d+|ex-\d{2})-[^/]+\/design\.md$/;
+const BASE_LINK = /^(?:\.\.\/)+base\/([a-z0-9]+(?:-[a-z0-9]+)*)\.md$/;
 
 /** Site href of a pattern's ladder: the problem list filtered to its steps. */
 export const ladderListHref = (patternId: string) => `#/problems?scope=ladder&pattern=${patternId}`;
@@ -44,10 +50,16 @@ export function rewriteHref(href: string): string | null {
   if (/^(https?:|mailto:)/.test(href)) return href;
   const problem = href.match(PROBLEM_LINK);
   if (problem) return `#/problems/${problem[1]}`;
+  const topic = href.match(SD_TOPIC_LINK);
+  if (topic) return `#/sd/topics/${topic[1]}`;
   const theory = href.match(THEORY_LINK);
   if (theory) return `#/patterns/${theory[1]}`;
   const ladder = href.match(LADDER_BOOKLET_LINK);
   if (ladder) return ladderListHref(ladder[1]);
+  const sdCard = href.match(SD_CARD_LINK);
+  if (sdCard) return `#/sd/${sdCard[1]}`;
+  const base = href.match(BASE_LINK);
+  if (base) return `#/base/${base[1]}`;
   return null;
 }
 
@@ -405,4 +417,67 @@ export function buildSdIndex(fms: readonly SdFrontmatter[]): SdIndexItem[] {
       evidence: fm.evidence, evidenceNote: fm.evidence_note, theory: fm.theory ?? [],
       algorithms: fm.related?.algorithms ?? [], js: fm.related?.js ?? [], order: i + 1,
     }));
+}
+
+// ---------- system design theory (TASK-007): one conspectus per plan topic ----------
+
+const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
+const sectionName = (s: (typeof SD_TOPIC_SECTIONS)[number]) => (typeof s === 'string' ? s : s.join(' | '));
+
+/** The H2 titles of a conspectus against SD_TOPIC_SECTIONS: same count and order, either variant in the third slot. */
+export function checkSdTopicSections(got: readonly string[]): boolean {
+  return got.length === SD_TOPIC_SECTIONS.length
+    && SD_TOPIC_SECTIONS.every((s, i) => (typeof s === 'string' ? got[i] === s : (s as readonly string[]).includes(got[i])));
+}
+
+/**
+ * theory/<id>.md -> SdTopicDoc. Title and week come from plan.json, so the H1 must repeat the plan title.
+ * «Где тренировать» is built by the page, so it cannot be a section here (the skeleton check refuses it).
+ * Diagrams are owned by the topic id: sd-* never clashes with a card id or base-*.
+ */
+export function compileSdTopic(text: string, plan: SdPlan, svgs?: ReadonlyMap<string, string>): SdTopicDoc {
+  const { fm, body } = parseProblemMd(normalizeEol(text)) as { fm: SdTopicFrontmatter; body: string };
+  const id = String(fm.id);
+  const title = plan.topics.find((t) => t.id === fm.id)?.title;
+  const h1 = /^\s*# (.+)\n/.exec(body)?.[1].trim() ?? '';
+  const issues = [
+    title ? '' : 'id is not a topic in plan.json',
+    fm.status === 'draft' || fm.status === 'ready' ? '' : 'status must be draft or ready',
+    typeof fm.checked === 'string' && ISO_DATE.test(fm.checked) ? '' : 'checked must be YYYY-MM-DD',
+    !title || h1 === title ? '' : `h1 must be «${title}», got «${h1}»`,
+  ].filter(Boolean);
+  if (issues.length) throw new Error(`sd-topic ${id}: ${issues.join(', ')}`);
+  let compiled: CompileResult;
+  try {
+    compiled = compileMarkdown(body.replace(/^\s*# .+\n/, ''), { slug: true, diagrams: svgs && { svgs, owner: id } });
+  } catch (e) {
+    throw new Error(`sd-topic ${id}: ${(e as Error).message}`, { cause: e });
+  }
+  const got = compiled.headings.filter((h) => h.level === 2).map((h) => h.title);
+  if (!checkSdTopicSections(got)) {
+    throw new Error(`sd-topic ${id}: sections must be ${SD_TOPIC_SECTIONS.map(sectionName).join(', ')}; got ${got.join(', ')}`);
+  }
+  return { frontmatter: fm, html: compiled.html, toc: compiled.headings, links: compiled.links, diagrams: collectMermaid(body).length };
+}
+
+// ---------- internal links across all scopes ----------
+
+/** Every page an internal link may point at. `extra`: whole hrefs that are valid as they are (the ladder lists). */
+export interface LinkTargets {
+  problems: ReadonlySet<string>; patterns: ReadonlySet<string>; sd: ReadonlySet<string>;
+  sdTopics: ReadonlySet<string>; base: ReadonlySet<string>; extra: ReadonlySet<string>;
+}
+
+const INTERNAL_LINK = /^#\/(problems|patterns|base|sd\/topics|sd)\/([^/?#]+)$/;
+
+/** The internal links that lead nowhere. «sd/topics» is tried before «sd», so #/sd/topics/<id> is a topic. */
+export function brokenLinks(links: readonly string[], t: LinkTargets): string[] {
+  const sets: Record<string, ReadonlySet<string>> = {
+    problems: t.problems, patterns: t.patterns, base: t.base, 'sd/topics': t.sdTopics, sd: t.sd,
+  };
+  return links.filter((link) => {
+    if (t.extra.has(link)) return false;
+    const m = INTERNAL_LINK.exec(link);
+    return !m || !sets[m[1]].has(m[2]);
+  });
 }

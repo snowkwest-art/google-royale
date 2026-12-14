@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { roadmap } from '../content';
 import type { SdIndexItem } from '../content/types';
 import {
-  algoWeekRef, EMPTY_SD_FILTERS, filterSd, parseSdFilters, sdFiltersToParams, sdFocusWeek, sdNeighbours, sdTally,
+  algoWeekRef, EMPTY_SD_FILTERS, filterSd, parseSdFilters, sdFiltersToParams, sdFocusWeek, sdNeighbours, sdTally, sdTopicState,
 } from './sd';
 import type { Status } from './types';
 
@@ -71,5 +71,13 @@ describe('algoWeekRef', () => {
     expect(algoWeekRef('интервалы W5', weeks)).toBe('W5');
     expect(algoWeekRef('W99 нет такой', weeks)).toBeNull();
     expect(algoWeekRef('куча', weeks)).toBeNull();
+  });
+});
+
+describe('sdTopicState', () => {
+  it('is missing without a conspectus, else its status', () => {
+    expect(sdTopicState(undefined)).toBe('missing');
+    expect(sdTopicState({ status: 'draft', checked: '2026-12-14' })).toBe('draft');
+    expect(sdTopicState({ status: 'ready', checked: '2026-12-14' })).toBe('ready');
   });
 });

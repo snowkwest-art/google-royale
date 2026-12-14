@@ -10,6 +10,9 @@ const stampFmt = new Intl.DateTimeFormat('ru-RU', {
 
 /** "пн, 4 января" */
 export const formatDay = (iso: ISODate) => dayFmt.format(asUtc(iso));
+const dateFmt = new Intl.DateTimeFormat('ru-RU', { day: '2-digit', month: '2-digit', year: 'numeric', timeZone: 'UTC' });
+/** "14.12.2026" */
+export const formatDate = (iso: ISODate) => dateFmt.format(asUtc(iso));
 /** "04.01" */
 export const formatShort = (iso: ISODate) => shortFmt.format(asUtc(iso));
 /** "04.01–08.01" */

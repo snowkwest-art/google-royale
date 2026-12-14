@@ -14,8 +14,12 @@ import { Icon, type IconName } from '../ui/Icon';
 import { DAY_LABEL } from '../ui/labels';
 import { MiniRoute } from '../ui/Route';
 
-type NavItem = { to: string; label: string; icon: IconName; keys: string };
-/** Three scopes that never mix: the algorithm plan, system design (TASK-006) and the fundamentals («База»). */
+/** `name`: the accessible name, when the visible label repeats one from another group («Задачи»). */
+type NavItem = { to: string; label: string; name?: string; icon: IconName; keys: string };
+/**
+ * Three scopes that never mix: the algorithm plan, system design (TASK-006: its cards and, TASK-007, its theory)
+ * and the fundamentals («База»).
+ */
 const NAV: { title: string; items: NavItem[] }[] = [
   {
     title: 'Алгоритмы',
@@ -26,7 +30,13 @@ const NAV: { title: string; items: NavItem[] }[] = [
       { to: '/patterns', label: 'Паттерны', icon: 'patterns', keys: 'g m' },
     ],
   },
-  { title: 'System design', items: [{ to: '/sd', label: 'System design', icon: 'sd', keys: 'g s' }] },
+  {
+    title: 'System design',
+    items: [
+      { to: '/sd', label: 'Задачи', name: 'Задачи system design', icon: 'sd', keys: 'g s' },
+      { to: '/sd/topics', label: 'Теория', name: 'Теория system design', icon: 'theory', keys: 'g k' },
+    ],
+  },
   { title: 'База', items: [{ to: '/base', label: 'База', icon: 'base', keys: 'g b' }] },
 ];
 
@@ -36,6 +46,7 @@ function sectionOf(pathname: string): string {
   if (/^\/(roadmap|weeks|checkpoints)/.test(pathname)) return '/roadmap';
   if (pathname.startsWith('/problems')) return '/problems';
   if (pathname.startsWith('/patterns')) return '/patterns';
+  if (/^\/sd\/topics(\/|$)/.test(pathname)) return '/sd/topics'; // before /sd: the theory is its own item
   if (/^\/sd(\/|$)/.test(pathname)) return '/sd';
   if (/^\/base(\/|$)/.test(pathname)) return '/base';
   return '';
@@ -97,8 +108,8 @@ export function Sidebar({ onHelp, collapsed, onToggle }: { onHelp: () => void; c
                 <li key={n.to}>
                   <Link
                     to={n.to}
-                    title={n.label}
-                    aria-label={n.label}
+                    title={n.name ?? n.label}
+                    aria-label={n.name ?? n.label}
                     aria-keyshortcuts={n.keys}
                     aria-current={section === n.to ? 'page' : undefined}
                     className={section === n.to ? 'is-active' : undefined}

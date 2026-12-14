@@ -1,5 +1,5 @@
 // System design (TASK-006): pure selectors over the SD index. A separate scope: nothing here touches the plan.
-import type { ISODate, SdIndexItem, SdLevel, SdWeekRef, SiteRoadmap } from '../content/types';
+import type { ISODate, SdIndexItem, SdLevel, SdTopicMeta, SdWeekRef, SiteRoadmap } from '../content/types';
 import { positionOf } from './calendar';
 import type { Status } from './types';
 import { STATUSES } from './types';
@@ -81,3 +81,7 @@ export function algoWeekRef(text: string, weekIds: readonly string[]): string | 
   const w = /(?:^|\s)(W\d{1,2})(?=\s|$)/.exec(text)?.[1];
   return w && weekIds.includes(w) ? w : null;
 }
+
+/** What a theory topic shows next to its title (TASK-007): no conspectus yet, a draft the owner has not read, or ready. */
+export type SdTopicState = 'missing' | SdTopicMeta['status'];
+export const sdTopicState = (meta: SdTopicMeta | undefined): SdTopicState => meta?.status ?? 'missing';

@@ -9,13 +9,15 @@ describe('app shell', () => {
     expect(await screen.findByRole('heading', { name: 'Страница не найдена' })).toBeInTheDocument();
     const sections = screen.getByRole('navigation', { name: 'Разделы' });
     expect(within(sections).getAllByRole('link').map((a) => a.getAttribute('aria-label'))).toEqual(
-      ['Сегодня', 'Роадмап', 'Задачи', 'Паттерны', 'System design', 'База'],
+      ['Сегодня', 'Роадмап', 'Задачи', 'Паттерны', 'Задачи system design', 'Теория system design', 'База'],
     );
     // Three scopes: the algorithm plan, system design and the fundamentals.
     expect(within(sections).getAllByRole('group').map((g) => g.getAttribute('aria-label'))).toEqual(
       ['Алгоритмы', 'System design', 'База'],
     );
     expect(within(within(sections).getByRole('group', { name: 'Алгоритмы' })).getAllByRole('link')).toHaveLength(4);
+    // TASK-007: the theory sits next to the SD cards.
+    expect(within(within(sections).getByRole('group', { name: 'System design' })).getAllByRole('link')).toHaveLength(2);
     expect(screen.getByRole('link', { name: 'Настройки' })).toHaveAttribute('href', '/settings');
   });
 
@@ -33,6 +35,30 @@ describe('app shell', () => {
     await userEvent.click(within(tree).getByRole('button', { name: 'Все недели', expanded: true }));
     expect(within(tree).queryAllByRole('link')).toHaveLength(0);
     expect(localStorage.getItem('gprep.settings')).toContain('"weeksOpen":false');
+  });
+
+  it('marks «Теория» on a topic page and «Задачи» on an SD card (TASK-007)', async () => {
+    const { router } = renderApp('/sd/topics/sd-radio');
+    await screen.findByRole('heading', { level: 1, name: 'RADIO: каркас ответа' });
+    const sections = screen.getByRole('navigation', { name: 'Разделы' });
+    expect(within(sections).getByRole('link', { name: 'Теория system design' })).toHaveAttribute('aria-current', 'page');
+    expect(within(sections).getByRole('link', { name: 'Задачи system design' })).not.toHaveAttribute('aria-current');
+    await act(() => router.navigate('/sd/w00-d1'));
+    await screen.findByRole('heading', { level: 1, name: 'Modal Dialog' });
+    expect(within(sections).getByRole('link', { name: 'Задачи system design' })).toHaveAttribute('aria-current', 'page');
+  });
+
+  it('opens the theory with g k, even on a page where k alone means «previous»', async () => {
+    const { router } = renderApp('/problems/w00-02');
+    await screen.findByRole('heading', { level: 1 });
+    const visited: string[] = [];
+    const stop = router.subscribe((state) => visited.push(state.location.pathname));
+    fireEvent.keyDown(window, { key: 'g' });
+    fireEvent.keyDown(window, { key: 'k' });
+    await waitFor(() => expect(router.state.location.pathname).toBe('/sd/topics'));
+    stop();
+    // k alone would open the previous problem: the g sequence must swallow it.
+    expect(visited.filter((p) => p.startsWith('/problems/') && p !== '/problems/w00-02')).toEqual([]);
   });
 
   it('goes to a section with g and a letter', async () => {

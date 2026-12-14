@@ -39,11 +39,21 @@ describe('rewriteHref', () => {
     ['../theory/hash-map.md', '#/patterns/hash-map'],
     ['https://leetcode.com/problems/two-sum/', 'https://leetcode.com/problems/two-sum/'],
     ['../booklets/ladder-hash-map.md', '#/problems?scope=ladder&pattern=hash-map'],
+    // TASK-007: a conspectus links to other topics, SD cards and «База»
+    ['./sd-client-cache.md', '#/sd/topics/sd-client-cache'],
+    ['../cards/w00-d1-modal-dialog/design.md', '#/sd/w00-d1'],
+    ['../cards/ex-11-offline-first-sync/design.md', '#/sd/ex-11'],
+    ['../../base/internet.md', '#/base/internet'],
+    ['../../theory/two-pointers.md', '#/patterns/two-pointers'],
+    // a card links to a topic; «База» links into system design
+    ['../../theory/sd-radio.md', '#/sd/topics/sd-radio'],
+    ['../system-design/theory/sd-radio.md', '#/sd/topics/sd-radio'],
+    ['../system-design/cards/w00-d1-modal-dialog/design.md', '#/sd/w00-d1'],
   ])('%s -> %s', (href, expected) => {
     expect(rewriteHref(href)).toBe(expected);
   });
 
-  it.each(['#section', './other.md', '../booklets/W01.md'])('rejects %s', (href) => {
+  it.each(['#section', './other.md', '../booklets/W01.md', '../cards/w99-d1-x/design.md', './sd-x.txt'])('rejects %s', (href) => {
     expect(rewriteHref(href)).toBeNull();
   });
 });

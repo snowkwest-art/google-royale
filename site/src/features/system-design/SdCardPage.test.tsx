@@ -51,6 +51,8 @@ describe('SdCardPage', () => {
   it('links to the algorithm week a card relies on, and walks the plan with j / k across weeks', async () => {
     await open('/sd/w04-d1', 'Search Autocomplete');
     expect(screen.getByRole('link', { name: 'алгоритмы: W7 куча и top-K' })).toHaveAttribute('href', '/weeks/W7');
+    // TASK-007: theory chips open the topic page.
+    expect(screen.getByRole('link', { name: 'RADIO: каркас ответа' })).toHaveAttribute('href', '/sd/topics/sd-radio');
     const pn = screen.getByRole('navigation', { name: 'Соседние страницы' });
     expect(within(pn).getByRole('link', { name: /w03-d1/ })).toHaveTextContent('→ W3');
     await act(async () => { fireEvent.keyDown(window, { key: 'j' }); });

@@ -3,7 +3,8 @@ import { useEffect, useRef } from 'react';
 const KEYS: [string, string][] = [
   ['g t · g r', 'Сегодня · Роадмап'],
   ['g p · g m', 'Задачи · Паттерны'],
-  ['g s · g b', 'System design · База'],
+  ['g s · g k', 'System design: задачи · теория'],
+  ['g b', 'База'],
   ['Enter', 'на «Сегодня»: открыть задачу дня'],
   ['/', 'поиск по задачам'],
   ['j / k', 'следующая / предыдущая задача'],

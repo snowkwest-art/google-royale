@@ -1,8 +1,7 @@
 import { useEffect, useLayoutEffect } from 'react';
-import { useNavigationType, useSearchParams } from 'react-router';
+import { Link, useNavigationType, useSearchParams } from 'react-router';
 import { roadmap, weekById } from '../../content';
-import { sdExtraGroups, sdItems, sdItemsOfWeek, sdPlan, sdTopicTitle, sdTopicUsage } from '../../content/sd';
-import type { SdWeek } from '../../content/types';
+import { sdExtraGroups, sdItems, sdItemsOfWeek, sdPlan, sdTopicOrder, sdTopicsReady } from '../../content/sd';
 import {
   EMPTY_SD_FILTERS, filterSd, parseSdFilters, SD_LEVELS, sdFiltersToParams, sdFocusWeek, sdTally,
   type SdFilters, type SdTally,
@@ -10,34 +9,17 @@ import {
 import { STATUSES } from '../../domain/types';
 import { statusOf } from '../../progress/schema';
 import { useProgress } from '../../progress/store';
-import { formatMinutes, formatRange, plural } from '../../ui/format';
+import { formatMinutes, formatRange } from '../../ui/format';
 import { useToday } from '../../ui/hooks';
 import { SD_LEVEL_LABEL, SD_STATUS_LABEL } from '../../ui/labels';
 import { SectionHeader } from '../../ui/Nav';
 import { SdRow } from './SdRow';
+import { SdTopicList } from './SdTopicList';
 
 const SD_WEEK_IDS = sdPlan.weeks.map((w) => w.id);
 const tallyText = (t: SdTally) =>
   [t.mandatory.total && `обяз. ${t.mandatory.done}/${t.mandatory.total}`, t.extra.total && `доп. ${t.extra.done}/${t.extra.total}`]
     .filter(Boolean).join(' · ');
-
-function TheoryTopics({ week }: { week: SdWeek }) {
-  return (
-    <ul className="sd-topics">
-      {week.topics.map((t) => {
-        const used = sdTopicUsage(t);
-        return (
-          <li key={t} className="sd-topic">
-            <span className="sd-topic__title">{sdTopicTitle(t)}</span>
-            <span className="mono sd-topic__id">{t}</span>
-            <span className="t-small meta">{used ? `в ${used} ${plural(used, 'задаче', 'задачах', 'задачах')}` : 'пока ни в одной задаче'}</span>
-            <span className="tag">конспект готовится</span>
-          </li>
-        );
-      })}
-    </ul>
-  );
-}
 
 /** Where the weeks view was left: Back from a card returns there instead of jumping to the current week. */
 let savedScroll: number | null = null;
@@ -70,7 +52,7 @@ function WeeksView({ status, focus }: { status: (id: string) => ReturnType<typeo
               {w.id}{week && ` · ${formatRange(week.start, week.end)}`} · {w.focus}{current && ' · сейчас'}
             </SectionHeader>
             {w.note && <p className="t-small meta">{w.note}</p>}
-            {w.topics.length > 0 && <TheoryTopics week={w} />}
+            {w.topics.length > 0 && <SdTopicList topics={w.topics} />}
             {items.map((i) => <SdRow key={i.id} item={i} status={status(i.id)} />)}
             {!items.length && !w.topics.length && <p className="muted">На этой неделе SD нет.</p>}
           </section>
@@ -159,6 +141,7 @@ export default function SdPage() {
         <p className="meta-line mono">
           <span>{tallyText(all)}</span>
           <span>{formatMinutes(mandatoryMinutes, { exact: true })} обязательных по таймеру</span>
+          <Link to="/sd/topics">теория: {sdTopicsReady} из {sdTopicOrder.length} конспектов</Link>
         </p>
         <p className="t-small meta">Не входит в план алгоритмов, КТ и прогресс плана. Каждую неделю — обязательная задача, в W0–W5 ещё и теория; доп. задачи — отдельно, внизу.</p>
       </header>

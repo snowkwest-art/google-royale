@@ -6,17 +6,19 @@
 //   <sd card dir>/design.md?sd    -> SdCard        (one lazy chunk per card, diagrams already SVG)
 //   virtual:base-index            -> BaseIndexItem[] (the «База» section: only in its own chunk)
 //   base/<id>.md?base             -> BaseDoc       (one lazy chunk per topic)
+//   system-design/theory/<id>.md?sdtopic -> SdTopicDoc (one lazy chunk per SD topic, TASK-007)
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import path from 'node:path';
 import type { Plugin, ViteDevServer } from 'vite';
 import {
-  baseDiagramOwner, buildIndex, buildSdIndex, checkSdExtraGroups, checkSdPlan, compileBaseDoc, compileCard, compileSdCard, compileTheory, crossCheck, crossCheckSd,
-  ladderListHref, normalizeEol,
+  baseDiagramOwner, brokenLinks, buildIndex, buildSdIndex, checkSdExtraGroups, checkSdPlan, compileBaseDoc, compileCard, compileSdCard,
+  compileSdTopic, compileTheory, crossCheck, crossCheckSd, ladderListHref, normalizeEol, type LinkTargets,
 } from './content-core.ts';
 import { chromiumRenderer, collectMermaid, renderDiagrams, type DiagramJob, type DiagramSet, type RenderFn } from './diagrams.ts';
 import { parseProblemMd } from '../../tools/verify.mjs';
 import type {
-  BaseDoc, BaseIndexItem, CardFrontmatter, ContentIndex, ProblemCard, Roadmap, SdCard, SdFrontmatter, SdIndex, SdPlan, TheoryDoc,
+  BaseDoc, BaseIndexItem, CardFrontmatter, ContentIndex, ProblemCard, Roadmap, SdCard, SdFrontmatter, SdIndex, SdPlan, SdTopicDoc,
+  TheoryDoc,
 } from '../src/content/types';
 
 const VIRTUAL_INDEX = 'virtual:content-index';
@@ -27,12 +29,15 @@ const SD_DIR = 'system-design';
 const VIRTUAL_BASE = 'virtual:base-index';
 const RESOLVED_BASE = '\0' + VIRTUAL_BASE;
 const BASE_DIR = 'base';
+/** The ?query of every per-document chunk this plugin serves. */
+const CHUNK_QUERIES = new Set(['card', 'theory', 'sd', 'base', 'sdtopic']);
 
 export interface CompiledContent {
   index: ContentIndex;
   cards: Map<string, ProblemCard>; // key: absolute posix path of problem.md
   theory: Map<string, TheoryDoc>;  // key: absolute posix path of theory/<id>.md
-  sd: { index: SdIndex; cards: Map<string, SdCard> }; // key: absolute posix path of design.md
+  // keys: absolute posix path of design.md / theory/<id>.md
+  sd: { index: SdIndex; cards: Map<string, SdCard>; topics: Map<string, SdTopicDoc> };
   base: { index: BaseIndexItem[]; docs: Map<string, BaseDoc> }; // key: absolute posix path of base/<id>.md
 }
 
@@ -44,9 +49,28 @@ function sdCardDirs(contentDir: string): string[] {
   return existsSync(root) ? readdirSync(root).filter((d) => existsSync(path.join(root, d, 'design.md'))).sort() : [];
 }
 
-/** Every mermaid block of the SD cards, owned by its card id. A card that does not parse is skipped here: compileAll reports it. */
+/** The conspectus files (TASK-007), sorted; empty when there is no system-design/theory/. */
+function sdTopicFiles(contentDir: string): string[] {
+  const root = path.join(contentDir, SD_DIR, 'theory');
+  return existsSync(root) ? readdirSync(root).filter((f) => f.endsWith('.md')).sort() : [];
+}
+
+/**
+ * Every mermaid block of the SD cards and conspectuses, owned by the card or topic id.
+ * A file that does not parse is skipped here: compileAll reports it.
+ */
 export function collectSdDiagrams(contentDir: string): DiagramJob[] {
-  return sdCardDirs(contentDir).flatMap((dir) => {
+  const topics = sdTopicFiles(contentDir).flatMap((f) => {
+    try {
+      const { fm, body } = parseProblemMd(readFileSync(path.join(contentDir, SD_DIR, 'theory', f), 'utf8')) as {
+        fm: { id: string }; body: string;
+      };
+      return collectMermaid(body).map((source, i) => ({ owner: String(fm.id), n: i + 1, source }));
+    } catch {
+      return [];
+    }
+  });
+  const cards = sdCardDirs(contentDir).flatMap((dir) => {
     try {
       const { fm, body } = parseProblemMd(readFileSync(path.join(contentDir, SD_DIR, 'cards', dir, 'design.md'), 'utf8')) as {
         fm: SdFrontmatter; body: string;
@@ -56,6 +80,7 @@ export function collectSdDiagrams(contentDir: string): DiagramJob[] {
       return [];
     }
   });
+  return [...cards, ...topics];
 }
 
 /** Every mermaid block of the base topics, owned by `base-<id>`. A topic that does not parse is left to compileAll. */
@@ -78,7 +103,7 @@ function compileSd(
 ): CompiledContent['sd'] {
   const cards = new Map<string, SdCard>();
   const planFile = path.join(contentDir, SD_DIR, 'plan.json');
-  if (!existsSync(planFile)) return { index: { plan: { version: 1, weeks: [], topics: [], extra: { title: '', note: '', groups: [] } }, items: [], topicIds: [] }, cards };
+  if (!existsSync(planFile)) return { index: { plan: { version: 1, weeks: [], topics: [], extra: { title: '', note: '', groups: [] } }, items: [], topicDocs: {} }, cards, topics: new Map() };
   const plan = JSON.parse(readFileSync(planFile, 'utf8')) as SdPlan;
   errors.push(...checkSdPlan(plan, roadmap.weeks.map((w) => w.id)));
   if (diagrams) errors.push(...diagrams.errors);
@@ -97,7 +122,23 @@ function compileSd(
     }
   }
   errors.push(...checkSdExtraGroups(plan, fms.map((f) => f.id)));
-  return { index: { plan, items: buildSdIndex(fms), topicIds: [] }, cards };
+
+  // TASK-007: conspectuses. A plan topic without a file still has a page (a stub with the cards that use it).
+  const topics = new Map<string, SdTopicDoc>();
+  const topicDocs: SdIndex['topicDocs'] = {};
+  for (const f of sdTopicFiles(contentDir)) {
+    const file = path.join(contentDir, SD_DIR, 'theory', f);
+    try {
+      const doc = compileSdTopic(readFileSync(file, 'utf8'), plan, diagrams?.svgs);
+      const { id, status, checked } = doc.frontmatter;
+      if (`${id}.md` !== f) errors.push(`system-design/theory/${f}: frontmatter id is ${id}`);
+      topics.set(posix(file), doc);
+      topicDocs[id] = { status, checked };
+    } catch (e) {
+      errors.push(`system-design/theory/${f}: ${(e as Error).message}`);
+    }
+  }
+  return { index: { plan, items: buildSdIndex(fms), topicDocs }, cards, topics };
 }
 
 /** The «База» topics, in `order`; empty when content/ has no base/. */
@@ -189,21 +230,22 @@ export function compileAll(contentDir: string, { diagrams }: { diagrams?: Diagra
     }
   }
 
-  // Every internal link must point at something that exists.
-  const problemIds = new Set(problems.map((p) => p.id));
-  const patternIds = new Set<string>(roadmap.patterns.map((p) => p.id));
-  const ladderLinks = new Set(roadmap.ladders.map((l) => ladderListHref(l.pattern)));
   const base = compileBase(contentDir, diagrams, errors);
-  for (const doc of [...cards.values(), ...theory.values(), ...base.docs.values()]) {
-    for (const link of doc.links) {
-      if (ladderLinks.has(link)) continue;
-      const [, kind, id] = link.match(/^#\/(problems|patterns)\/(.+)$/) ?? [];
-      const ok = kind === 'problems' ? problemIds.has(id) : kind === 'patterns' && patternIds.has(id);
-      if (!ok) errors.push(`${doc.frontmatter.id}: broken link ${link}`);
-    }
-  }
-
   const sd = compileSd(contentDir, roadmap, diagrams, errors);
+
+  // Every internal link must point at something that exists, across all scopes (TASK-007: SD cards, topics, «База»).
+  const targets: LinkTargets = {
+    problems: new Set(problems.map((p) => p.id)),
+    patterns: new Set(roadmap.patterns.map((p) => p.id)),
+    sd: new Set(sd.index.items.map((i) => i.id)),
+    sdTopics: new Set(sd.index.plan.topics.map((t) => t.id)), // every plan topic has a page, with or without a conspectus
+    base: new Set(base.index.map((b) => b.id)),
+    extra: new Set(roadmap.ladders.map((l) => ladderListHref(l.pattern))),
+  };
+  const docs = [...cards.values(), ...theory.values(), ...base.docs.values(), ...sd.cards.values(), ...sd.topics.values()];
+  for (const doc of docs) {
+    for (const link of brokenLinks(doc.links, targets)) errors.push(`${doc.frontmatter.id}: broken link ${link}`);
+  }
 
   if (errors.length) throw new Error(`content check failed:\n  - ${errors.join('\n  - ')}`);
   const theoryIds = [...theory.values()].map((t) => t.frontmatter.id);
@@ -249,11 +291,16 @@ export function contentPlugin({ contentDir, render = chromiumRenderer(), cacheDi
       if (id === RESOLVED_SD) return `export default ${JSON.stringify((await get()).sd.index)};`;
       if (id === RESOLVED_BASE) return `export default ${JSON.stringify((await get()).base.index)};`;
       const [file, query] = id.split('?');
-      if (query !== 'card' && query !== 'theory' && query !== 'sd' && query !== 'base') return;
+      if (!CHUNK_QUERIES.has(query)) return;
       const all = await get();
       if (query === 'base') {
         const doc = all.base.docs.get(posix(file));
         if (!doc) throw new Error(`no compiled base topic for ${file}`);
+        return `export default ${JSON.stringify(doc)};`;
+      }
+      if (query === 'sdtopic') {
+        const doc = all.sd.topics.get(posix(file));
+        if (!doc) throw new Error(`no compiled system design topic for ${file}`);
         return `export default ${JSON.stringify(doc)};`;
       }
       if (query === 'sd') {

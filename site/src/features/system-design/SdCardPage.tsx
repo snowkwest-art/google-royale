@@ -105,7 +105,7 @@ function SdView({ item }: { item: SdIndexItem }) {
             </p>
             <p className="t-small meta">{item.evidenceNote}</p>
             <p className="chips-inline">
-              {item.theory.map((t) => <span key={t} className="chip chip--static" title={t}>{sdTopicTitle(t)}</span>)}
+              {item.theory.map((t) => <Link key={t} className="chip" to={`/sd/topics/${t}`} title={t}>{sdTopicTitle(t)}</Link>)}
               {item.algorithms.map((a) => {
                 const w = algoWeekRef(a, WEEK_IDS);
                 return w

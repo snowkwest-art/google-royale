@@ -7,7 +7,7 @@ module.exports = {
     collect: {
       startServerCommand: 'npm run preview -- --port 4174 --strictPort',
       startServerReadyPattern: 'Local',
-      url: [base, `${base}#/problems`, `${base}#/problems/w01-01`, `${base}#/problems/w01-01/solve`, `${base}#/patterns`, `${base}#/sd`, `${base}#/sd/w00-d1`],
+      url: [base, `${base}#/problems`, `${base}#/problems/w01-01`, `${base}#/problems/w01-01/solve`, `${base}#/patterns`, `${base}#/sd`, `${base}#/sd/w00-d1`, `${base}#/sd/topics`, `${base}#/sd/topics/sd-radio`],
       numberOfRuns: 1,
       settings: { preset: 'desktop' },
     },

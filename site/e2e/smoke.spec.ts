@@ -105,3 +105,15 @@ test('system design: the section opens on its week, a card shows its diagrams af
   // Drawn at its natural width (ADR-013): never squeezed below what mermaid laid out.
   expect((await diagram.boundingBox())!.width).toBeGreaterThan(200);
 });
+
+test('system design theory: from the sidebar to a topic and on to a card (TASK-007)', async ({ page }) => {
+  await page.goto('#/');
+  await page.getByRole('link', { name: 'Теория system design' }).click();
+  await expect(h1(page)).toHaveText('Теория system design');
+  await page.getByRole('main').getByRole('link', { name: 'RADIO: каркас ответа' }).click();
+  await expect(h1(page)).toHaveText('RADIO: каркас ответа');
+  await expect(page.getByRole('heading', { level: 2, name: 'Шаги' })).toBeVisible();
+  await expect(page.locator('.base-doc figure.diagram svg')).toBeVisible();
+  await page.getByRole('navigation', { name: 'Где тренировать' }).getByRole('link').first().click();
+  await expect(h1(page)).toHaveText('Modal Dialog');
+});

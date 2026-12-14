@@ -4,12 +4,14 @@ import type {
   Roadmap, ProblemFrontmatter, LadderFrontmatter, LadderLevel, TheoryFrontmatter, ProblemSource,
   WeekId, Phase, Format, PatternId, ProblemId, ISODate,
   SdFrontmatter, SdId, SdWeekRef, SdTier, SdLevel, SdEvidence, SdTopicId, SdPlan, BaseFrontmatter,
+  SdTopicFrontmatter, SdTopicStatus,
 } from '../../../content/schema';
 
 export type {
   Roadmap, Week, PatternNode, Checkpoint, CheckpointId, Criterion, Resource,
   ProblemFrontmatter, LadderFrontmatter, LadderLevel, PatternLadder, TheoryFrontmatter, ProblemSource,
   WeekId, Phase, Format, PatternId, ProblemId, ISODate, Difficulty, TestsFile, CompareMode, BaseFrontmatter,
+  SdTopicFrontmatter, SdTopicStatus,
 } from '../../../content/schema';
 
 /** A plan or pool card, or an optional ladder step (content/ladder/). */
@@ -99,10 +101,23 @@ export interface SdCard {
   links: string[];
 }
 
+/** Status and check date of a topic that has a conspectus (TASK-007). */
+export interface SdTopicMeta { status: SdTopicStatus; checked: ISODate }
+
 export interface SdIndex {
   plan: SdPlan;
   items: SdIndexItem[];
-  topicIds: SdTopicId[]; // topics that already have a conspectus (none yet)
+  /** Only the topics with a theory/<id>.md; a topic of the plan without one shows a stub page. */
+  topicDocs: Partial<Record<SdTopicId, SdTopicMeta>>;
+}
+
+/** A compiled conspectus (system-design/theory/<id>.md?sdtopic). */
+export interface SdTopicDoc {
+  frontmatter: SdTopicFrontmatter;
+  html: string;
+  toc: Heading[];
+  links: string[];
+  diagrams: number;
 }
 
 // ---------- base: fundamentals outside the plan (networking, testing, …), own index and chunks ----------

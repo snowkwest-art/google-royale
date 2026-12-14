@@ -372,3 +372,20 @@ export interface SdPlan {
   /** Extra cards: not in the weeks, grouped by theme. Every ex-NN card sits in exactly one group. */
   extra: { title: string; note: string; groups: SdExtraGroup[] };
 }
+
+// ---------- system-design/theory/<sd-id>.md: a topic conspectus (TASK-007) ----------
+
+/** The H2 skeleton of a conspectus, in order. The third slot is «Варианты и компромиссы», or «Шаги» for a process topic. */
+export const SD_TOPIC_SECTIONS = [
+  'Зачем на интервью', 'Ключевые идеи', ['Варианты и компромиссы', 'Шаги'], 'Ответ уровня L5',
+  'Частые ошибки', 'Проверь себя', 'Источники',
+] as const;
+
+export type SdTopicStatus = 'draft' | 'ready';
+
+/** Title and week live in plan.json only. */
+export interface SdTopicFrontmatter {
+  id: SdTopicId;          // equals the file name and a topic of plan.json
+  status: SdTopicStatus;  // draft: shown with the «черновик» tag until the owner has read it
+  checked: ISODate;       // when the changeable facts were last checked
+}

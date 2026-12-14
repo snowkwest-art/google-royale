@@ -26,6 +26,12 @@ describe('SdPage: by weeks', () => {
     const w0 = region(/^W0 · /);
     expect(within(w0).getByText('RADIO: каркас ответа')).toBeInTheDocument();
     expect(within(w0).getByText('в 24 задачах')).toBeInTheDocument();
+    // TASK-007: every topic opens its page; the tag tells whether the conspectus is there.
+    const radio = within(w0).getByRole('link', { name: 'RADIO: каркас ответа' });
+    expect(radio).toHaveAttribute('href', '/sd/topics/sd-radio');
+    expect(within(radio.closest('li')!).getByText('черновик')).toBeInTheDocument();
+    expect(within(region(/^W1 · /)).getAllByText('конспект готовится').length).toBeGreaterThan(0);
+    expect(screen.getByRole('link', { name: /^теория: \d+ из 23 конспектов$/ })).toHaveAttribute('href', '/sd/topics');
     expect(within(w0).getByRole('link', { name: /Modal Dialog/ })).toHaveAttribute('href', '/sd/w00-d1');
 
     const w6 = region(/^W6 · .* · сейчас$/);
@@ -76,6 +82,6 @@ describe('system design stays a separate scope', () => {
     fireEvent.keyDown(window, { key: 'g' });
     await act(async () => { fireEvent.keyDown(window, { key: 's' }); });
     expect(await screen.findByRole('heading', { level: 1, name: 'System design' })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /System design/, current: 'page' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Задачи system design', current: 'page' })).toBeInTheDocument();
   });
 });
