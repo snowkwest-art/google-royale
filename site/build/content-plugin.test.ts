@@ -44,7 +44,11 @@ describe('compileAll: «База»', () => {
   });
 
   it('is empty without content/base', () => {
-    const dir = fixture((d) => rmSync(path.join(d, 'base'), { recursive: true }));
+    // SD conspectuses link into «База»: without it they would be broken links, so they go too.
+    const dir = fixture((d) => {
+      rmSync(path.join(d, 'base'), { recursive: true });
+      rmSync(path.join(d, 'system-design', 'theory'), { recursive: true });
+    });
     try {
       expect(compileAll(dir).base).toEqual({ index: [], docs: new Map() });
     } finally {

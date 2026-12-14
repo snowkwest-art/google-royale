@@ -46,7 +46,7 @@ describe('SdTopicPage (TASK-007)', () => {
   });
 
   it('opens a topic without a conspectus as a stub with where to train', async () => {
-    await open('/sd/topics/sd-rendering', 'Рендеринг');
+    await open('/sd/topics/sd-realtime', 'Реалтайм');
     expect(screen.getByText(/^Конспект готовится\. Пока можно тренироваться на задачах ниже/)).toBeInTheDocument();
     expect(screen.queryByText(/^сверено/)).not.toBeInTheDocument();
     expect(screen.queryByRole('heading', { level: 2, name: 'Ключевые идеи' })).not.toBeInTheDocument();

@@ -30,7 +30,7 @@ describe('SdPage: by weeks', () => {
     const radio = within(w0).getByRole('link', { name: 'RADIO: каркас ответа' });
     expect(radio).toHaveAttribute('href', '/sd/topics/sd-radio');
     expect(within(radio.closest('li')!).getByText('черновик')).toBeInTheDocument();
-    expect(within(region(/^W1 · /)).getAllByText('конспект готовится').length).toBeGreaterThan(0);
+    expect(within(region(/^W4 · /)).getAllByText('конспект готовится').length).toBeGreaterThan(0);
     expect(screen.getByRole('link', { name: /^теория: \d+ из 23 конспектов$/ })).toHaveAttribute('href', '/sd/topics');
     expect(within(w0).getByRole('link', { name: /Modal Dialog/ })).toHaveAttribute('href', '/sd/w00-d1');
 

@@ -23,6 +23,6 @@ describe('SD theory topics', () => {
 
   it('has meta only for topics with a conspectus', () => {
     expect(sdTopicMeta('sd-radio')?.status).toBe('draft');
-    expect(sdTopicMeta('sd-rendering')).toBeUndefined();
+    expect(sdTopicMeta('sd-realtime')).toBeUndefined();
   });
 });
