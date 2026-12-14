@@ -13,7 +13,7 @@ content/
   ladder/<id>-<slug>/problem.md     # необязательные ступени (генерируются из tools/ladder-src)
   theory/<pattern-id>.md
   booklets/Wxx.md      # генерируются из карточек
-  system-design/       # отдельный скоуп (TASK-006): plan.json (W0–W14) и cards/<id>-<slug>/design.md
+  system-design/       # отдельный скоуп (TASK-006): plan.json (W0–W14), cards/<id>-<slug>/design.md, theory/<sd-id>.md (TASK-007)
 tools/                 # runner, testgen, verify, build-roadmap, build-booklets, build-ladder, test-lib
   ladder-src/          # исходники ступеней: условие, эталон, кейсы, независимая проверка check()
 site/
@@ -54,7 +54,7 @@ npm run build:booklets -w tools # сборники (node tools/build-booklets.mj
 npm run build:ladder -w tools   # content/ladder из tools/ladder-src (node tools/build-ladder.mjs [pattern ...])
 ```
 
-System design (`content/system-design/`) — отдельный план, не входит в 62 задачи, КТ и метрики. Карточки кладутся как есть (раскладка архива: распаковать поверх). Схемы пишутся блоком ` ```mermaid `, картинки руками не нужны; подписи со скобками берите в кавычки (`A -->|"f(x)"| B`), иначе mermaid их не разберёт и сборка упадёт с id карточки и номером схемы. Темы недель W0–W5 и их названия — в `plan.json`.
+System design (`content/system-design/`) — отдельный план, не входит в 62 задачи, КТ и метрики. Карточки кладутся как есть (раскладка архива: распаковать поверх). Схемы пишутся блоком ` ```mermaid `, картинки руками не нужны; подписи со скобками берите в кавычки (`A -->|"f(x)"| B`), иначе mermaid их не разберёт и сборка упадёт с id карточки и номером схемы. Темы недель W0–W5 и их названия — в `plan.json`. Конспект темы — `content/system-design/theory/<sd-id>.md`: frontmatter `id`, `status: draft | ready`, `checked: ГГГГ-ММ-ДД`, H1 = название из `plan.json` и семь разделов H2 по скелету (`SD_TOPIC_SECTIONS` в `content/schema.ts`, подробно — `tasks/TASK-007/brainstorming-design.md`); сборка проверяет скелет и ссылки. Ссылки из конспекта: `./sd-x.md` (тема), `../cards/<папка>/design.md` (карточка), `../../base/<id>.md` («База»); из карточки на тему — `../../theory/sd-x.md`, из «Базы» — `../system-design/theory/sd-x.md` и `../system-design/cards/<папка>/design.md`. В узких колонках минут после тире стоит невидимый U+2060 (word joiner), чтобы «5–12» не разрывалось на две строки.
 
 Ступени (`roadmap.json` → `ladders`, `ladder_rules`) — необязательные задачи внутри паттерна: разогрев → лёгкие → вход в medium. Не входят в 62 задачи плана, не влияют на КТ и не перерешиваются. На сайте все уровни открыты, «Пропустить» ведёт к следующей ступени и ничего не отмечает. Править ступени в `tools/ladder-src`, не в `content/ladder`. `starter.js` у карточки необязателен: без него блок стартового кода не показывается. Лесенки есть у всех паттернов фазы 1, для W5–W10 они добавляются пакетами по неделям вместе с конспектом и карточками плана (TASK-004). В фазе 3 (W11–W14) лесенок нет: там смешанные задачи на таймер и перерешивание; решение пересматривается на КТ 2.
 

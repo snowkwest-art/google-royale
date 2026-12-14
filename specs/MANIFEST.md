@@ -26,10 +26,11 @@
 
 | Документ | Назначение | Last Updated |
 |---|---|---|
-| [architect-architecture.md](architect-architecture.md) | Архитектура: слои, правила зависимостей, ADR, сущности, ступени, дизайн-система | 2026-12-11 (§14: TASK-005, ADR-010–012; §15: TASK-006, ADR-013) |
+| [architect-architecture.md](architect-architecture.md) | Архитектура: слои, правила зависимостей, ADR, сущности, ступени, дизайн-система | 2026-12-14 (§14: TASK-005, ADR-010–012; §15: TASK-006, ADR-013; §16: TASK-007) |
 | [../tasks/TASK-001/writing-plans-plan.md](../tasks/TASK-001/writing-plans-plan.md) | План реализации TASK-001 (31 задача, TDD) | 2026-12-08 |
 | [../tasks/TASK-005/writing-plans-plan.md](../tasks/TASK-005/writing-plans-plan.md) | План реализации TASK-005: режим решения (21 задача, TDD) | 2026-12-10 |
-| [frontend-design-spec.md](frontend-design-spec.md) | Дизайн-система «Полевой журнал»: токены, типографика, навигация, компоненты, экраны | 2026-12-11 (TASK-002, TASK-003, TASK-006) |
+| [../tasks/TASK-007/writing-plans-plan.md](../tasks/TASK-007/writing-plans-plan.md) | План реализации TASK-007: теория SD и пилотные конспекты (16 задач, TDD) | 2026-12-14 |
+| [frontend-design-spec.md](frontend-design-spec.md) | Дизайн-система «Полевой журнал»: токены, типографика, навигация, компоненты, экраны | 2026-12-14 (TASK-002, TASK-003, TASK-006, TASK-007) |
 | [../tasks/TASK-002/frontend-design-audit.md](../tasks/TASK-002/frontend-design-audit.md) | Аудит дизайна: навигация, UX, визуальная система (35 находок) | 2026-12-09 |
 
 Шаблон `spec-desc.md`, на который ссылается навык `architect`, в репозитории отсутствует. Структура `architect-architecture.md` задана в его вступлении.
@@ -53,6 +54,7 @@
 | Режим решения — вторая страница фичи `features/problem/solve/`, CodeMirror 6 без подсказок, код в Web Worker | architect-architecture.md §14 | TASK-005 |
 | System design — отдельный скоуп: свой `plan.json` (W0–W14 на датах роадмапа: обязательная задача каждую неделю, теория в W0–W5; доп. задачи — пул «Дополнительно» по темам), раздел `#/sd`, индекс `virtual:sd-index`; вне плана, КТ и «Сегодня» | architect-architecture.md §15 | TASK-006 |
 | Схемы mermaid рендерятся в SVG при сборке, без JS в рантайме | ADR-013 | TASK-006 |
+| Теория SD — второй пункт группы «System design» (`#/sd/topics`, `g k`): конспект на тему в `content/system-design/theory/`, скелет проверяет сборка, у каждой темы плана есть страница (без конспекта — заглушка с «Где тренировать») | architect-architecture.md §16 | TASK-007 |
 | Дизайн-система «Полевой журнал»: у каждого цвета одна роль (ручка, маркер, статусы), статус = форма + цвет | frontend-design-spec.md | TASK-002 |
 | Самохостинг шрифтов: Golos Text, Source Serif 4, JetBrains Mono (`@fontsource`) | frontend-design-spec.md | TASK-002 |
 | Навигация: «Эта неделя» + «Все недели» вместо полного дерева, единая ContextBar, маршрут из 17 станций | frontend-design-spec.md | TASK-002 |
@@ -76,3 +78,4 @@
 | TASK-004 · Ступени для matrix и W5–W10 | В работе: пакет 0, matrix и W5 готовы; W6–W10 — пакетами по неделям | `tasks/TASK-004/brainstorming-design.md`, `tasks/TASK-004/writing-plans-plan.md` |
 | TASK-005 · Режим решения: редактор, Run / Submit, свои тесты | Реализовано | `tasks/TASK-005/brainstorming-design.md`, `tasks/TASK-005/writing-plans-plan.md`, `specs/architect-architecture.md` §14 |
 | TASK-006 · System design: раздел и план W0–W14 | Реализовано: 48 карточек (21 обязательная с W0, 27 в «Дополнительно»), схемы в SVG при сборке, раздел `#/sd` и карточка `#/sd/:id` | `tasks/TASK-006/brainstorming-design.md`, `tasks/TASK-006/code-reviewer-report.md`, `specs/architect-architecture.md` §15 |
+| TASK-007 · Теория SD: конспекты тем W0–W3 | Реализовано: раздел «Теория» (`#/sd/topics`, `#/sd/topics/:id`), пилот `sd-radio` + `sd-component-api` — черновики на вычитке | `tasks/TASK-007/brainstorming-design.md`, `tasks/TASK-007/writing-plans-plan.md`, `specs/architect-architecture.md` §16 |
