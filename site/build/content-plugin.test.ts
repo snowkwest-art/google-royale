@@ -22,8 +22,9 @@ function editFile(dir: string, rel: string, fn: (text: string) => string) {
 }
 
 describe('compileAll: «База»', () => {
+  const { base } = compileAll(CONTENT); // once for the block: a full compile takes seconds
+
   it('lists every topic of content/base in order, each with its own chunk', () => {
-    const { base } = compileAll(CONTENT);
     const files = readdirSync(path.join(CONTENT, 'base')).filter((f) => f.endsWith('.md'));
     expect(base.index.map((i) => i.id)).toEqual(['internet', 'unit-testing']);
     expect(base.docs.size).toBe(files.length);

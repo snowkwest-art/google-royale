@@ -189,7 +189,7 @@ describe('system design on the real content', () => {
   });
 });
 
-describe('contentPlugin: system design modules', { timeout: 60_000 }, () => { // compiles all the content
+describe('contentPlugin: system design modules', () => {
   /** Stub renderer: one tiny SVG per source, no browser. */
   const stub: RenderFn = async (sources) => sources.map((_, i) => ({ status: 'fulfilled', value: { svg: `<svg id="gpdiag-${i}"></svg>` } }));
 
