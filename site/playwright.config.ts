@@ -23,7 +23,8 @@ export default defineConfig({
     { name: 'webkit', use: { ...devices['Desktop Safari'], ...desktop } },
   ],
   webServer: {
-    command: `npm run build && npm run preview -- --port ${PORT} --strictPort`,
+    // CI builds once and hands dist/ to the e2e job (E2E_PREBUILT=1); locally e2e builds what it tests.
+    command: `${process.env.E2E_PREBUILT ? '' : 'npm run build && '}npm run preview -- --port ${PORT} --strictPort`,
     url: `http://localhost:${PORT}${base}`,
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,

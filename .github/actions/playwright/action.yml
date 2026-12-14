@@ -1,0 +1,32 @@
+name: Playwright browsers
+description: >
+  Installs Playwright browsers from a cache keyed by the Playwright version and the browser set.
+  System libraries are not cached: they are installed on every run (apt is fast when they are already there).
+inputs:
+  browsers:
+    description: Browsers to install, space-separated (e.g. "chromium" or "chromium firefox webkit")
+    required: true
+runs:
+  using: composite
+  steps:
+    - id: key
+      shell: bash
+      working-directory: site
+      env:
+        BROWSERS: ${{ inputs.browsers }}
+      run: |
+        version=$(node -p "require('@playwright/test/package.json').version")
+        echo "key=playwright-${RUNNER_OS}-${version}-${BROWSERS// /-}" >> "$GITHUB_OUTPUT"
+    - id: cache
+      uses: actions/cache@v6
+      with:
+        path: ~/.cache/ms-playwright
+        key: ${{ steps.key.outputs.key }}
+    - if: steps.cache.outputs.cache-hit != 'true'
+      shell: bash
+      working-directory: site
+      run: npx playwright install --with-deps ${{ inputs.browsers }}
+    - if: steps.cache.outputs.cache-hit == 'true'
+      shell: bash
+      working-directory: site
+      run: npx playwright install-deps ${{ inputs.browsers }}

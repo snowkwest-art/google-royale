@@ -156,6 +156,7 @@ dangerouslySetInnerHTML вне ui/Html.tsx
 - Порядок job: `npm ci` → `test-lib.mjs` → `verify.mjs` → `vitest run` → `vite build` (внутри `crossCheck`) → Playwright на `vite preview` → Lighthouse CI → `actions/upload-pages-artifact` → `actions/deploy-pages`. Источник Pages — «GitHub Actions». Node 24 (`.nvmrc`).
 - Кеш и обновления: ассеты с хешем кешируются надолго, `index.html` — по правилам Pages (около 10 минут). Если пользователь держит вкладку открытой во время деплоя, ленивый чанк со старым хешем вернёт 404. Тогда обработчик `vite:preloadError` один раз перезагружает страницу (флаг в `sessionStorage`), а повторная ошибка показывает error boundary «Сайт обновился или нет сети».
 - Гейты: падение любого шага означает, что деплоя нет; бюджет начального JS ≤ 200 KB gzip проверяется в CI.
+- Изменено 2026-12-14: гейты идут параллельными job. `build` (самотесты, verify, lint, typecheck, сборка, бюджет, артефакт `site-dist`) и `unit` (`vitest run`) стартуют вместе; `e2e` (три браузера) и `lighthouse` проверяют тот же `dist/` после `build` (`E2E_PREBUILT=1`: Playwright только запускает `vite preview`); `deploy` ждёт все четыре. Браузеры Playwright кешируются по версии и набору браузеров (`.github/actions/playwright`), системные библиотеки ставятся каждый раз. Было ≈ 7 минут последовательно.
 
 **ADR-008. Безопасность рендера HTML.**
 - HTML строится только из файлов репозитория, при сборке проходит `rehype-sanitize`; в рантайме вставляется только в `ui/Html` (правило ESLint).

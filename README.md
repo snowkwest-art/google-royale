@@ -40,7 +40,7 @@ npm test -w site -- src/domain/starterHash.test.ts   # один тест сай�
 npm run lhci -w site            # Lighthouse после сборки; без Chrome задайте CHROME_PATH
 ```
 
-Деплой — push в `main`: GitHub Actions прогоняет гейты и публикует `site/dist` на Pages. В настройках репозитория: Settings → Pages → Source: **GitHub Actions**.
+Деплой — push в `main`: GitHub Actions прогоняет гейты параллельными job (`build` и `unit`, затем `e2e` и `lighthouse` на той же сборке) и публикует `site/dist` на Pages. В настройках репозитория: Settings → Pages → Source: **GitHub Actions**.
 
 Прогресс хранится в localStorage браузера. Чтобы перенести его в другой браузер, экспортируйте и импортируйте JSON в «Настройках».
 
