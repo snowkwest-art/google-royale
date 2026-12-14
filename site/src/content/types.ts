@@ -3,13 +3,13 @@
 import type {
   Roadmap, ProblemFrontmatter, LadderFrontmatter, LadderLevel, TheoryFrontmatter, ProblemSource,
   WeekId, Phase, Format, PatternId, ProblemId, ISODate,
-  SdFrontmatter, SdId, SdWeekRef, SdTier, SdLevel, SdEvidence, SdTopicId, SdPlan,
+  SdFrontmatter, SdId, SdWeekRef, SdTier, SdLevel, SdEvidence, SdTopicId, SdPlan, BaseFrontmatter,
 } from '../../../content/schema';
 
 export type {
   Roadmap, Week, PatternNode, Checkpoint, CheckpointId, Criterion, Resource,
   ProblemFrontmatter, LadderFrontmatter, LadderLevel, PatternLadder, TheoryFrontmatter, ProblemSource,
-  WeekId, Phase, Format, PatternId, ProblemId, ISODate, Difficulty, TestsFile, CompareMode,
+  WeekId, Phase, Format, PatternId, ProblemId, ISODate, Difficulty, TestsFile, CompareMode, BaseFrontmatter,
 } from '../../../content/schema';
 
 /** A plan or pool card, or an optional ladder step (content/ladder/). */
@@ -103,4 +103,15 @@ export interface SdIndex {
   plan: SdPlan;
   items: SdIndexItem[];
   topicIds: SdTopicId[]; // topics that already have a conspectus (none yet)
+}
+
+// ---------- base: fundamentals outside the plan (networking, testing, …), own index and chunks ----------
+
+export type BaseIndexItem = Pick<BaseFrontmatter, 'id' | 'title' | 'summary'>;
+
+export interface BaseDoc {
+  frontmatter: BaseFrontmatter;
+  html: string;
+  toc: Heading[];
+  links: string[];
 }

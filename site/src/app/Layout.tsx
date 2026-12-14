@@ -61,6 +61,7 @@ export function Layout() {
     p: () => navigate('/problems'),
     m: () => navigate('/patterns'),
     s: () => navigate('/sd'),
+    b: () => navigate('/base'),
   });
 
   return (

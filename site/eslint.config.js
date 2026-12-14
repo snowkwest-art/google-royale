@@ -5,7 +5,7 @@ import importX, { createNodeResolver } from 'eslint-plugin-import-x';
 import { readdirSync } from 'node:fs';
 
 /** Runtime content modules. content/types.ts is types only and may be imported from any layer. */
-const CONTENT_RUNTIME = ['./src/content/index.ts', './src/content/hooks.ts', './src/content/loaders.ts', './src/content/sd.ts'];
+const CONTENT_RUNTIME = ['./src/content/index.ts', './src/content/hooks.ts', './src/content/loaders.ts', './src/content/sd.ts', './src/content/base.ts'];
 /** TASK-006: the system design index stays out of the initial bundle; only its section and settings import it. */
 const SD_IMPORTERS = new Set(['system-design', 'settings']);
 const NOT_SD_IMPORTERS = [
@@ -13,9 +13,15 @@ const NOT_SD_IMPORTERS = [
   './src/content/index.ts', './src/content/hooks.ts', './src/content/loaders.ts',
   ...readdirSync(new URL('./src/features', import.meta.url)).filter((f) => !SD_IMPORTERS.has(f)).map((f) => `./src/features/${f}`),
 ];
+/** «База» is its own scope too: only its section imports content/base.ts. */
+const NOT_BASE_IMPORTERS = [
+  './src/app',
+  './src/content/index.ts', './src/content/hooks.ts', './src/content/loaders.ts', './src/content/sd.ts',
+  ...readdirSync(new URL('./src/features', import.meta.url)).filter((f) => f !== 'base').map((f) => `./src/features/${f}`),
+];
 const zone = (target, from, message) => ({ target, from, message });
 
-const FEATURES = ['checkpoints', 'patterns', 'problem', 'problems', 'roadmap', 'settings', 'today', 'week'];
+const FEATURES = ['base', 'checkpoints', 'patterns', 'problem', 'problems', 'roadmap', 'settings', 'today', 'week'];
 // §3: features do not import each other. The rule was only on paper until TASK-005.
 // roadmap/routeModel.ts is the one shared model (Today and Patterns read it); moving it is the owner's call.
 const featureZones = FEATURES.map((f) => ({
@@ -64,6 +70,7 @@ export default tseslint.config(
           zone('./src/features', './src/app', 'features do not import the app shell'),
           zone('./src', './build', 'build/ is Node-only; the app gets content through virtual modules'),
           zone(NOT_SD_IMPORTERS, './src/content/sd.ts', 'system design is its own scope: only features/system-design and settings import content/sd.ts'),
+          zone(NOT_BASE_IMPORTERS, './src/content/base.ts', '«База» is its own scope: only features/base imports content/base.ts'),
           ...featureZones,
           // The reading page must not pull the solve mode (and CodeMirror) into its chunk: the route is the only way in.
           zone(

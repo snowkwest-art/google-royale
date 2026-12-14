@@ -9,8 +9,13 @@ describe('app shell', () => {
     expect(await screen.findByRole('heading', { name: 'Страница не найдена' })).toBeInTheDocument();
     const sections = screen.getByRole('navigation', { name: 'Разделы' });
     expect(within(sections).getAllByRole('link').map((a) => a.getAttribute('aria-label'))).toEqual(
-      ['Сегодня', 'Роадмап', 'Задачи', 'Паттерны', 'System design'],
+      ['Сегодня', 'Роадмап', 'Задачи', 'Паттерны', 'System design', 'База'],
     );
+    // Three scopes: the algorithm plan, system design and the fundamentals.
+    expect(within(sections).getAllByRole('group').map((g) => g.getAttribute('aria-label'))).toEqual(
+      ['Алгоритмы', 'System design', 'База'],
+    );
+    expect(within(within(sections).getByRole('group', { name: 'Алгоритмы' })).getAllByRole('link')).toHaveLength(4);
     expect(screen.getByRole('link', { name: 'Настройки' })).toHaveAttribute('href', '/settings');
   });
 
@@ -36,6 +41,9 @@ describe('app shell', () => {
     fireEvent.keyDown(window, { key: 'g' });
     fireEvent.keyDown(window, { key: 'p' });
     await waitFor(() => expect(router.state.location.pathname).toBe('/problems'));
+    fireEvent.keyDown(window, { key: 'g' });
+    fireEvent.keyDown(window, { key: 'b' });
+    await waitFor(() => expect(router.state.location.pathname).toBe('/base'));
   });
 
   it('opens the hotkeys help with ? as a modal dialog and closes it when the dialog closes (Esc)', async () => {

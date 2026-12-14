@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
-  buildIndex, compileCard, compileMarkdown, compileTheory, crossCheck,
+  buildIndex, compileBaseDoc, compileCard, compileMarkdown, compileTheory, crossCheck,
   extractDetails, normalizeEol, rewriteHref,
 } from './content-core';
 import type { CardFrontmatter, SiteRoadmap } from '../src/content/types';
@@ -133,6 +133,30 @@ describe('compileTheory', () => {
     expect(doc.html).not.toContain('<h1');
     expect(doc.toc[0]).toEqual({ id: 'sec-как-узнать-по-условию', title: 'Как узнать по условию', level: 2 });
     expect(doc.links).toContain('#/problems/w01-01');
+  });
+});
+
+describe('compileBaseDoc', () => {
+  const doc = (fm: string, body = '# T\n\n## Part\n\ntext\n') => `---\n${fm}\n---\n${body}`;
+
+  it('compiles a real topic: no H1, a toc, external links open in a new tab', () => {
+    const topic = compileBaseDoc(read('base/internet.md'));
+    expect(topic.frontmatter).toMatchObject({ id: 'internet', order: 1 });
+    expect(topic.html).not.toContain('<h1');
+    expect(topic.toc.some((h) => h.title === '4. Найти адрес: DNS' && h.level === 2)).toBe(true);
+    expect(topic.html).toContain('target="_blank"');
+  });
+
+  it('rejects a bad frontmatter with every issue named', () => {
+    expect(() => compileBaseDoc(doc('id: Bad_Id\ntitle: T'))).toThrow(
+      'base Bad_Id: id must be kebab-case, summary missing, order must be an integer',
+    );
+  });
+
+  it('rejects a link the site cannot route', () => {
+    expect(() => compileBaseDoc(doc('id: t\ntitle: T\nsummary: S\norder: 1', '# T\n\n[x](#anchor)\n'))).toThrow(
+      'base t: unsupported link: #anchor',
+    );
   });
 });
 

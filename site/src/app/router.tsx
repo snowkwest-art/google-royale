@@ -34,6 +34,8 @@ export const routes: RouteObject[] = [
           { path: 'patterns/:id', lazy: page(() => import('../features/patterns/PatternPage')) },
           { path: 'sd', lazy: page(() => import('../features/system-design/SdPage')) },
           { path: 'sd/:id', lazy: page(() => import('../features/system-design/SdCardPage')) },
+          { path: 'base', lazy: page(() => import('../features/base/BasePage')) },
+          { path: 'base/:id', lazy: page(() => import('../features/base/BaseTopicPage')) },
           { path: 'checkpoints/:id', lazy: page(() => import('../features/checkpoints/CheckpointPage')) },
           { path: 'settings', lazy: page(() => import('../features/settings/SettingsPage')) },
           { path: '*', element: <NotFound /> },
