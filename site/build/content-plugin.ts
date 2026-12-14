@@ -4,17 +4,19 @@
 //   theory/<id>.md?theory         -> TheoryDoc     (one lazy chunk per doc)
 //   virtual:sd-index              -> SdIndex       (system design, TASK-006: only in the SD section's chunk)
 //   <sd card dir>/design.md?sd    -> SdCard        (one lazy chunk per card, diagrams already SVG)
+//   virtual:base-index            -> BaseIndexItem[] (the «База» section: only in its own chunk)
+//   base/<id>.md?base             -> BaseDoc       (one lazy chunk per topic)
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import path from 'node:path';
 import type { Plugin, ViteDevServer } from 'vite';
 import {
-  buildIndex, buildSdIndex, checkSdExtraGroups, checkSdPlan, compileCard, compileSdCard, compileTheory, crossCheck, crossCheckSd,
+  baseDiagramOwner, buildIndex, buildSdIndex, checkSdExtraGroups, checkSdPlan, compileBaseDoc, compileCard, compileSdCard, compileTheory, crossCheck, crossCheckSd,
   ladderListHref, normalizeEol,
 } from './content-core.ts';
 import { chromiumRenderer, collectMermaid, renderDiagrams, type DiagramJob, type DiagramSet, type RenderFn } from './diagrams.ts';
 import { parseProblemMd } from '../../tools/verify.mjs';
 import type {
-  CardFrontmatter, ContentIndex, ProblemCard, Roadmap, SdCard, SdFrontmatter, SdIndex, SdPlan, TheoryDoc,
+  BaseDoc, BaseIndexItem, CardFrontmatter, ContentIndex, ProblemCard, Roadmap, SdCard, SdFrontmatter, SdIndex, SdPlan, TheoryDoc,
 } from '../src/content/types';
 
 const VIRTUAL_INDEX = 'virtual:content-index';
@@ -22,12 +24,16 @@ const RESOLVED_INDEX = '\0' + VIRTUAL_INDEX;
 const VIRTUAL_SD = 'virtual:sd-index';
 const RESOLVED_SD = '\0' + VIRTUAL_SD;
 const SD_DIR = 'system-design';
+const VIRTUAL_BASE = 'virtual:base-index';
+const RESOLVED_BASE = '\0' + VIRTUAL_BASE;
+const BASE_DIR = 'base';
 
 export interface CompiledContent {
   index: ContentIndex;
   cards: Map<string, ProblemCard>; // key: absolute posix path of problem.md
   theory: Map<string, TheoryDoc>;  // key: absolute posix path of theory/<id>.md
   sd: { index: SdIndex; cards: Map<string, SdCard> }; // key: absolute posix path of design.md
+  base: { index: BaseIndexItem[]; docs: Map<string, BaseDoc> }; // key: absolute posix path of base/<id>.md
 }
 
 const posix = (p: string) => p.split(path.sep).join('/');
@@ -46,6 +52,20 @@ export function collectSdDiagrams(contentDir: string): DiagramJob[] {
         fm: SdFrontmatter; body: string;
       };
       return collectMermaid(body).map((source, i) => ({ owner: String(fm.id), n: i + 1, source }));
+    } catch {
+      return [];
+    }
+  });
+}
+
+/** Every mermaid block of the base topics, owned by `base-<id>`. A topic that does not parse is left to compileAll. */
+export function collectBaseDiagrams(contentDir: string): DiagramJob[] {
+  const root = path.join(contentDir, BASE_DIR);
+  if (!existsSync(root)) return [];
+  return readdirSync(root).filter((f) => f.endsWith('.md')).sort().flatMap((f) => {
+    try {
+      const { fm, body } = parseProblemMd(readFileSync(path.join(root, f), 'utf8')) as { fm: { id: unknown }; body: string };
+      return collectMermaid(body).map((source, i) => ({ owner: baseDiagramOwner(String(fm.id)), n: i + 1, source }));
     } catch {
       return [];
     }
@@ -78,6 +98,31 @@ function compileSd(
   }
   errors.push(...checkSdExtraGroups(plan, fms.map((f) => f.id)));
   return { index: { plan, items: buildSdIndex(fms), topicIds: [] }, cards };
+}
+
+/** The «База» topics, in `order`; empty when content/ has no base/. */
+function compileBase(contentDir: string, diagrams: DiagramSet | undefined, errors: string[]): CompiledContent['base'] {
+  const docs = new Map<string, BaseDoc>();
+  const root = path.join(contentDir, BASE_DIR);
+  if (!existsSync(root)) return { index: [], docs };
+  for (const f of readdirSync(root).filter((x) => x.endsWith('.md')).sort()) {
+    const file = path.join(root, f);
+    try {
+      const doc = compileBaseDoc(readFileSync(file, 'utf8'), diagrams?.svgs);
+      const { id, order } = doc.frontmatter;
+      if (`${id}.md` !== f) errors.push(`base/${f}: frontmatter id is ${id}`);
+      const clash = [...docs.values()].find((d) => d.frontmatter.order === order);
+      if (clash) errors.push(`base/${f}: order ${order} is taken by ${clash.frontmatter.id}`);
+      docs.set(posix(file), doc);
+    } catch (e) {
+      errors.push((e as Error).message);
+    }
+  }
+  const index = [...docs.values()]
+    .map((d) => d.frontmatter)
+    .sort((a, b) => a.order - b.order)
+    .map(({ id, title, summary }) => ({ id, title, summary }));
+  return { index, docs };
 }
 
 /**
@@ -148,7 +193,8 @@ export function compileAll(contentDir: string, { diagrams }: { diagrams?: Diagra
   const problemIds = new Set(problems.map((p) => p.id));
   const patternIds = new Set<string>(roadmap.patterns.map((p) => p.id));
   const ladderLinks = new Set(roadmap.ladders.map((l) => ladderListHref(l.pattern)));
-  for (const doc of [...cards.values(), ...theory.values()]) {
+  const base = compileBase(contentDir, diagrams, errors);
+  for (const doc of [...cards.values(), ...theory.values(), ...base.docs.values()]) {
     for (const link of doc.links) {
       if (ladderLinks.has(link)) continue;
       const [, kind, id] = link.match(/^#\/(problems|patterns)\/(.+)$/) ?? [];
@@ -161,14 +207,14 @@ export function compileAll(contentDir: string, { diagrams }: { diagrams?: Diagra
 
   if (errors.length) throw new Error(`content check failed:\n  - ${errors.join('\n  - ')}`);
   const theoryIds = [...theory.values()].map((t) => t.frontmatter.id);
-  return { index: { roadmap, problems, theoryIds }, cards, theory, sd };
+  return { index: { roadmap, problems, theoryIds }, cards, theory, sd, base };
 }
 
 const DEFAULT_CACHE = path.resolve(import.meta.dirname, '../node_modules/.cache/gprep-diagrams');
 
-/** SVGs for every SD diagram: from the disk cache, the rest drawn in one Chromium session (ADR-013). */
+/** SVGs for every SD and base-topic diagram: from the disk cache, the rest drawn in one Chromium session (ADR-013). */
 export const prepareDiagrams = (contentDir: string, opts: { cacheDir: string | null; render: RenderFn }) =>
-  renderDiagrams(collectSdDiagrams(contentDir), opts);
+  renderDiagrams([...collectSdDiagrams(contentDir), ...collectBaseDiagrams(contentDir)], opts);
 
 export function contentPlugin({ contentDir, render = chromiumRenderer(), cacheDir = DEFAULT_CACHE }: {
   contentDir: string;
@@ -196,13 +242,20 @@ export function contentPlugin({ contentDir, render = chromiumRenderer(), cacheDi
     resolveId(id) {
       if (id === VIRTUAL_INDEX) return RESOLVED_INDEX;
       if (id === VIRTUAL_SD) return RESOLVED_SD;
+      if (id === VIRTUAL_BASE) return RESOLVED_BASE;
     },
     async load(id) {
       if (id === RESOLVED_INDEX) return `export default ${JSON.stringify((await get()).index)};`;
       if (id === RESOLVED_SD) return `export default ${JSON.stringify((await get()).sd.index)};`;
+      if (id === RESOLVED_BASE) return `export default ${JSON.stringify((await get()).base.index)};`;
       const [file, query] = id.split('?');
-      if (query !== 'card' && query !== 'theory' && query !== 'sd') return;
+      if (query !== 'card' && query !== 'theory' && query !== 'sd' && query !== 'base') return;
       const all = await get();
+      if (query === 'base') {
+        const doc = all.base.docs.get(posix(file));
+        if (!doc) throw new Error(`no compiled base topic for ${file}`);
+        return `export default ${JSON.stringify(doc)};`;
+      }
       if (query === 'sd') {
         const card = all.sd.cards.get(posix(file));
         if (!card) throw new Error(`no compiled system design card for ${file}`);

@@ -21,6 +21,37 @@ function editFile(dir: string, rel: string, fn: (text: string) => string) {
   writeFileSync(file, fn(readFileSync(file, 'utf8')));
 }
 
+describe('compileAll: «База»', () => {
+  it('lists every topic of content/base in order, each with its own chunk', () => {
+    const { base } = compileAll(CONTENT);
+    const files = readdirSync(path.join(CONTENT, 'base')).filter((f) => f.endsWith('.md'));
+    expect(base.index.map((i) => i.id)).toEqual(['internet', 'unit-testing']);
+    expect(base.docs.size).toBe(files.length);
+    expect(base.index[0]).toEqual({ id: 'internet', title: 'Как работает интернет', summary: expect.any(String) });
+  });
+
+  it('fails on a file name that differs from the id and on a taken order', () => {
+    const dir = fixture((d) => {
+      editFile(d, 'base/unit-testing.md', (t) => t.replace('order: 2', 'order: 1'));
+      writeFileSync(path.join(d, 'base', 'misnamed.md'), '---\nid: other\ntitle: T\nsummary: S\norder: 9\n---\n# T\n');
+    });
+    try {
+      expect(() => compileAll(dir)).toThrow(/base\/misnamed\.md: frontmatter id is other[\s\S]*base\/unit-testing\.md: order 1 is taken by internet/);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it('is empty without content/base', () => {
+    const dir = fixture((d) => rmSync(path.join(d, 'base'), { recursive: true }));
+    try {
+      expect(compileAll(dir).base).toEqual({ index: [], docs: new Map() });
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+});
+
 describe('compileAll on the real content', () => {
   const { index, cards, theory } = compileAll(CONTENT);
 

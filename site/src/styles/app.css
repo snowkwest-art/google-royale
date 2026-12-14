@@ -79,7 +79,9 @@ kbd {
 .miniroute i.is-kt::after { content: ''; position: absolute; left: 50%; top: -6px; width: 4px; height: 4px; background: var(--ink); transform: translateX(-50%) rotate(45deg); }
 .sidebar__day { padding: 0 var(--s-2); margin: 6px 0 0; }
 
-.nav { list-style: none; padding: 0; display: grid; gap: 2px; }
+.nav { list-style: none; padding: 0; margin: 0; display: grid; gap: 2px; }
+.nav-groups { display: grid; gap: var(--s-2); }
+.nav-group__title { margin: 0; padding: 0 var(--s-2) 2px; color: var(--ink-2); }
 .nav a {
   display: flex; align-items: center; gap: 10px; min-height: 34px; padding: 0 var(--s-2); border-radius: var(--r-sm);
   color: var(--ink); font-weight: 500; transition: background var(--t-fast);
@@ -132,7 +134,7 @@ kbd {
 .sidebar__settings.active { color: var(--ink); font-weight: 600; }
 
 .shell--collapsed .sidebar { padding-inline: var(--s-2); align-items: center; }
-.shell--collapsed :is(.brand, .miniroute, .sidebar__day, .nav__label, .nav__keys, .sb-block, .sidebar__progress, .meter) { display: none; }
+.shell--collapsed :is(.brand, .miniroute, .sidebar__day, .nav__label, .nav__keys, .nav-group__title, .sb-block, .sidebar__progress, .meter) { display: none; }
 .shell--collapsed .sidebar__brand, .shell--collapsed .sidebar__foot { padding: 0; }
 .shell--collapsed .nav a { justify-content: center; width: 36px; padding: 0; }
 .shell--collapsed .sidebar__links { flex-direction: column; }
@@ -140,7 +142,7 @@ kbd {
 @media (max-width: 1199px) {
   .shell { grid-template-columns: var(--sidebar-w-collapsed) minmax(0, 1fr); }
   .sidebar { padding-inline: var(--s-2); align-items: center; }
-  .sidebar :is(.brand, .miniroute, .sidebar__day, .nav__label, .nav__keys, .sb-block, .sidebar__progress, .meter, .icon-btn) { display: none; }
+  .sidebar :is(.brand, .miniroute, .sidebar__day, .nav__label, .nav__keys, .nav-group__title, .sb-block, .sidebar__progress, .meter, .icon-btn) { display: none; }
   .sidebar__brand, .sidebar__foot { padding: 0; }
   .nav a { justify-content: center; width: 36px; padding: 0; }
   .sidebar__links { flex-direction: column; }
@@ -827,3 +829,11 @@ textarea { width: 100%; resize: vertical; }
 @container (max-width: 640px) {
   .outcome--compact > .outcome__more { grid-column: 1 / -1; grid-row: 2; }
 }
+
+/* ---------- «База»: fundamentals outside the plan */
+.base-list { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--s-3); }
+.base-item { display: grid; gap: var(--s-2); }
+.base-item .t-h2 { margin: 0; }
+.base-item p { margin: 0; }
+/* Base diagrams are drawn to fit the column; a slightly wider one shrinks a little instead of scrolling. */
+.base-doc .diagram svg { max-width: 100%; height: auto; }

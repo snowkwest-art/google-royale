@@ -171,6 +171,15 @@ export interface TheoryFrontmatter {
   unlocks: PatternId[];
 }
 
+// ---------- base/<id>.md frontmatter: fundamentals outside the plan (networking, testing, …) ----------
+
+export interface BaseFrontmatter {
+  id: string;      // kebab-case, equals the file name
+  title: string;
+  summary: string; // one or two sentences for the section list
+  order: number;   // position in the list, unique
+}
+
 // ---------- roadmap.json ----------
 
 export type ResourceKind =

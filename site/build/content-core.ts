@@ -14,7 +14,7 @@ import { parseProblemMd } from '../../tools/verify.mjs';
 import { LADDER_SECTIONS, PROBLEM_SECTIONS, SD_SECTIONS } from '../../content/schema.ts';
 import { collectMermaid, rehypeDiagrams } from './diagrams.ts';
 import type {
-  CardFrontmatter, CardHtmlKey, CardKind, Heading, LadderFrontmatter, ProblemCard,
+  BaseDoc, BaseFrontmatter, CardFrontmatter, CardHtmlKey, CardKind, Heading, LadderFrontmatter, ProblemCard,
   ProblemIndexItem, SdCard, SdFrontmatter, SdIndexItem, SdPlan, SdSection, SiteRoadmap, TheoryDoc, TheoryFrontmatter,
 } from '../src/content/types';
 
@@ -187,6 +187,28 @@ export function compileTheory(text: string): TheoryDoc {
     return { frontmatter: fm, html: compiled.html, toc: compiled.headings, links: compiled.links };
   } catch (e) {
     throw new Error(`theory ${fm.id}: ${(e as Error).message}`, { cause: e });
+  }
+}
+
+/** The diagram owner of a base topic: never clashes with an SD card id (w00-d1, ex-01). */
+export const baseDiagramOwner = (id: string) => `base-${id}`;
+
+/** A base topic (content/base/<id>.md): fundamentals outside the plan, compiled like a theory doc; diagrams as in SD (ADR-013). */
+export function compileBaseDoc(text: string, svgs?: ReadonlyMap<string, string>): BaseDoc {
+  const { fm, body } = parseProblemMd(normalizeEol(text)) as { fm: BaseFrontmatter; body: string };
+  const issues = [
+    typeof fm.id === 'string' && /^[a-z0-9]+(-[a-z0-9]+)*$/.test(fm.id) ? '' : 'id must be kebab-case',
+    typeof fm.title === 'string' && fm.title ? '' : 'title missing',
+    typeof fm.summary === 'string' && fm.summary ? '' : 'summary missing',
+    Number.isInteger(fm.order) ? '' : 'order must be an integer',
+  ].filter(Boolean);
+  if (issues.length) throw new Error(`base ${String(fm.id)}: ${issues.join(', ')}`);
+  const md = body.replace(/^\s*# .+\n/, ''); // the page renders the title itself
+  try {
+    const compiled = compileMarkdown(md, { slug: true, diagrams: svgs && { svgs, owner: baseDiagramOwner(fm.id) } });
+    return { frontmatter: fm, html: compiled.html, toc: compiled.headings, links: compiled.links };
+  } catch (e) {
+    throw new Error(`base ${fm.id}: ${(e as Error).message}`, { cause: e });
   }
 }
 
