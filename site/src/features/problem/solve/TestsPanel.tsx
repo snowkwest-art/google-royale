@@ -13,6 +13,8 @@ const IO_HINT: Record<string, string> = {
   graph: 'список смежности',
   atLeastPredicate: 'число: первый «плохой» элемент',
   countedArray: 'массив',
+  guessApi: 'число: загаданное значение',
+  hidden: 'массив значений общего хвоста (в функцию не передаётся)',
 };
 
 interface Props {
@@ -104,14 +106,18 @@ export function TestsPanel({ tab, onTab, tests, signature, custom, result }: Pro
                 </div>
               )}
               {cur.fields.kind === 'function' ? (
-                (signature?.params ?? []).map((p, i) => {
+                <>
+                {Array.from({ length: Math.max(signature?.params.length ?? 0, ioArgs?.length ?? 0) }, (_, i) => {
                   const f = cur.fields as Extract<CaseFields, { kind: 'function' }>;
+                  const label = signature?.params[i]?.name ?? 'общий хвост';
                   return (
-                    <Field key={p.name} id={`tp-arg-${i}`} label={p.name} hint={hintFor(i)} value={f.args[i] ?? ''} readOnly={cur.readOnly}
+                    <Field key={`${label}-${i}`} id={`tp-arg-${i}`} label={label} hint={hintFor(i)} value={f.args[i] ?? ''} readOnly={cur.readOnly}
                       error={errorOf(cur.errors, `arg${i}`)}
-                      onChange={(v) => custom.update(selected.i, { ...f, args: f.args.map((a, j) => (j === i ? v : a)) })} />
+                      onChange={(v) => custom.update(selected.i, { ...f, args: Array.from({ length: Math.max(f.args.length, i + 1) }, (_, j) => (j === i ? v : f.args[j] ?? '')) })} />
                   );
-                })
+                })}
+                {errorOf(cur.errors, 'args') && <p className="tp__err error t-small" role="alert">{errorOf(cur.errors, 'args')}</p>}
+                </>
               ) : (
                 <>
                   <Field id="tp-ops" label="операции" aria="Операции" hint="JSON: конструктор и вызовы методов" value={cur.fields.ops} readOnly={cur.readOnly}

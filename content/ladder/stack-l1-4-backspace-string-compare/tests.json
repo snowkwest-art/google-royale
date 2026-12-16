@@ -1,0 +1,40 @@
+{
+  "function": "sameAfterTyping",
+  "compare": "exact",
+  "cases": [
+    {
+      "name": "example-same",
+      "example": true,
+      "args": [
+        "xy#z",
+        "xz"
+      ],
+      "expected": true
+    },
+    {
+      "name": "example-leading-backspace",
+      "example": true,
+      "args": [
+        "#a",
+        "a"
+      ],
+      "expected": true
+    },
+    {
+      "name": "different",
+      "args": [
+        "ab#",
+        "b"
+      ],
+      "expected": false
+    },
+    {
+      "name": "all-erased",
+      "args": [
+        "a##",
+        "#"
+      ],
+      "expected": true
+    }
+  ]
+}

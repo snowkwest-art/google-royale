@@ -1,0 +1,64 @@
+{
+  "function": "lengthAndSum",
+  "compare": "exact",
+  "io": {
+    "args": [
+      "list"
+    ]
+  },
+  "cases": [
+    {
+      "name": "example-three",
+      "example": true,
+      "args": [
+        [
+          3,
+          1,
+          4
+        ]
+      ],
+      "expected": [
+        3,
+        8
+      ]
+    },
+    {
+      "name": "example-empty",
+      "example": true,
+      "args": [
+        []
+      ],
+      "expected": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "single-negative",
+      "args": [
+        [
+          -5
+        ]
+      ],
+      "expected": [
+        1,
+        -5
+      ]
+    },
+    {
+      "name": "zero-sum",
+      "args": [
+        [
+          2,
+          -2,
+          7,
+          -7
+        ]
+      ],
+      "expected": [
+        4,
+        0
+      ]
+    }
+  ]
+}

@@ -39,7 +39,7 @@ export function EditorPane({ item, card, testsShare, onTestsShare, actions }: Pr
   const signature = useMemo(() => parseSignature(card.frontmatter.signature), [card]);
   const isClass = 'class' in card.frontmatter && Boolean(card.frontmatter.class);
   const tests = useTests(item.id);
-  const custom = useCustomCases(item.id, hash, signature, isClass);
+  const custom = useCustomCases(item.id, hash, signature, isClass, tests && 'io' in tests ? (tests.io?.args ?? []) : []);
   const [tab, setTab] = useState<PanelTab>('cases');
   const solutions = record?.solutions ?? [];
   const starterChanged = record !== null && record.draft !== null && record.starterHash !== hash;

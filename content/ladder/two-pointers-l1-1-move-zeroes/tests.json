@@ -1,0 +1,88 @@
+{
+  "function": "pushZerosBack",
+  "compare": "exact",
+  "io": {
+    "result": {
+      "mutatedArg": 0
+    }
+  },
+  "cases": [
+    {
+      "name": "example-two-gaps",
+      "example": true,
+      "args": [
+        [
+          4,
+          0,
+          0,
+          7,
+          2
+        ]
+      ],
+      "expected": [
+        4,
+        7,
+        2,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "example-leading-zeros",
+      "example": true,
+      "args": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "expected": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "no-zeros",
+      "args": [
+        [
+          5,
+          6
+        ]
+      ],
+      "expected": [
+        5,
+        6
+      ]
+    },
+    {
+      "name": "all-zeros",
+      "args": [
+        [
+          0,
+          0
+        ]
+      ],
+      "expected": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "negatives",
+      "args": [
+        [
+          -1,
+          0,
+          -2
+        ]
+      ],
+      "expected": [
+        -1,
+        -2,
+        0
+      ]
+    }
+  ]
+}

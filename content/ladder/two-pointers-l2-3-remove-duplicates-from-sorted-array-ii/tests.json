@@ -1,0 +1,113 @@
+{
+  "function": "atMostTwice",
+  "compare": "exact",
+  "io": {
+    "result": {
+      "countWithPrefixOf": 0
+    }
+  },
+  "cases": [
+    {
+      "name": "example-four-copies",
+      "example": true,
+      "args": [
+        [
+          4,
+          4,
+          4,
+          4,
+          9
+        ]
+      ],
+      "expected": [
+        3,
+        [
+          4,
+          4,
+          9
+        ]
+      ]
+    },
+    {
+      "name": "example-mixed",
+      "example": true,
+      "args": [
+        [
+          1,
+          2,
+          2,
+          2,
+          3,
+          3,
+          3
+        ]
+      ],
+      "expected": [
+        5,
+        [
+          1,
+          2,
+          2,
+          3,
+          3
+        ]
+      ]
+    },
+    {
+      "name": "single",
+      "args": [
+        [
+          5
+        ]
+      ],
+      "expected": [
+        1,
+        [
+          5
+        ]
+      ]
+    },
+    {
+      "name": "pairs-only",
+      "args": [
+        [
+          1,
+          1,
+          2,
+          2
+        ]
+      ],
+      "expected": [
+        4,
+        [
+          1,
+          1,
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "name": "many-triples",
+      "args": [
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      ],
+      "expected": [
+        4,
+        [
+          0,
+          0,
+          1,
+          1
+        ]
+      ]
+    }
+  ]
+}

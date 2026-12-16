@@ -39,16 +39,40 @@ function atLeastPredicate(threshold, maxCalls = Infinity) {
   };
 }
 
+// secret n -> guess(x): -1 if the secret is lower than x, 1 if higher, 0 if equal; optional call limit.
+function guessApi(secret, maxCalls = Infinity) {
+  let calls = 0;
+  return (x) => {
+    if (++calls > maxCalls) throw new RangeError(`Too many guess() calls: more than ${maxCalls}`);
+    return x > secret ? -1 : x < secret ? 1 : 0;
+  };
+}
+
+// Chain whose last node links to `tail` (a decoded list, possibly null): two lists that merge.
+function listWithTail(values, tail) {
+  const head = arrayToList(values);
+  if (head === null) return tail;
+  let last = head;
+  while (last.next !== null) last = last.next;
+  last.next = tail;
+  return head;
+}
+
 function decodeArgs(rawArgs, ioArgs = [], limits = {}) {
   const args = rawArgs.map((value, i) => decodeOne(value, ioArgs[i], limits));
-  // Second pass: node references into an already decoded tree, e.g. { "treeNode": 0 }.
+  // Second pass: references into already decoded arguments.
   ioArgs.forEach((type, i) => {
-    if (type && typeof type === 'object' && 'treeNode' in type) {
+    if (type && typeof type === 'object' && 'treeNode' in type) { // { "treeNode": 0 }: node of tree #0 with this val
       args[i] = rawArgs[i] === null ? null : findTreeNode(args[type.treeNode], rawArgs[i]);
+    } else if (type && typeof type === 'object' && 'withTail' in type) { // { "withTail": 2 }: list ending in list #2
+      args[i] = listWithTail(rawArgs[i], args[type.withTail] ?? null);
     }
   });
   return args;
 }
+
+/** Arguments the function actually receives: 'hidden' ones only feed other arguments or the result check. */
+const visibleArgs = (args, ioArgs = []) => args.filter((_, i) => ioArgs[i] !== 'hidden');
 
 function decodeOne(value, type = 'json', limits = {}) {
   if (typeof type === 'object') return value; // resolved in second pass
@@ -56,6 +80,8 @@ function decodeOne(value, type = 'json', limits = {}) {
     case 'json': return value;
     case 'countedArray': return limits.reads ? countedArray(value, limits.reads) : value;
     case 'atLeastPredicate': return atLeastPredicate(value, limits.calls);
+    case 'guessApi': return guessApi(value, limits.calls);
+    case 'hidden': return arrayToList(value ?? []); // a list that is not passed (the shared tail of two lists)
     case 'list': return arrayToList(value);
     case 'cycleList': return arrayToList(value[0], value[1]);
     case 'tree': return arrayToTree(value);
@@ -64,10 +90,50 @@ function decodeOne(value, type = 'json', limits = {}) {
   }
 }
 
-function encodeResult(result, type = 'json', args, ioArgs = []) {
+// Nodes of a list as [node, val, next], to tell after the call what the function did to them.
+function nodesOf(head) {
+  const out = [];
+  for (let n = head, seen = new Set(); n && !seen.has(n); n = n.next) { seen.add(n); out.push([n, n.val, n.next]); }
+  return out;
+}
+
+// Before the call: for `sameNodes` the nodes of list #k; for `sharedNode` every list argument (they must stay intact).
+function snapshotNodes(type, args, ioArgs = []) {
+  if (!type || typeof type !== 'object') return null;
+  if ('sameNodes' in type) return nodesOf(args[type.sameNodes]);
+  if ('sharedNode' in type) {
+    return args.flatMap((a, i) => (ioArgs[i] === 'list' || ioArgs[i] === 'hidden' || (ioArgs[i] && typeof ioArgs[i] === 'object' && 'withTail' in ioArgs[i]) ? nodesOf(a) : []));
+  }
+  return null;
+}
+
+function encodeResult(result, type = 'json', args, ioArgs = [], snapshot = null) {
   if (type && typeof type === 'object' && 'mutatedArg' in type) {
     const k = type.mutatedArg;
     return encodeResult(args[k], ioArgs[k] ?? 'json');
+  }
+  if (type && typeof type === 'object' && 'countWithPrefixOf' in type) { // "return k, first k elements in place"
+    const prefix = args[type.countWithPrefixOf];
+    return [result, Number.isInteger(result) && result >= 0 ? prefix.slice(0, result) : null];
+  }
+  if (type && typeof type === 'object' && 'sharedNode' in type) { // must be the head of the shared tail (arg #k) or null
+    if (snapshot.some(([n, v, next]) => n.val !== v || n.next !== next)) return 'the input lists were changed';
+    if (result === null || result === undefined) return null;
+    const tail = args[type.sharedNode];
+    return result === tail ? tail.val : 'not the first shared node';
+  }
+  if (type && typeof type === 'object' && 'sameNodes' in type) { // list result; nodes must be rearranged, not rewritten
+    if (snapshot.some(([n, v]) => n.val !== v)) return 'values were changed';
+    // identity: the result is made of exactly the original node objects (no new ListNode with a copied value)
+    const original = new Set(snapshot.map(([n]) => n));
+    const seen = new Set();
+    for (let n = result; n; n = n.next) {
+      if (!original.has(n)) return 'new nodes were created';
+      if (seen.has(n)) return 'the result has a cycle';
+      seen.add(n);
+    }
+    if (seen.size !== original.size) return 'nodes were lost';
+    return listToArray(result);
   }
   switch (type) {
     case 'json': return result === undefined ? null : result;
@@ -98,6 +164,24 @@ function floatEqual(a, b, eps = 1e-5) {
   return canon(a) === canon(b);
 }
 
+// 'pattern': `expected` is an array of results (a class case); an element {"oneOf": [...]} accepts any of its values,
+// any other element must be equal. {"oneOf": [...], "distinct": n} on some elements also requires at least n different
+// values over all oneOf positions together (catches a "random" method that always returns the same element).
+function matchesPattern(got, expected) {
+  if (!Array.isArray(got) || !Array.isArray(expected) || got.length !== expected.length) return false;
+  const seen = new Set();
+  let distinct = 0;
+  for (let i = 0; i < expected.length; i++) {
+    const e = expected[i];
+    if (e && typeof e === 'object' && Array.isArray(e.oneOf)) {
+      if (!e.oneOf.some((v) => canon(v) === canon(got[i]))) return false;
+      seen.add(canon(got[i]));
+      distinct = Math.max(distinct, e.distinct ?? 0);
+    } else if (canon(got[i]) !== canon(e)) return false;
+  }
+  return seen.size >= distinct;
+}
+
 export function compareValues(got, expected, mode = 'exact') {
   switch (mode) {
     case 'exact': return canon(got) === canon(expected);
@@ -107,6 +191,7 @@ export function compareValues(got, expected, mode = 'exact') {
     case 'unordered-deep': // order does not matter at any nesting level
       return canon(deepSort(got)) === canon(deepSort(expected));
     case 'float': return floatEqual(got, expected);
+    case 'pattern': return matchesPattern(got, expected);
     default: throw new Error(`Unknown compare mode: ${mode}`);
   }
 }
@@ -129,10 +214,11 @@ function runFunctionCase(mod, tests, testCase) {
   if (typeof fn !== 'function') throw new Error(`Function ${tests.function} is not exported`);
   const io = tests.io ?? {};
   const args = decodeArgs(structuredClone(resolve(testCase.args)), io.args, testCase.limits);
+  const snapshot = snapshotNodes(io.result, args, io.args);
   const t0 = now();
-  const result = fn(...args);
+  const result = fn(...visibleArgs(args, io.args));
   const ms = now() - t0;
-  return { got: encodeResult(result, io.result, args, io.args), ms };
+  return { got: encodeResult(result, io.result, args, io.args, snapshot), ms };
 }
 
 function runClassCase(mod, tests, testCase) {

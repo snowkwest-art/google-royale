@@ -1,9 +1,5 @@
 // Ladder: recursion (W4). Edit here, then run: node tools/build-ladder.mjs recursion
 
-import { arrayToTree } from '../../content/lib/serialize.js';
-
-const treeIn = (fn, args) => fn(arrayToTree(args[0]), ...args.slice(1));
-
 export default [
   // ---------- L0: разогрев ----------
   {
@@ -271,7 +267,7 @@ Return the boolean value of the root. In examples the tree is written in level o
       { name: 'leaf', args: [[1]], expected: true },
       { name: 'deeper', args: [[2, 3, 3, 1, 1, 0, 1]], expected: true },
     ],
-    call: treeIn,
+    io: { args: ['tree'] },
     check: (arr) => {
       // independent: evaluate bottom-up over the level-order array
       const nodes = arr.map((v) => (v === null ? null : { v, kids: [] }));
@@ -321,7 +317,7 @@ A binary search tree stores distinct prices: for every node, all values in its l
       { name: 'nothing-in-range', args: [[8, 4, 12], 20, 30], expected: 0 },
       { name: 'skewed', args: [[1, null, 2, null, 3, null, 4], 2, 3], expected: 5 },
     ],
-    call: treeIn,
+    io: { args: ['tree'] },
     check: (arr, lo, hi) => arr.filter((v) => v !== null && v >= lo && v <= hi).reduce((s, v) => s + v, 0),
   },
 

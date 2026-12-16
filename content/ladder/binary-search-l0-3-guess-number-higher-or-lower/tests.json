@@ -1,0 +1,69 @@
+{
+  "function": "guessPrice",
+  "compare": "exact",
+  "io": {
+    "args": [
+      "json",
+      "guessApi"
+    ]
+  },
+  "cases": [
+    {
+      "name": "example-hundred",
+      "example": true,
+      "limits": {
+        "calls": 7
+      },
+      "args": [
+        100,
+        37
+      ],
+      "expected": 37
+    },
+    {
+      "name": "example-max-n",
+      "example": true,
+      "limits": {
+        "calls": 31
+      },
+      "args": [
+        2147483647,
+        2147483647
+      ],
+      "expected": 2147483647
+    },
+    {
+      "name": "one-option",
+      "limits": {
+        "calls": 1
+      },
+      "args": [
+        1,
+        1
+      ],
+      "expected": 1
+    },
+    {
+      "name": "smallest",
+      "limits": {
+        "calls": 3
+      },
+      "args": [
+        5,
+        1
+      ],
+      "expected": 1
+    },
+    {
+      "name": "top-of-five",
+      "limits": {
+        "calls": 3
+      },
+      "args": [
+        5,
+        5
+      ],
+      "expected": 5
+    }
+  ]
+}

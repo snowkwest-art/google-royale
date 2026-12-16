@@ -255,10 +255,7 @@ The examples show \`k\` and the first \`k\` elements after the call.`,
       '`new Set(readings)`: решает другую задачу — не на месте и с O(n) памяти.',
       'Вернуть сам массив вместо `k`.',
     ],
-    call: (fn, [arr]) => {
-      const k = fn(arr);
-      return [k, arr.slice(0, k)];
-    },
+    io: { result: { countWithPrefixOf: 0 } },
     showOutput: showK,
     cases: [
       { name: 'example-repeats', example: true, args: [[1, 4, 4, 7, 7, 7]], expected: [3, [1, 4, 7]] },
@@ -456,10 +453,7 @@ The examples show \`k\` and the first \`k\` elements after the call.`,
       'Счётчик повторов без сброса при смене значения.',
       'Решение через `splice` в цикле — O(n²) и сдвиги индексов.',
     ],
-    call: (fn, [arr]) => {
-      const k = fn(arr);
-      return [k, arr.slice(0, k)];
-    },
+    io: { result: { countWithPrefixOf: 0 } },
     showOutput: showK,
     cases: [
       { name: 'example-four-copies', example: true, args: [[4, 4, 4, 4, 9]], expected: [3, [4, 4, 9]] },

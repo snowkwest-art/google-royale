@@ -1,0 +1,78 @@
+{
+  "function": "dropFromEnd",
+  "compare": "exact",
+  "io": {
+    "args": [
+      "list",
+      "json"
+    ],
+    "result": "list"
+  },
+  "cases": [
+    {
+      "name": "example-head",
+      "example": true,
+      "args": [
+        [
+          6,
+          7,
+          8,
+          9
+        ],
+        4
+      ],
+      "expected": [
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "name": "example-tail",
+      "example": true,
+      "args": [
+        [
+          6,
+          7,
+          8,
+          9
+        ],
+        1
+      ],
+      "expected": [
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "name": "only-node",
+      "args": [
+        [
+          3
+        ],
+        1
+      ],
+      "expected": []
+    },
+    {
+      "name": "middle",
+      "args": [
+        [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        3
+      ],
+      "expected": [
+        1,
+        2,
+        4,
+        5
+      ]
+    }
+  ]
+}

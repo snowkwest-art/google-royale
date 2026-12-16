@@ -1,0 +1,64 @@
+{
+  "function": "rotatedMin",
+  "compare": "exact",
+  "cases": [
+    {
+      "name": "example-rotated",
+      "example": true,
+      "args": [
+        [
+          12,
+          15,
+          2,
+          5,
+          9
+        ]
+      ],
+      "expected": 2
+    },
+    {
+      "name": "example-not-rotated",
+      "example": true,
+      "args": [
+        [
+          7,
+          11,
+          20
+        ]
+      ],
+      "expected": 7
+    },
+    {
+      "name": "two",
+      "args": [
+        [
+          2,
+          1
+        ]
+      ],
+      "expected": 1
+    },
+    {
+      "name": "single",
+      "args": [
+        [
+          -4
+        ]
+      ],
+      "expected": -4
+    },
+    {
+      "name": "min-last",
+      "args": [
+        [
+          3,
+          4,
+          5,
+          6,
+          1
+        ]
+      ],
+      "expected": 1
+    }
+  ]
+}

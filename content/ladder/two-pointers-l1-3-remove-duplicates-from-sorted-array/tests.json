@@ -1,0 +1,101 @@
+{
+  "function": "uniqueReadings",
+  "compare": "exact",
+  "io": {
+    "result": {
+      "countWithPrefixOf": 0
+    }
+  },
+  "cases": [
+    {
+      "name": "example-repeats",
+      "example": true,
+      "args": [
+        [
+          1,
+          4,
+          4,
+          7,
+          7,
+          7
+        ]
+      ],
+      "expected": [
+        3,
+        [
+          1,
+          4,
+          7
+        ]
+      ]
+    },
+    {
+      "name": "example-all-same",
+      "example": true,
+      "args": [
+        [
+          2,
+          2
+        ]
+      ],
+      "expected": [
+        1,
+        [
+          2
+        ]
+      ]
+    },
+    {
+      "name": "no-repeats",
+      "args": [
+        [
+          -1,
+          0,
+          3
+        ]
+      ],
+      "expected": [
+        3,
+        [
+          -1,
+          0,
+          3
+        ]
+      ]
+    },
+    {
+      "name": "single",
+      "args": [
+        [
+          5
+        ]
+      ],
+      "expected": [
+        1,
+        [
+          5
+        ]
+      ]
+    },
+    {
+      "name": "negatives",
+      "args": [
+        [
+          -3,
+          -3,
+          -2,
+          -2,
+          0
+        ]
+      ],
+      "expected": [
+        3,
+        [
+          -3,
+          -2,
+          0
+        ]
+      ]
+    }
+  ]
+}

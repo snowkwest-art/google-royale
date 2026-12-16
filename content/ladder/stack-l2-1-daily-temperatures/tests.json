@@ -1,0 +1,83 @@
+{
+  "function": "daysUntilWarmer",
+  "compare": "exact",
+  "cases": [
+    {
+      "name": "example-mixed",
+      "example": true,
+      "args": [
+        [
+          10,
+          8,
+          12,
+          9,
+          15
+        ]
+      ],
+      "expected": [
+        2,
+        1,
+        2,
+        1,
+        0
+      ]
+    },
+    {
+      "name": "example-flat",
+      "example": true,
+      "args": [
+        [
+          5,
+          5,
+          5
+        ]
+      ],
+      "expected": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "single",
+      "args": [
+        [
+          40
+        ]
+      ],
+      "expected": [
+        0
+      ]
+    },
+    {
+      "name": "cooling",
+      "args": [
+        [
+          9,
+          7,
+          3
+        ]
+      ],
+      "expected": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "warming",
+      "args": [
+        [
+          -3,
+          -2,
+          -1
+        ]
+      ],
+      "expected": [
+        1,
+        1,
+        0
+      ]
+    }
+  ]
+}

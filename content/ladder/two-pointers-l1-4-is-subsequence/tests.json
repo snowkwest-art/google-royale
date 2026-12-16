@@ -1,0 +1,56 @@
+{
+  "function": "isHidden",
+  "compare": "exact",
+  "cases": [
+    {
+      "name": "example-hidden",
+      "example": true,
+      "args": [
+        "cat",
+        "xcxaxt"
+      ],
+      "expected": true
+    },
+    {
+      "name": "example-wrong-order",
+      "example": true,
+      "args": [
+        "tac",
+        "cat"
+      ],
+      "expected": false
+    },
+    {
+      "name": "empty-code",
+      "args": [
+        "",
+        "abc"
+      ],
+      "expected": true
+    },
+    {
+      "name": "empty-message",
+      "args": [
+        "a",
+        ""
+      ],
+      "expected": false
+    },
+    {
+      "name": "repeated-letters",
+      "args": [
+        "aa",
+        "aba"
+      ],
+      "expected": true
+    },
+    {
+      "name": "not-enough-repeats",
+      "args": [
+        "aaa",
+        "aba"
+      ],
+      "expected": false
+    }
+  ]
+}

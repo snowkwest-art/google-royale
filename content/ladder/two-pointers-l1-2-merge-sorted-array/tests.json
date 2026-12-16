@@ -1,0 +1,112 @@
+{
+  "function": "mergeIntoBuffer",
+  "compare": "exact",
+  "io": {
+    "result": {
+      "mutatedArg": 0
+    }
+  },
+  "cases": [
+    {
+      "name": "example-interleave",
+      "example": true,
+      "args": [
+        [
+          4,
+          9,
+          0,
+          0
+        ],
+        2,
+        [
+          1,
+          6
+        ],
+        2
+      ],
+      "expected": [
+        1,
+        4,
+        6,
+        9
+      ]
+    },
+    {
+      "name": "example-equal-values",
+      "example": true,
+      "args": [
+        [
+          5,
+          0
+        ],
+        1,
+        [
+          5
+        ],
+        1
+      ],
+      "expected": [
+        5,
+        5
+      ]
+    },
+    {
+      "name": "empty-a-part",
+      "args": [
+        [
+          0,
+          0
+        ],
+        0,
+        [
+          2,
+          3
+        ],
+        2
+      ],
+      "expected": [
+        2,
+        3
+      ]
+    },
+    {
+      "name": "empty-b",
+      "args": [
+        [
+          1,
+          2
+        ],
+        2,
+        [],
+        0
+      ],
+      "expected": [
+        1,
+        2
+      ]
+    },
+    {
+      "name": "b-all-smaller",
+      "args": [
+        [
+          7,
+          8,
+          0,
+          0
+        ],
+        2,
+        [
+          -1,
+          0
+        ],
+        2
+      ],
+      "expected": [
+        -1,
+        0,
+        7,
+        8
+      ]
+    }
+  ]
+}

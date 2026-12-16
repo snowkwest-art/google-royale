@@ -1,0 +1,66 @@
+{
+  "function": "insertPosition",
+  "compare": "exact",
+  "cases": [
+    {
+      "name": "example-insert-middle",
+      "example": true,
+      "args": [
+        [
+          10,
+          20,
+          30
+        ],
+        25
+      ],
+      "expected": 2
+    },
+    {
+      "name": "example-found",
+      "example": true,
+      "args": [
+        [
+          10,
+          20,
+          30
+        ],
+        10
+      ],
+      "expected": 0
+    },
+    {
+      "name": "insert-end",
+      "args": [
+        [
+          10,
+          20,
+          30
+        ],
+        35
+      ],
+      "expected": 3
+    },
+    {
+      "name": "insert-start",
+      "args": [
+        [
+          10,
+          20,
+          30
+        ],
+        5
+      ],
+      "expected": 0
+    },
+    {
+      "name": "single-found",
+      "args": [
+        [
+          -7
+        ],
+        -7
+      ],
+      "expected": 0
+    }
+  ]
+}

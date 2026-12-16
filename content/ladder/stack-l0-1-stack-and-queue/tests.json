@@ -1,0 +1,76 @@
+{
+  "function": "runStack",
+  "compare": "exact",
+  "cases": [
+    {
+      "name": "example-basic",
+      "example": true,
+      "args": [
+        [
+          "push 3",
+          "push 5",
+          "pop",
+          "peek"
+        ]
+      ],
+      "expected": [
+        5,
+        3
+      ]
+    },
+    {
+      "name": "example-empty-pop",
+      "example": true,
+      "args": [
+        [
+          "pop"
+        ]
+      ],
+      "expected": [
+        null
+      ]
+    },
+    {
+      "name": "no-commands",
+      "args": [
+        []
+      ],
+      "expected": []
+    },
+    {
+      "name": "peek-twice",
+      "args": [
+        [
+          "push 1",
+          "peek",
+          "peek",
+          "pop",
+          "pop"
+        ]
+      ],
+      "expected": [
+        1,
+        1,
+        1,
+        null
+      ]
+    },
+    {
+      "name": "negatives",
+      "args": [
+        [
+          "push -2",
+          "push 7",
+          "pop",
+          "pop",
+          "peek"
+        ]
+      ],
+      "expected": [
+        7,
+        -2,
+        null
+      ]
+    }
+  ]
+}

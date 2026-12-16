@@ -1,0 +1,64 @@
+{
+  "function": "fastPower",
+  "compare": "float",
+  "cases": [
+    {
+      "name": "example-integer",
+      "example": true,
+      "args": [
+        3,
+        5
+      ],
+      "expected": 243
+    },
+    {
+      "name": "example-negative-exponent",
+      "example": true,
+      "args": [
+        0.5,
+        -3
+      ],
+      "expected": 8
+    },
+    {
+      "name": "fraction",
+      "args": [
+        1.5,
+        2
+      ],
+      "expected": 2.25
+    },
+    {
+      "name": "min-exponent",
+      "args": [
+        1,
+        -2147483648
+      ],
+      "expected": 1
+    },
+    {
+      "name": "zero-exponent",
+      "args": [
+        2,
+        0
+      ],
+      "expected": 1
+    },
+    {
+      "name": "negative-base",
+      "args": [
+        -2,
+        3
+      ],
+      "expected": -8
+    },
+    {
+      "name": "tiny",
+      "args": [
+        2,
+        -10
+      ],
+      "expected": 0.0009765625
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "function": "minStartFuel",
+  "compare": "exact",
+  "cases": [
+    {
+      "name": "example-dip",
+      "example": true,
+      "args": [
+        [
+          -2,
+          5,
+          -6
+        ]
+      ],
+      "expected": 4
+    },
+    {
+      "name": "example-never-dips",
+      "example": true,
+      "args": [
+        [
+          4,
+          -1
+        ]
+      ],
+      "expected": 1
+    },
+    {
+      "name": "single-loss",
+      "args": [
+        [
+          -1
+        ]
+      ],
+      "expected": 2
+    },
+    {
+      "name": "deep-start",
+      "args": [
+        [
+          -5,
+          -5,
+          20
+        ]
+      ],
+      "expected": 11
+    },
+    {
+      "name": "zeros",
+      "args": [
+        [
+          0,
+          0
+        ]
+      ],
+      "expected": 1
+    }
+  ]
+}

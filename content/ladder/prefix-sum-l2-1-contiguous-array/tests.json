@@ -1,0 +1,70 @@
+{
+  "function": "longestBalanced",
+  "compare": "exact",
+  "cases": [
+    {
+      "name": "example-six",
+      "example": true,
+      "args": [
+        [
+          1,
+          1,
+          0,
+          1,
+          0,
+          0,
+          1
+        ]
+      ],
+      "expected": 6
+    },
+    {
+      "name": "example-none",
+      "example": true,
+      "args": [
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "expected": 0
+    },
+    {
+      "name": "whole-array",
+      "args": [
+        [
+          0,
+          1,
+          1,
+          0
+        ]
+      ],
+      "expected": 4
+    },
+    {
+      "name": "pair",
+      "args": [
+        [
+          1,
+          0
+        ]
+      ],
+      "expected": 2
+    },
+    {
+      "name": "late-balance",
+      "args": [
+        [
+          0,
+          0,
+          1,
+          0,
+          1,
+          1
+        ]
+      ],
+      "expected": 6
+    }
+  ]
+}

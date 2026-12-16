@@ -1,0 +1,98 @@
+{
+  "class": "StackFromQueue",
+  "compare": "exact",
+  "cases": [
+    {
+      "name": "example-basic",
+      "example": true,
+      "ops": [
+        "StackFromQueue",
+        "push",
+        "push",
+        "top",
+        "pop",
+        "empty"
+      ],
+      "args": [
+        [],
+        [
+          4
+        ],
+        [
+          9
+        ],
+        [],
+        [],
+        []
+      ],
+      "expected": [
+        null,
+        null,
+        null,
+        9,
+        9,
+        false
+      ]
+    },
+    {
+      "name": "example-drain",
+      "example": true,
+      "ops": [
+        "StackFromQueue",
+        "push",
+        "pop",
+        "empty"
+      ],
+      "args": [
+        [],
+        [
+          7
+        ],
+        [],
+        []
+      ],
+      "expected": [
+        null,
+        null,
+        7,
+        true
+      ]
+    },
+    {
+      "name": "three-elements",
+      "ops": [
+        "StackFromQueue",
+        "push",
+        "push",
+        "push",
+        "pop",
+        "pop",
+        "top"
+      ],
+      "args": [
+        [],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ],
+        [],
+        [],
+        []
+      ],
+      "expected": [
+        null,
+        null,
+        null,
+        null,
+        3,
+        2,
+        1
+      ]
+    }
+  ]
+}

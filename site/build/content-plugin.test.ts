@@ -84,7 +84,7 @@ describe('compileAll on the real content', () => {
       readdirSync(path.join(CONTENT, folder)).filter((d) => existsSync(path.join(CONTENT, folder, d, 'tests.json'))),
     );
     expect(index.problems.filter((p) => p.hasTests)).toHaveLength(withTests.length);
-    expect(withTests.length).toBeGreaterThanOrEqual(33);
+    expect(withTests.length).toBeGreaterThanOrEqual(132);
     expect(index.problems.find((p) => p.id === 'w01-01')?.hasTests).toBe(true);
     expect(index.problems.find((p) => p.id === 'w06-01')?.hasTests).toBe(false); // no card at all (W6 cards come later, TASK-004)
   });

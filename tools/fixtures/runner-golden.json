@@ -5054,6 +5054,93 @@
    ]
   }
  },
+ "big-o-l1-4-find-all-numbers-disappeared-in-an-array": {
+  "solution": {
+   "passed": 5,
+   "total": 5,
+   "cases": [
+    {
+     "name": "example-two-missing",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "example-one-seat-everywhere",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "single",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "none-missing",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "one-missing",
+     "perf": false,
+     "ok": true
+    }
+   ]
+  },
+  "stub": {
+   "passed": 0,
+   "total": 5,
+   "cases": [
+    {
+     "name": "example-two-missing",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": [
+      3,
+      4
+     ],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "example-one-seat-everywhere",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": [
+      1,
+      2
+     ],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "single",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": [],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "none-missing",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": [],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "one-missing",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": [
+      3
+     ],
+     "error": "Wrong answer"
+    }
+   ]
+  }
+ },
  "big-o-l2-1-rotate-array": {
   "solution": {
    "passed": 9,
@@ -5363,6 +5450,896 @@
      "name": "perf-rising-2e5",
      "perf": true,
      "ok": false,
+     "error": "Wrong answer"
+    }
+   ]
+  }
+ },
+ "big-o-l2-3-find-all-duplicates-in-an-array": {
+  "solution": {
+   "passed": 5,
+   "total": 5,
+   "cases": [
+    {
+     "name": "example-two-rooms",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "example-no-repeats",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "pair",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "single",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "all-paired",
+     "perf": false,
+     "ok": true
+    }
+   ]
+  },
+  "stub": {
+   "passed": 0,
+   "total": 5,
+   "cases": [
+    {
+     "name": "example-two-rooms",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": [
+      3,
+      1
+     ],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "example-no-repeats",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": [],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "pair",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": [
+      2
+     ],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "single",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": [],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "all-paired",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": [
+      1,
+      2
+     ],
+     "error": "Wrong answer"
+    }
+   ]
+  }
+ },
+ "binary-search-l0-1-lower-bound": {
+  "solution": {
+   "passed": 6,
+   "total": 6,
+   "cases": [
+    {
+     "name": "example-repeats",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "example-between",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "past-the-end",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "empty",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "before-all",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "all-equal",
+     "perf": false,
+     "ok": true
+    }
+   ]
+  },
+  "stub": {
+   "passed": 0,
+   "total": 6,
+   "cases": [
+    {
+     "name": "example-repeats",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 1,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "example-between",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 3,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "past-the-end",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 4,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "empty",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 0,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "before-all",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 0,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "all-equal",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 0,
+     "error": "Wrong answer"
+    }
+   ]
+  }
+ },
+ "binary-search-l0-2-search-insert-position": {
+  "solution": {
+   "passed": 5,
+   "total": 5,
+   "cases": [
+    {
+     "name": "example-insert-middle",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "example-found",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "insert-end",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "insert-start",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "single-found",
+     "perf": false,
+     "ok": true
+    }
+   ]
+  },
+  "stub": {
+   "passed": 0,
+   "total": 5,
+   "cases": [
+    {
+     "name": "example-insert-middle",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 2,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "example-found",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 0,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "insert-end",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 3,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "insert-start",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 0,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "single-found",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 0,
+     "error": "Wrong answer"
+    }
+   ]
+  }
+ },
+ "binary-search-l0-3-guess-number-higher-or-lower": {
+  "solution": {
+   "passed": 5,
+   "total": 5,
+   "cases": [
+    {
+     "name": "example-hundred",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "example-max-n",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "one-option",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "smallest",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "top-of-five",
+     "perf": false,
+     "ok": true
+    }
+   ]
+  },
+  "stub": {
+   "passed": 0,
+   "total": 5,
+   "cases": [
+    {
+     "name": "example-hundred",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 37,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "example-max-n",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 2147483647,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "one-option",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 1,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "smallest",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 1,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "top-of-five",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 5,
+     "error": "Wrong answer"
+    }
+   ]
+  }
+ },
+ "binary-search-l1-1-sqrtx": {
+  "solution": {
+   "passed": 6,
+   "total": 6,
+   "cases": [
+    {
+     "name": "example-round-down",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "example-exact",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "zero",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "one",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "large-square",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "max",
+     "perf": false,
+     "ok": true
+    }
+   ]
+  },
+  "stub": {
+   "passed": 0,
+   "total": 6,
+   "cases": [
+    {
+     "name": "example-round-down",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 3,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "example-exact",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 4,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "zero",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 0,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "one",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 1,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "large-square",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 46340,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "max",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 46340,
+     "error": "Wrong answer"
+    }
+   ]
+  }
+ },
+ "binary-search-l1-2-find-smallest-letter-greater-than-target": {
+  "solution": {
+   "passed": 4,
+   "total": 4,
+   "cases": [
+    {
+     "name": "example-skip-repeats",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "example-wrap",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "before-all",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "equal-to-last",
+     "perf": false,
+     "ok": true
+    }
+   ]
+  },
+  "stub": {
+   "passed": 0,
+   "total": 4,
+   "cases": [
+    {
+     "name": "example-skip-repeats",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": "k",
+     "error": "Wrong answer"
+    },
+    {
+     "name": "example-wrap",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": "b",
+     "error": "Wrong answer"
+    },
+    {
+     "name": "before-all",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": "e",
+     "error": "Wrong answer"
+    },
+    {
+     "name": "equal-to-last",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": "c",
+     "error": "Wrong answer"
+    }
+   ]
+  }
+ },
+ "binary-search-l1-3-valid-perfect-square": {
+  "solution": {
+   "passed": 5,
+   "total": 5,
+   "cases": [
+    {
+     "name": "example-square",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "example-not-square",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "one",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "max",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "large-square",
+     "perf": false,
+     "ok": true
+    }
+   ]
+  },
+  "stub": {
+   "passed": 0,
+   "total": 5,
+   "cases": [
+    {
+     "name": "example-square",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": true,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "example-not-square",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": false,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "one",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": true,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "max",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": false,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "large-square",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": true,
+     "error": "Wrong answer"
+    }
+   ]
+  }
+ },
+ "binary-search-l1-4-arranging-coins": {
+  "solution": {
+   "passed": 5,
+   "total": 5,
+   "cases": [
+    {
+     "name": "example-ten",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "example-incomplete",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "one",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "two",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "max",
+     "perf": false,
+     "ok": true
+    }
+   ]
+  },
+  "stub": {
+   "passed": 0,
+   "total": 5,
+   "cases": [
+    {
+     "name": "example-ten",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 4,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "example-incomplete",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 3,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "one",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 1,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "two",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 1,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "max",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 65535,
+     "error": "Wrong answer"
+    }
+   ]
+  }
+ },
+ "binary-search-l2-1-find-minimum-in-rotated-sorted-array": {
+  "solution": {
+   "passed": 5,
+   "total": 5,
+   "cases": [
+    {
+     "name": "example-rotated",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "example-not-rotated",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "two",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "single",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "min-last",
+     "perf": false,
+     "ok": true
+    }
+   ]
+  },
+  "stub": {
+   "passed": 0,
+   "total": 5,
+   "cases": [
+    {
+     "name": "example-rotated",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 2,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "example-not-rotated",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 7,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "two",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 1,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "single",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": -4,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "min-last",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 1,
+     "error": "Wrong answer"
+    }
+   ]
+  }
+ },
+ "binary-search-l2-2-koko-eating-bananas": {
+  "solution": {
+   "passed": 5,
+   "total": 5,
+   "cases": [
+    {
+     "name": "example-three-chapters",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "example-one-chapter",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "tight",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "plenty-of-time",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "huge-chapter",
+     "perf": false,
+     "ok": true
+    }
+   ]
+  },
+  "stub": {
+   "passed": 0,
+   "total": 5,
+   "cases": [
+    {
+     "name": "example-three-chapters",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 5,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "example-one-chapter",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 3,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "tight",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 5,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "plenty-of-time",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 1,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "huge-chapter",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 500000000,
+     "error": "Wrong answer"
+    }
+   ]
+  }
+ },
+ "binary-search-l2-3-search-a-2d-matrix": {
+  "solution": {
+   "passed": 5,
+   "total": 5,
+   "cases": [
+    {
+     "name": "example-found",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "example-missing",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "single-cell",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "last-cell",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "below-all",
+     "perf": false,
+     "ok": true
+    }
+   ]
+  },
+  "stub": {
+   "passed": 0,
+   "total": 5,
+   "cases": [
+    {
+     "name": "example-found",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": true,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "example-missing",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": false,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "single-cell",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": true,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "last-cell",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": true,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "below-all",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": false,
      "error": "Wrong answer"
     }
    ]
@@ -6136,6 +7113,98 @@
    ]
   }
  },
+ "hash-map-l1-4-word-pattern": {
+  "solution": {
+   "passed": 6,
+   "total": 6,
+   "cases": [
+    {
+     "name": "example-match",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "example-one-word-for-two-letters",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "example-count-differs",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "two-letters-one-word",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "distinct",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "inherited-key",
+     "perf": false,
+     "ok": true
+    }
+   ]
+  },
+  "stub": {
+   "passed": 0,
+   "total": 6,
+   "cases": [
+    {
+     "name": "example-match",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": true,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "example-one-word-for-two-letters",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": false,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "example-count-differs",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": false,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "two-letters-one-word",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": false,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "distinct",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": true,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "inherited-key",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": true,
+     "error": "Wrong answer"
+    }
+   ]
+  }
+ },
  "hash-map-l2-1-group-anagrams": {
   "solution": {
    "passed": 9,
@@ -6455,6 +7524,8136 @@
      "name": "perf-duplicates-1e5",
      "perf": true,
      "ok": false,
+     "error": "Wrong answer"
+    }
+   ]
+  }
+ },
+ "hash-map-l2-3-insert-delete-getrandom-o1": {
+  "solution": {
+   "passed": 5,
+   "total": 5,
+   "cases": [
+    {
+     "name": "example-draw-single",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "example-remove-missing",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "remove-last-element",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "draw-is-random",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "swap-on-remove",
+     "perf": false,
+     "ok": true
+    }
+   ]
+  },
+  "stub": {
+   "passed": 0,
+   "total": 5,
+   "cases": [
+    {
+     "name": "example-draw-single",
+     "perf": false,
+     "ok": false,
+     "error": "TypeError"
+    },
+    {
+     "name": "example-remove-missing",
+     "perf": false,
+     "ok": false,
+     "error": "TypeError"
+    },
+    {
+     "name": "remove-last-element",
+     "perf": false,
+     "ok": false,
+     "error": "TypeError"
+    },
+    {
+     "name": "draw-is-random",
+     "perf": false,
+     "ok": false,
+     "error": "TypeError"
+    },
+    {
+     "name": "swap-on-remove",
+     "perf": false,
+     "ok": false,
+     "error": "TypeError"
+    }
+   ]
+  }
+ },
+ "intervals-l0-1-intervals-overlap": {
+  "solution": {
+   "passed": 6,
+   "total": 6,
+   "cases": [
+    {
+     "name": "example-overlap",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "example-touch",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "example-apart",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "nested",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "b-left-of-a",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "same",
+     "perf": false,
+     "ok": true
+    }
+   ]
+  },
+  "stub": {
+   "passed": 2,
+   "total": 6,
+   "cases": [
+    {
+     "name": "example-overlap",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": [
+      90,
+      120
+     ],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "example-touch",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": [
+      4,
+      4
+     ],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "example-apart",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "nested",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": [
+      20,
+      30
+     ],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "b-left-of-a",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "same",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": [
+      5,
+      5
+     ],
+     "error": "Wrong answer"
+    }
+   ]
+  }
+ },
+ "intervals-l0-2-summary-ranges": {
+  "solution": {
+   "passed": 6,
+   "total": 6,
+   "cases": [
+    {
+     "name": "example-mixed",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "example-singles-first",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "empty",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "single",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "one-run",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "negatives",
+     "perf": false,
+     "ok": true
+    }
+   ]
+  },
+  "stub": {
+   "passed": 0,
+   "total": 6,
+   "cases": [
+    {
+     "name": "example-mixed",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": [
+      "0->2",
+      "4->5",
+      "7"
+     ],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "example-singles-first",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": [
+      "0",
+      "2->4",
+      "6",
+      "8->9"
+     ],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "empty",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": [],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "single",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": [
+      "-1"
+     ],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "one-run",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": [
+      "3->6"
+     ],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "negatives",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": [
+      "-3->-2",
+      "0->1"
+     ],
+     "error": "Wrong answer"
+    }
+   ]
+  }
+ },
+ "intervals-l0-3-teemo-attacking": {
+  "solution": {
+   "passed": 6,
+   "total": 6,
+   "cases": [
+    {
+     "name": "example-apart",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "example-overlap",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "single",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "zero-duration",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "same-second",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "chain",
+     "perf": false,
+     "ok": true
+    }
+   ]
+  },
+  "stub": {
+   "passed": 0,
+   "total": 6,
+   "cases": [
+    {
+     "name": "example-apart",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 4,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "example-overlap",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 3,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "single",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 3,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "zero-duration",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 0,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "same-second",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 4,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "chain",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 8,
+     "error": "Wrong answer"
+    }
+   ]
+  }
+ },
+ "intervals-l1-1-determine-if-two-events-have-conflict": {
+  "solution": {
+   "passed": 7,
+   "total": 7,
+   "cases": [
+    {
+     "name": "example-touch",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "example-overlap",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "example-apart",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "second-earlier",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "nested",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "one-minute-gap",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "whole-day",
+     "perf": false,
+     "ok": true
+    }
+   ]
+  },
+  "stub": {
+   "passed": 0,
+   "total": 7,
+   "cases": [
+    {
+     "name": "example-touch",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": true,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "example-overlap",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": true,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "example-apart",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": false,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "second-earlier",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": false,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "nested",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": true,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "one-minute-gap",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": false,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "whole-day",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": true,
+     "error": "Wrong answer"
+    }
+   ]
+  }
+ },
+ "intervals-l1-2-points-that-intersect-with-cars": {
+  "solution": {
+   "passed": 7,
+   "total": 7,
+   "cases": [
+    {
+     "name": "example-overlap",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "example-apart",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "single-spot",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "nested",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "adjacent",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "duplicates",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "unsorted-chain",
+     "perf": false,
+     "ok": true
+    }
+   ]
+  },
+  "stub": {
+   "passed": 0,
+   "total": 7,
+   "cases": [
+    {
+     "name": "example-overlap",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 7,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "example-apart",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 7,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "single-spot",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 1,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "nested",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 10,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "adjacent",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 4,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "duplicates",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 5,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "unsorted-chain",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 22,
+     "error": "Wrong answer"
+    }
+   ]
+  }
+ },
+ "intervals-l1-3-check-if-all-the-integers-in-a-range-are-covered": {
+  "solution": {
+   "passed": 7,
+   "total": 7,
+   "cases": [
+    {
+     "name": "example-covered",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "example-gap",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "unsorted",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "hole-in-middle",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "single-hour",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "starts-before-left",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "short-inside-long",
+     "perf": false,
+     "ok": true
+    }
+   ]
+  },
+  "stub": {
+   "passed": 0,
+   "total": 7,
+   "cases": [
+    {
+     "name": "example-covered",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": true,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "example-gap",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": false,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "unsorted",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": true,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "hole-in-middle",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": false,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "single-hour",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": true,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "starts-before-left",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": true,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "short-inside-long",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": true,
+     "error": "Wrong answer"
+    }
+   ]
+  }
+ },
+ "intervals-l2-1-non-overlapping-intervals": {
+  "solution": {
+   "passed": 7,
+   "total": 7,
+   "cases": [
+    {
+     "name": "example-one",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "example-same",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "example-touch",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "long-vs-short",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "single",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "negatives",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "nested-chain",
+     "perf": false,
+     "ok": true
+    }
+   ]
+  },
+  "stub": {
+   "passed": 0,
+   "total": 7,
+   "cases": [
+    {
+     "name": "example-one",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 1,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "example-same",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 2,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "example-touch",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 0,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "long-vs-short",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 1,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "single",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 0,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "negatives",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 1,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "nested-chain",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 3,
+     "error": "Wrong answer"
+    }
+   ]
+  }
+ },
+ "intervals-l2-2-minimum-number-of-arrows-to-burst-balloons": {
+  "solution": {
+   "passed": 7,
+   "total": 7,
+   "cases": [
+    {
+     "name": "example-two",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "example-apart",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "example-chain",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "single",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "nested",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "extremes",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "all-share-point",
+     "perf": false,
+     "ok": true
+    }
+   ]
+  },
+  "stub": {
+   "passed": 0,
+   "total": 7,
+   "cases": [
+    {
+     "name": "example-two",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 2,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "example-apart",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 4,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "example-chain",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 2,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "single",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 1,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "nested",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 2,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "extremes",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 1,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "all-share-point",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 1,
+     "error": "Wrong answer"
+    }
+   ]
+  }
+ },
+ "intervals-l2-3-interval-list-intersections": {
+  "solution": {
+   "passed": 7,
+   "total": 7,
+   "cases": [
+    {
+     "name": "example-many",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "example-empty-second",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "both-empty",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "no-overlap",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "one-long",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "identical",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "touch-points",
+     "perf": false,
+     "ok": true
+    }
+   ]
+  },
+  "stub": {
+   "passed": 0,
+   "total": 7,
+   "cases": [
+    {
+     "name": "example-many",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": [
+      [
+       1,
+       2
+      ],
+      [
+       5,
+       5
+      ],
+      [
+       8,
+       10
+      ],
+      [
+       15,
+       23
+      ],
+      [
+       24,
+       24
+      ],
+      [
+       25,
+       25
+      ]
+     ],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "example-empty-second",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": [],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "both-empty",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": [],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "no-overlap",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": [],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "one-long",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": [
+      [
+       1,
+       2
+      ],
+      [
+       5,
+       6
+      ],
+      [
+       90,
+       100
+      ]
+     ],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "identical",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": [
+      [
+       3,
+       7
+      ]
+     ],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "touch-points",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": [
+      [
+       3,
+       3
+      ],
+      [
+       6,
+       6
+      ]
+     ],
+     "error": "Wrong answer"
+    }
+   ]
+  }
+ },
+ "linked-list-l0-1-list-basics": {
+  "solution": {
+   "passed": 4,
+   "total": 4,
+   "cases": [
+    {
+     "name": "example-three",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "example-empty",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "single-negative",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "zero-sum",
+     "perf": false,
+     "ok": true
+    }
+   ]
+  },
+  "stub": {
+   "passed": 0,
+   "total": 4,
+   "cases": [
+    {
+     "name": "example-three",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": [
+      3,
+      8
+     ],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "example-empty",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": [
+      0,
+      0
+     ],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "single-negative",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": [
+      1,
+      -5
+     ],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "zero-sum",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": [
+      4,
+      0
+     ],
+     "error": "Wrong answer"
+    }
+   ]
+  }
+ },
+ "linked-list-l0-2-convert-binary-number-in-a-linked-list-to-integer": {
+  "solution": {
+   "passed": 5,
+   "total": 5,
+   "cases": [
+    {
+     "name": "example-six",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "example-leading-zeros",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "one-bit",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "zero",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "thirty-ones",
+     "perf": false,
+     "ok": true
+    }
+   ]
+  },
+  "stub": {
+   "passed": 0,
+   "total": 5,
+   "cases": [
+    {
+     "name": "example-six",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 6,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "example-leading-zeros",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 3,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "one-bit",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 1,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "zero",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 0,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "thirty-ones",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 1073741823,
+     "error": "Wrong answer"
+    }
+   ]
+  }
+ },
+ "linked-list-l0-3-remove-duplicates-from-sorted-list": {
+  "solution": {
+   "passed": 5,
+   "total": 5,
+   "cases": [
+    {
+     "name": "example-run",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "example-two-runs",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "empty",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "all-same",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "negatives",
+     "perf": false,
+     "ok": true
+    }
+   ]
+  },
+  "stub": {
+   "passed": 1,
+   "total": 5,
+   "cases": [
+    {
+     "name": "example-run",
+     "perf": false,
+     "ok": false,
+     "got": [],
+     "expected": [
+      2,
+      5
+     ],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "example-two-runs",
+     "perf": false,
+     "ok": false,
+     "got": [],
+     "expected": [
+      1,
+      4,
+      6
+     ],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "empty",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "all-same",
+     "perf": false,
+     "ok": false,
+     "got": [],
+     "expected": [
+      3
+     ],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "negatives",
+     "perf": false,
+     "ok": false,
+     "got": [],
+     "expected": [
+      -2,
+      0,
+      9
+     ],
+     "error": "Wrong answer"
+    }
+   ]
+  }
+ },
+ "linked-list-l1-1-remove-linked-list-elements": {
+  "solution": {
+   "passed": 5,
+   "total": 5,
+   "cases": [
+    {
+     "name": "example-middle-and-head",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "example-all-removed",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "nothing-removed",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "empty",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "tail-run",
+     "perf": false,
+     "ok": true
+    }
+   ]
+  },
+  "stub": {
+   "passed": 2,
+   "total": 5,
+   "cases": [
+    {
+     "name": "example-middle-and-head",
+     "perf": false,
+     "ok": false,
+     "got": [],
+     "expected": [
+      3,
+      8
+     ],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "example-all-removed",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "nothing-removed",
+     "perf": false,
+     "ok": false,
+     "got": [],
+     "expected": [
+      1,
+      2,
+      3
+     ],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "empty",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "tail-run",
+     "perf": false,
+     "ok": false,
+     "got": [],
+     "expected": [
+      4
+     ],
+     "error": "Wrong answer"
+    }
+   ]
+  }
+ },
+ "linked-list-l1-2-palindrome-linked-list": {
+  "solution": {
+   "passed": 6,
+   "total": 6,
+   "cases": [
+    {
+     "name": "example-odd",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "example-no",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "single",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "even-yes",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "even-no",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "long",
+     "perf": false,
+     "ok": true
+    }
+   ]
+  },
+  "stub": {
+   "passed": 0,
+   "total": 6,
+   "cases": [
+    {
+     "name": "example-odd",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": true,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "example-no",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": false,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "single",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": true,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "even-yes",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": true,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "even-no",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": false,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "long",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": true,
+     "error": "Wrong answer"
+    }
+   ]
+  }
+ },
+ "linked-list-l1-3-intersection-of-two-linked-lists": {
+  "solution": {
+   "passed": 6,
+   "total": 6,
+   "cases": [
+    {
+     "name": "example-merge",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "example-equal-values-not-shared",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "no-merge",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "same-list",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "both-empty",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "long-tail",
+     "perf": false,
+     "ok": true
+    }
+   ]
+  },
+  "stub": {
+   "passed": 2,
+   "total": 6,
+   "cases": [
+    {
+     "name": "example-merge",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 2,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "example-equal-values-not-shared",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 9,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "no-merge",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "same-list",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 4,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "both-empty",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "long-tail",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 7,
+     "error": "Wrong answer"
+    }
+   ]
+  }
+ },
+ "linked-list-l2-1-remove-nth-node-from-end-of-list": {
+  "solution": {
+   "passed": 4,
+   "total": 4,
+   "cases": [
+    {
+     "name": "example-head",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "example-tail",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "only-node",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "middle",
+     "perf": false,
+     "ok": true
+    }
+   ]
+  },
+  "stub": {
+   "passed": 1,
+   "total": 4,
+   "cases": [
+    {
+     "name": "example-head",
+     "perf": false,
+     "ok": false,
+     "got": [],
+     "expected": [
+      7,
+      8,
+      9
+     ],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "example-tail",
+     "perf": false,
+     "ok": false,
+     "got": [],
+     "expected": [
+      6,
+      7,
+      8
+     ],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "only-node",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "middle",
+     "perf": false,
+     "ok": false,
+     "got": [],
+     "expected": [
+      1,
+      2,
+      4,
+      5
+     ],
+     "error": "Wrong answer"
+    }
+   ]
+  }
+ },
+ "linked-list-l2-2-add-two-numbers": {
+  "solution": {
+   "passed": 4,
+   "total": 4,
+   "cases": [
+    {
+     "name": "example-carry-once",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "example-final-carry",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "different-lengths",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "long-numbers",
+     "perf": false,
+     "ok": true
+    }
+   ]
+  },
+  "stub": {
+   "passed": 0,
+   "total": 4,
+   "cases": [
+    {
+     "name": "example-carry-once",
+     "perf": false,
+     "ok": false,
+     "got": [],
+     "expected": [
+      2,
+      4
+     ],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "example-final-carry",
+     "perf": false,
+     "ok": false,
+     "got": [],
+     "expected": [
+      0,
+      0,
+      1
+     ],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "different-lengths",
+     "perf": false,
+     "ok": false,
+     "got": [],
+     "expected": [
+      3,
+      4
+     ],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "long-numbers",
+     "perf": false,
+     "ok": false,
+     "got": [],
+     "expected": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1
+     ],
+     "error": "Wrong answer"
+    }
+   ]
+  }
+ },
+ "linked-list-l2-3-swap-nodes-in-pairs": {
+  "solution": {
+   "passed": 4,
+   "total": 4,
+   "cases": [
+    {
+     "name": "example-odd",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "example-pair",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "empty",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "single",
+     "perf": false,
+     "ok": true
+    }
+   ]
+  },
+  "stub": {
+   "passed": 1,
+   "total": 4,
+   "cases": [
+    {
+     "name": "example-odd",
+     "perf": false,
+     "ok": false,
+     "got": "nodes were lost",
+     "expected": [
+      6,
+      5,
+      8,
+      7,
+      9
+     ],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "example-pair",
+     "perf": false,
+     "ok": false,
+     "got": "nodes were lost",
+     "expected": [
+      2,
+      4
+     ],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "empty",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "single",
+     "perf": false,
+     "ok": false,
+     "got": "nodes were lost",
+     "expected": [
+      1
+     ],
+     "error": "Wrong answer"
+    }
+   ]
+  }
+ },
+ "linked-list-l2-4-odd-even-linked-list": {
+  "solution": {
+   "passed": 5,
+   "total": 5,
+   "cases": [
+    {
+     "name": "example-even-length",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "example-odd-length",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "pair",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "empty",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "five",
+     "perf": false,
+     "ok": true
+    }
+   ]
+  },
+  "stub": {
+   "passed": 1,
+   "total": 5,
+   "cases": [
+    {
+     "name": "example-even-length",
+     "perf": false,
+     "ok": false,
+     "got": [],
+     "expected": [
+      10,
+      30,
+      20,
+      40
+     ],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "example-odd-length",
+     "perf": false,
+     "ok": false,
+     "got": [],
+     "expected": [
+      9,
+      9,
+      1
+     ],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "pair",
+     "perf": false,
+     "ok": false,
+     "got": [],
+     "expected": [
+      7,
+      8
+     ],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "empty",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "five",
+     "perf": false,
+     "ok": false,
+     "got": [],
+     "expected": [
+      5,
+      3,
+      1,
+      4,
+      2
+     ],
+     "error": "Wrong answer"
+    }
+   ]
+  }
+ },
+ "matrix-l0-1-grid-basics": {
+  "solution": {
+   "passed": 5,
+   "total": 5,
+   "cases": [
+    {
+     "name": "example-two-by-three",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "example-repeat-cell",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "no-deliveries",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "tall",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "shared-row-trap",
+     "perf": false,
+     "ok": true
+    }
+   ]
+  },
+  "stub": {
+   "passed": 0,
+   "total": 5,
+   "cases": [
+    {
+     "name": "example-two-by-three",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": [
+      [
+       6,
+       4
+      ],
+      [
+       5,
+       0,
+       5
+      ]
+     ],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "example-repeat-cell",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": [
+      [
+       5
+      ],
+      [
+       5
+      ]
+     ],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "no-deliveries",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": [
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       0
+      ]
+     ],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "tall",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": [
+      [
+       0,
+       0,
+       7
+      ],
+      [
+       7
+      ]
+     ],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "shared-row-trap",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": [
+      [
+       1,
+       0,
+       0
+      ],
+      [
+       0,
+       1
+      ]
+     ],
+     "error": "Wrong answer"
+    }
+   ]
+  }
+ },
+ "matrix-l0-2-matrix-diagonal-sum": {
+  "solution": {
+   "passed": 5,
+   "total": 5,
+   "cases": [
+    {
+     "name": "example-three",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "example-four-ones",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "single",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "two",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "five",
+     "perf": false,
+     "ok": true
+    }
+   ]
+  },
+  "stub": {
+   "passed": 0,
+   "total": 5,
+   "cases": [
+    {
+     "name": "example-three",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 25,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "example-four-ones",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 8,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "single",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 5,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "two",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 14,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "five",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 117,
+     "error": "Wrong answer"
+    }
+   ]
+  }
+ },
+ "matrix-l0-3-flipping-an-image": {
+  "solution": {
+   "passed": 5,
+   "total": 5,
+   "cases": [
+    {
+     "name": "example-three",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "example-four",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "single-white",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "single-black",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "two",
+     "perf": false,
+     "ok": true
+    }
+   ]
+  },
+  "stub": {
+   "passed": 0,
+   "total": 5,
+   "cases": [
+    {
+     "name": "example-three",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": [
+      [
+       1,
+       0,
+       0
+      ],
+      [
+       0,
+       1,
+       0
+      ],
+      [
+       1,
+       1,
+       1
+      ]
+     ],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "example-four",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": [
+      [
+       1,
+       1,
+       0,
+       0
+      ],
+      [
+       0,
+       1,
+       1,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ],
+      [
+       1,
+       0,
+       1,
+       0
+      ]
+     ],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "single-white",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": [
+      [
+       1
+      ]
+     ],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "single-black",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": [
+      [
+       0
+      ]
+     ],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "two",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": [
+      [
+       1,
+       0
+      ],
+      [
+       0,
+       0
+      ]
+     ],
+     "error": "Wrong answer"
+    }
+   ]
+  }
+ },
+ "matrix-l1-1-transpose-matrix": {
+  "solution": {
+   "passed": 6,
+   "total": 6,
+   "cases": [
+    {
+     "name": "example-wide",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "example-square",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "single",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "one-row",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "one-column",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "negatives",
+     "perf": false,
+     "ok": true
+    }
+   ]
+  },
+  "stub": {
+   "passed": 0,
+   "total": 6,
+   "cases": [
+    {
+     "name": "example-wide",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": [
+      [
+       1,
+       4
+      ],
+      [
+       2,
+       5
+      ],
+      [
+       3,
+       6
+      ]
+     ],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "example-square",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": [
+      [
+       1,
+       4,
+       7
+      ],
+      [
+       2,
+       5,
+       8
+      ],
+      [
+       3,
+       6,
+       9
+      ]
+     ],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "single",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": [
+      [
+       7
+      ]
+     ],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "one-row",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": [
+      [
+       1
+      ],
+      [
+       2
+      ],
+      [
+       3
+      ],
+      [
+       4
+      ]
+     ],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "one-column",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": [
+      [
+       1,
+       2,
+       3
+      ]
+     ],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "negatives",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": [
+      [
+       -1,
+       5
+      ],
+      [
+       0,
+       -9
+      ]
+     ],
+     "error": "Wrong answer"
+    }
+   ]
+  }
+ },
+ "matrix-l1-2-toeplitz-matrix": {
+  "solution": {
+   "passed": 7,
+   "total": 7,
+   "cases": [
+    {
+     "name": "example-stripes",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "example-broken",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "single",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "one-row",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "one-column",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "breaks-in-last-cell",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "tall-ok",
+     "perf": false,
+     "ok": true
+    }
+   ]
+  },
+  "stub": {
+   "passed": 0,
+   "total": 7,
+   "cases": [
+    {
+     "name": "example-stripes",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": true,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "example-broken",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": false,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "single",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": true,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "one-row",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": true,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "one-column",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": true,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "breaks-in-last-cell",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": false,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "tall-ok",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": true,
+     "error": "Wrong answer"
+    }
+   ]
+  }
+ },
+ "matrix-l1-3-reshape-the-matrix": {
+  "solution": {
+   "passed": 7,
+   "total": 7,
+   "cases": [
+    {
+     "name": "example-one-row",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "example-impossible",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "one-column",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "three-by-two",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "single",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "row-to-square",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "negatives",
+     "perf": false,
+     "ok": true
+    }
+   ]
+  },
+  "stub": {
+   "passed": 0,
+   "total": 7,
+   "cases": [
+    {
+     "name": "example-one-row",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": [
+      [
+       1,
+       2,
+       3,
+       4
+      ]
+     ],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "example-impossible",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": [
+      [
+       1,
+       2
+      ],
+      [
+       3,
+       4
+      ]
+     ],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "one-column",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": [
+      [
+       1
+      ],
+      [
+       2
+      ],
+      [
+       3
+      ],
+      [
+       4
+      ]
+     ],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "three-by-two",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": [
+      [
+       1,
+       2
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       5,
+       6
+      ]
+     ],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "single",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": [
+      [
+       5
+      ]
+     ],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "row-to-square",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": [
+      [
+       1,
+       2
+      ],
+      [
+       3,
+       4
+      ]
+     ],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "negatives",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": [
+      [
+       -1
+      ],
+      [
+       -2
+      ],
+      [
+       -3
+      ],
+      [
+       -4
+      ],
+      [
+       -5
+      ],
+      [
+       -6
+      ]
+     ],
+     "error": "Wrong answer"
+    }
+   ]
+  }
+ },
+ "matrix-l2-1-rotate-image": {
+  "solution": {
+   "passed": 5,
+   "total": 5,
+   "cases": [
+    {
+     "name": "example-three",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "example-four",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "single",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "two",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "negatives",
+     "perf": false,
+     "ok": true
+    }
+   ]
+  },
+  "stub": {
+   "passed": 1,
+   "total": 5,
+   "cases": [
+    {
+     "name": "example-three",
+     "perf": false,
+     "ok": false,
+     "got": [
+      [
+       1,
+       2,
+       3
+      ],
+      [
+       4,
+       5,
+       6
+      ],
+      [
+       7,
+       8,
+       9
+      ]
+     ],
+     "expected": [
+      [
+       7,
+       4,
+       1
+      ],
+      [
+       8,
+       5,
+       2
+      ],
+      [
+       9,
+       6,
+       3
+      ]
+     ],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "example-four",
+     "perf": false,
+     "ok": false,
+     "got": [
+      [
+       5,
+       1,
+       9,
+       11
+      ],
+      [
+       2,
+       4,
+       8,
+       10
+      ],
+      [
+       13,
+       3,
+       6,
+       7
+      ],
+      [
+       15,
+       14,
+       12,
+       16
+      ]
+     ],
+     "expected": [
+      [
+       15,
+       13,
+       2,
+       5
+      ],
+      [
+       14,
+       3,
+       4,
+       1
+      ],
+      [
+       12,
+       6,
+       8,
+       9
+      ],
+      [
+       16,
+       7,
+       10,
+       11
+      ]
+     ],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "single",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "two",
+     "perf": false,
+     "ok": false,
+     "got": [
+      [
+       1,
+       2
+      ],
+      [
+       3,
+       4
+      ]
+     ],
+     "expected": [
+      [
+       3,
+       1
+      ],
+      [
+       4,
+       2
+      ]
+     ],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "negatives",
+     "perf": false,
+     "ok": false,
+     "got": [
+      [
+       -1,
+       -2
+      ],
+      [
+       -3,
+       -4
+      ]
+     ],
+     "expected": [
+      [
+       -3,
+       -1
+      ],
+      [
+       -4,
+       -2
+      ]
+     ],
+     "error": "Wrong answer"
+    }
+   ]
+  }
+ },
+ "matrix-l2-2-set-matrix-zeroes": {
+  "solution": {
+   "passed": 8,
+   "total": 8,
+   "cases": [
+    {
+     "name": "example-center",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "example-corners",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "no-zeros",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "single-zero",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "all-zeros",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "one-row",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "one-column",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "last-cell",
+     "perf": false,
+     "ok": true
+    }
+   ]
+  },
+  "stub": {
+   "passed": 3,
+   "total": 8,
+   "cases": [
+    {
+     "name": "example-center",
+     "perf": false,
+     "ok": false,
+     "got": [
+      [
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       0,
+       1
+      ],
+      [
+       1,
+       1,
+       1
+      ]
+     ],
+     "expected": [
+      [
+       1,
+       0,
+       1
+      ],
+      [
+       0,
+       0,
+       0
+      ],
+      [
+       1,
+       0,
+       1
+      ]
+     ],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "example-corners",
+     "perf": false,
+     "ok": false,
+     "got": [
+      [
+       0,
+       1,
+       2,
+       0
+      ],
+      [
+       3,
+       4,
+       5,
+       2
+      ],
+      [
+       1,
+       3,
+       1,
+       5
+      ]
+     ],
+     "expected": [
+      [
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       4,
+       5,
+       0
+      ],
+      [
+       0,
+       3,
+       1,
+       0
+      ]
+     ],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "no-zeros",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "single-zero",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "all-zeros",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "one-row",
+     "perf": false,
+     "ok": false,
+     "got": [
+      [
+       1,
+       0
+      ]
+     ],
+     "expected": [
+      [
+       0,
+       0
+      ]
+     ],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "one-column",
+     "perf": false,
+     "ok": false,
+     "got": [
+      [
+       1
+      ],
+      [
+       0
+      ],
+      [
+       2
+      ]
+     ],
+     "expected": [
+      [
+       0
+      ],
+      [
+       0
+      ],
+      [
+       0
+      ]
+     ],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "last-cell",
+     "perf": false,
+     "ok": false,
+     "got": [
+      [
+       1,
+       2,
+       3
+      ],
+      [
+       4,
+       5,
+       6
+      ],
+      [
+       7,
+       8,
+       0
+      ]
+     ],
+     "expected": [
+      [
+       1,
+       2,
+       0
+      ],
+      [
+       4,
+       5,
+       0
+      ],
+      [
+       0,
+       0,
+       0
+      ]
+     ],
+     "error": "Wrong answer"
+    }
+   ]
+  }
+ },
+ "matrix-l2-3-spiral-matrix-ii": {
+  "solution": {
+   "passed": 5,
+   "total": 5,
+   "cases": [
+    {
+     "name": "example-three",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "example-one",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "two",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "four",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "five",
+     "perf": false,
+     "ok": true
+    }
+   ]
+  },
+  "stub": {
+   "passed": 0,
+   "total": 5,
+   "cases": [
+    {
+     "name": "example-three",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": [
+      [
+       1,
+       2,
+       3
+      ],
+      [
+       8,
+       9,
+       4
+      ],
+      [
+       7,
+       6,
+       5
+      ]
+     ],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "example-one",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": [
+      [
+       1
+      ]
+     ],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "two",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": [
+      [
+       1,
+       2
+      ],
+      [
+       4,
+       3
+      ]
+     ],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "four",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": [
+      [
+       1,
+       2,
+       3,
+       4
+      ],
+      [
+       12,
+       13,
+       14,
+       5
+      ],
+      [
+       11,
+       16,
+       15,
+       6
+      ],
+      [
+       10,
+       9,
+       8,
+       7
+      ]
+     ],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "five",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": [
+      [
+       1,
+       2,
+       3,
+       4,
+       5
+      ],
+      [
+       16,
+       17,
+       18,
+       19,
+       6
+      ],
+      [
+       15,
+       24,
+       25,
+       20,
+       7
+      ],
+      [
+       14,
+       23,
+       22,
+       21,
+       8
+      ],
+      [
+       13,
+       12,
+       11,
+       10,
+       9
+      ]
+     ],
+     "error": "Wrong answer"
+    }
+   ]
+  }
+ },
+ "prefix-sum-l0-1-prefix-array": {
+  "solution": {
+   "passed": 5,
+   "total": 5,
+   "cases": [
+    {
+     "name": "example-three",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "example-empty",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "cancel-out",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "single",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "ones",
+     "perf": false,
+     "ok": true
+    }
+   ]
+  },
+  "stub": {
+   "passed": 0,
+   "total": 5,
+   "cases": [
+    {
+     "name": "example-three",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": [
+      0,
+      3,
+      4,
+      8
+     ],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "example-empty",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": [
+      0
+     ],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "cancel-out",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": [
+      0,
+      -2,
+      0
+     ],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "single",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": [
+      0,
+      5
+     ],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "ones",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "error": "Wrong answer"
+    }
+   ]
+  }
+ },
+ "prefix-sum-l0-2-running-sum-of-1d-array": {
+  "solution": {
+   "passed": 4,
+   "total": 4,
+   "cases": [
+    {
+     "name": "example-mixed",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "example-single",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "back-to-zero",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "zeros",
+     "perf": false,
+     "ok": true
+    }
+   ]
+  },
+  "stub": {
+   "passed": 0,
+   "total": 4,
+   "cases": [
+    {
+     "name": "example-mixed",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": [
+      50,
+      30,
+      35
+     ],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "example-single",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": [
+      7
+     ],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "back-to-zero",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": [
+      -1,
+      -2,
+      0
+     ],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "zeros",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": [
+      0,
+      0
+     ],
+     "error": "Wrong answer"
+    }
+   ]
+  }
+ },
+ "prefix-sum-l0-3-find-the-highest-altitude": {
+  "solution": {
+   "passed": 5,
+   "total": 5,
+   "cases": [
+    {
+     "name": "example-up-and-down",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "example-only-down",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "single-up",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "flat",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "late-peak",
+     "perf": false,
+     "ok": true
+    }
+   ]
+  },
+  "stub": {
+   "passed": 0,
+   "total": 5,
+   "cases": [
+    {
+     "name": "example-up-and-down",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 6,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "example-only-down",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 0,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "single-up",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 5,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "flat",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 0,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "late-peak",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 1,
+     "error": "Wrong answer"
+    }
+   ]
+  }
+ },
+ "prefix-sum-l1-1-find-pivot-index": {
+  "solution": {
+   "passed": 6,
+   "total": 6,
+   "cases": [
+    {
+     "name": "example-found",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "example-none",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "zeros-leftmost",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "negative-weights",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "single",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "last-position",
+     "perf": false,
+     "ok": true
+    }
+   ]
+  },
+  "stub": {
+   "passed": 0,
+   "total": 6,
+   "cases": [
+    {
+     "name": "example-found",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 1,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "example-none",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": -1,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "zeros-leftmost",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 0,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "negative-weights",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 1,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "single",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 0,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "last-position",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 2,
+     "error": "Wrong answer"
+    }
+   ]
+  }
+ },
+ "prefix-sum-l1-2-minimum-value-to-get-positive-step-by-step-sum": {
+  "solution": {
+   "passed": 5,
+   "total": 5,
+   "cases": [
+    {
+     "name": "example-dip",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "example-never-dips",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "single-loss",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "deep-start",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "zeros",
+     "perf": false,
+     "ok": true
+    }
+   ]
+  },
+  "stub": {
+   "passed": 0,
+   "total": 5,
+   "cases": [
+    {
+     "name": "example-dip",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 4,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "example-never-dips",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 1,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "single-loss",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 2,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "deep-start",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 11,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "zeros",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 1,
+     "error": "Wrong answer"
+    }
+   ]
+  }
+ },
+ "prefix-sum-l1-3-sum-of-all-odd-length-subarrays": {
+  "solution": {
+   "passed": 4,
+   "total": 4,
+   "cases": [
+    {
+     "name": "example-three",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "example-single",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "four",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "two",
+     "perf": false,
+     "ok": true
+    }
+   ]
+  },
+  "stub": {
+   "passed": 0,
+   "total": 4,
+   "cases": [
+    {
+     "name": "example-three",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 12,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "example-single",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 5,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "four",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 25,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "two",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 14,
+     "error": "Wrong answer"
+    }
+   ]
+  }
+ },
+ "prefix-sum-l1-4-left-and-right-sum-differences": {
+  "solution": {
+   "passed": 4,
+   "total": 4,
+   "cases": [
+    {
+     "name": "example-three",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "example-single",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "equal-pair",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "balanced-middle",
+     "perf": false,
+     "ok": true
+    }
+   ]
+  },
+  "stub": {
+   "passed": 0,
+   "total": 4,
+   "cases": [
+    {
+     "name": "example-three",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": [
+      6,
+      1,
+      7
+     ],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "example-single",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": [
+      0
+     ],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "equal-pair",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": [
+      3,
+      3
+     ],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "balanced-middle",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": [
+      10,
+      0,
+      10
+     ],
+     "error": "Wrong answer"
+    }
+   ]
+  }
+ },
+ "prefix-sum-l2-1-contiguous-array": {
+  "solution": {
+   "passed": 5,
+   "total": 5,
+   "cases": [
+    {
+     "name": "example-six",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "example-none",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "whole-array",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "pair",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "late-balance",
+     "perf": false,
+     "ok": true
+    }
+   ]
+  },
+  "stub": {
+   "passed": 0,
+   "total": 5,
+   "cases": [
+    {
+     "name": "example-six",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 6,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "example-none",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 0,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "whole-array",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 4,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "pair",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 2,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "late-balance",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 6,
+     "error": "Wrong answer"
+    }
+   ]
+  }
+ },
+ "prefix-sum-l2-2-subarray-sums-divisible-by-k": {
+  "solution": {
+   "passed": 5,
+   "total": 5,
+   "cases": [
+    {
+     "name": "example-three",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "example-negatives",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "single-divisible",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "none",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "negative-remainder-trap",
+     "perf": false,
+     "ok": true
+    }
+   ]
+  },
+  "stub": {
+   "passed": 0,
+   "total": 5,
+   "cases": [
+    {
+     "name": "example-three",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 3,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "example-negatives",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 2,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "single-divisible",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 1,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "none",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 0,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "negative-remainder-trap",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 1,
+     "error": "Wrong answer"
+    }
+   ]
+  }
+ },
+ "prefix-sum-l2-3-continuous-subarray-sum": {
+  "solution": {
+   "passed": 6,
+   "total": 6,
+   "cases": [
+    {
+     "name": "example-pair",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "example-none",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "zeros-are-multiples",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "single-box-not-enough",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "k-one",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "whole-array",
+     "perf": false,
+     "ok": true
+    }
+   ]
+  },
+  "stub": {
+   "passed": 0,
+   "total": 6,
+   "cases": [
+    {
+     "name": "example-pair",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": true,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "example-none",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": false,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "zeros-are-multiples",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": true,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "single-box-not-enough",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": false,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "k-one",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": true,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "whole-array",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": true,
+     "error": "Wrong answer"
+    }
+   ]
+  }
+ },
+ "recursion-l0-1-recursive-sum": {
+  "solution": {
+   "passed": 6,
+   "total": 6,
+   "cases": [
+    {
+     "name": "example-three",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "example-empty",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "negatives",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "single",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "one-to-hundred",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "max-length",
+     "perf": false,
+     "ok": true
+    }
+   ]
+  },
+  "stub": {
+   "passed": 0,
+   "total": 6,
+   "cases": [
+    {
+     "name": "example-three",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 6,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "example-empty",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 0,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "negatives",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 10,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "single",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 7,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "one-to-hundred",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 5050,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "max-length",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": -1000000,
+     "error": "Wrong answer"
+    }
+   ]
+  }
+ },
+ "recursion-l0-2-fibonacci-number": {
+  "solution": {
+   "passed": 5,
+   "total": 5,
+   "cases": [
+    {
+     "name": "example-seven",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "example-zero",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "ten",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "forty",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "fifty",
+     "perf": false,
+     "ok": true
+    }
+   ]
+  },
+  "stub": {
+   "passed": 0,
+   "total": 5,
+   "cases": [
+    {
+     "name": "example-seven",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 13,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "example-zero",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 0,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "ten",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 55,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "forty",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 102334155,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "fifty",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 12586269025,
+     "error": "Wrong answer"
+    }
+   ]
+  }
+ },
+ "recursion-l0-3-power-of-two": {
+  "solution": {
+   "passed": 7,
+   "total": 7,
+   "cases": [
+    {
+     "name": "example-yes",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "example-zero",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "one",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "negative",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "even-not-power",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "large",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "min-int",
+     "perf": false,
+     "ok": true
+    }
+   ]
+  },
+  "stub": {
+   "passed": 0,
+   "total": 7,
+   "cases": [
+    {
+     "name": "example-yes",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": true,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "example-zero",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": false,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "one",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": true,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "negative",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": false,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "even-not-power",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": false,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "large",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": true,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "min-int",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": false,
+     "error": "Wrong answer"
+    }
+   ]
+  }
+ },
+ "recursion-l1-1-n-th-tribonacci-number": {
+  "solution": {
+   "passed": 5,
+   "total": 5,
+   "cases": [
+    {
+     "name": "example-five",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "example-ten",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "zero",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "two",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "max",
+     "perf": false,
+     "ok": true
+    }
+   ]
+  },
+  "stub": {
+   "passed": 0,
+   "total": 5,
+   "cases": [
+    {
+     "name": "example-five",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 7,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "example-ten",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 149,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "zero",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 0,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "two",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 1,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "max",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 2082876103,
+     "error": "Wrong answer"
+    }
+   ]
+  }
+ },
+ "recursion-l1-2-power-of-three": {
+  "solution": {
+   "passed": 6,
+   "total": 6,
+   "cases": [
+    {
+     "name": "example-yes",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "example-no",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "one",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "largest",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "zero",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "negative",
+     "perf": false,
+     "ok": true
+    }
+   ]
+  },
+  "stub": {
+   "passed": 0,
+   "total": 6,
+   "cases": [
+    {
+     "name": "example-yes",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": true,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "example-no",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": false,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "one",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": true,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "largest",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": true,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "zero",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": false,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "negative",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": false,
+     "error": "Wrong answer"
+    }
+   ]
+  }
+ },
+ "recursion-l1-3-evaluate-boolean-binary-tree": {
+  "solution": {
+   "passed": 6,
+   "total": 6,
+   "cases": [
+    {
+     "name": "example-true",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "example-false",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "or-false",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "and-false",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "leaf",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "deeper",
+     "perf": false,
+     "ok": true
+    }
+   ]
+  },
+  "stub": {
+   "passed": 0,
+   "total": 6,
+   "cases": [
+    {
+     "name": "example-true",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": true,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "example-false",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": false,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "or-false",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": false,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "and-false",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": false,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "leaf",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": true,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "deeper",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": true,
+     "error": "Wrong answer"
+    }
+   ]
+  }
+ },
+ "recursion-l1-4-range-sum-of-bst": {
+  "solution": {
+   "passed": 5,
+   "total": 5,
+   "cases": [
+    {
+     "name": "example-middle",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "example-low-range",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "single",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "nothing-in-range",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "skewed",
+     "perf": false,
+     "ok": true
+    }
+   ]
+  },
+  "stub": {
+   "passed": 0,
+   "total": 5,
+   "cases": [
+    {
+     "name": "example-middle",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 24,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "example-low-range",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 2,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "single",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 5,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "nothing-in-range",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 0,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "skewed",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 5,
+     "error": "Wrong answer"
+    }
+   ]
+  }
+ },
+ "recursion-l2-1-powx-n": {
+  "solution": {
+   "passed": 7,
+   "total": 7,
+   "cases": [
+    {
+     "name": "example-integer",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "example-negative-exponent",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "fraction",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "min-exponent",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "zero-exponent",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "negative-base",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "tiny",
+     "perf": false,
+     "ok": true
+    }
+   ]
+  },
+  "stub": {
+   "passed": 0,
+   "total": 7,
+   "cases": [
+    {
+     "name": "example-integer",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 243,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "example-negative-exponent",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 8,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "fraction",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 2.25,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "min-exponent",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 1,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "zero-exponent",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 1,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "negative-base",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": -8,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "tiny",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 0.0009765625,
+     "error": "Wrong answer"
+    }
+   ]
+  }
+ },
+ "recursion-l2-2-k-th-symbol-in-grammar": {
+  "solution": {
+   "passed": 6,
+   "total": 6,
+   "cases": [
+    {
+     "name": "example-row-four",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "example-row-three",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "first-bit",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "row-one",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "deep-middle",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "last-bit",
+     "perf": false,
+     "ok": true
+    }
+   ]
+  },
+  "stub": {
+   "passed": 0,
+   "total": 6,
+   "cases": [
+    {
+     "name": "example-row-four",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 1,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "example-row-three",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 1,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "first-bit",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 0,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "row-one",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 0,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "deep-middle",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 1,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "last-bit",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 1,
+     "error": "Wrong answer"
+    }
+   ]
+  }
+ },
+ "recursion-l2-3-find-the-winner-of-the-circular-game": {
+  "solution": {
+   "passed": 5,
+   "total": 5,
+   "cases": [
+    {
+     "name": "example-seven",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "example-every-player",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "alone",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "k-equals-n",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "large",
+     "perf": false,
+     "ok": true
+    }
+   ]
+  },
+  "stub": {
+   "passed": 0,
+   "total": 5,
+   "cases": [
+    {
+     "name": "example-seven",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 4,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "example-every-player",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 4,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "alone",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 1,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "k-equals-n",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 2,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "large",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 451,
+     "error": "Wrong answer"
+    }
+   ]
+  }
+ },
+ "recursion-l2-4-count-and-say": {
+  "solution": {
+   "passed": 5,
+   "total": 5,
+   "cases": [
+    {
+     "name": "example-five",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "example-six",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "two",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "first",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "ten",
+     "perf": false,
+     "ok": true
+    }
+   ]
+  },
+  "stub": {
+   "passed": 0,
+   "total": 5,
+   "cases": [
+    {
+     "name": "example-five",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": "111221",
+     "error": "Wrong answer"
+    },
+    {
+     "name": "example-six",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": "312211",
+     "error": "Wrong answer"
+    },
+    {
+     "name": "two",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": "11",
+     "error": "Wrong answer"
+    },
+    {
+     "name": "first",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": "1",
+     "error": "Wrong answer"
+    },
+    {
+     "name": "ten",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": "13211311123113112211",
+     "error": "Wrong answer"
+    }
+   ]
+  }
+ },
+ "sliding-window-l0-1-window-sums": {
+  "solution": {
+   "passed": 6,
+   "total": 6,
+   "cases": [
+    {
+     "name": "example-three",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "example-whole",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "k-one",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "single",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "negatives",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "zeros",
+     "perf": false,
+     "ok": true
+    }
+   ]
+  },
+  "stub": {
+   "passed": 0,
+   "total": 6,
+   "cases": [
+    {
+     "name": "example-three",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": [
+      6,
+      11,
+      7,
+      9
+     ],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "example-whole",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": [
+      10
+     ],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "k-one",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": [
+      4,
+      -2,
+      7
+     ],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "single",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": [
+      9
+     ],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "negatives",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": [
+      -3,
+      -5,
+      -7
+     ],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "zeros",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": [
+      0,
+      0
+     ],
+     "error": "Wrong answer"
+    }
+   ]
+  }
+ },
+ "sliding-window-l0-2-substrings-of-size-three-with-distinct-characters": {
+  "solution": {
+   "passed": 6,
+   "total": 6,
+   "cases": [
+    {
+     "name": "example-one",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "example-four",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "too-short",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "same-ends",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "all-distinct",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "all-same",
+     "perf": false,
+     "ok": true
+    }
+   ]
+  },
+  "stub": {
+   "passed": 0,
+   "total": 6,
+   "cases": [
+    {
+     "name": "example-one",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 1,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "example-four",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 4,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "too-short",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 0,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "same-ends",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 0,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "all-distinct",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 4,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "all-same",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 0,
+     "error": "Wrong answer"
+    }
+   ]
+  }
+ },
+ "sliding-window-l0-3-minimum-difference-between-highest-and-lowest-of-k-scores": {
+  "solution": {
+   "passed": 6,
+   "total": 6,
+   "cases": [
+    {
+     "name": "example-single",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "example-pick-two",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "string-sort-trap",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "all",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "equal",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "zeros",
+     "perf": false,
+     "ok": true
+    }
+   ]
+  },
+  "stub": {
+   "passed": 0,
+   "total": 6,
+   "cases": [
+    {
+     "name": "example-single",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 0,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "example-pick-two",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 2,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "string-sort-trap",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 1,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "all",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 7,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "equal",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 0,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "zeros",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 0,
+     "error": "Wrong answer"
+    }
+   ]
+  }
+ },
+ "sliding-window-l1-1-minimum-recolors-to-get-k-consecutive-black-blocks": {
+  "solution": {
+   "passed": 7,
+   "total": 7,
+   "cases": [
+    {
+     "name": "example-three",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "example-already",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "all-white",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "whole-fence",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "single-black",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "best-at-start",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "best-at-end",
+     "perf": false,
+     "ok": true
+    }
+   ]
+  },
+  "stub": {
+   "passed": 0,
+   "total": 7,
+   "cases": [
+    {
+     "name": "example-three",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 3,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "example-already",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 0,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "all-white",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 2,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "whole-fence",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 1,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "single-black",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 0,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "best-at-start",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 0,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "best-at-end",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 0,
+     "error": "Wrong answer"
+    }
+   ]
+  }
+ },
+ "sliding-window-l1-2-find-the-k-beauty-of-a-number": {
+  "solution": {
+   "passed": 7,
+   "total": 7,
+   "cases": [
+    {
+     "name": "example-240",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "example-430043",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "whole-number",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "zero-window",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "k-equals-length",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "repeated-window",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "no-divisors",
+     "perf": false,
+     "ok": true
+    }
+   ]
+  },
+  "stub": {
+   "passed": 0,
+   "total": 7,
+   "cases": [
+    {
+     "name": "example-240",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 2,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "example-430043",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 2,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "whole-number",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 1,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "zero-window",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 1,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "k-equals-length",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 1,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "repeated-window",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 3,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "no-divisors",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 0,
+     "error": "Wrong answer"
+    }
+   ]
+  }
+ },
+ "sliding-window-l1-3-defuse-the-bomb": {
+  "solution": {
+   "passed": 7,
+   "total": 7,
+   "cases": [
+    {
+     "name": "example-forward",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "example-zero",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "example-backward",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "single",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "forward-one",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "backward-one",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "backward-max",
+     "perf": false,
+     "ok": true
+    }
+   ]
+  },
+  "stub": {
+   "passed": 0,
+   "total": 7,
+   "cases": [
+    {
+     "name": "example-forward",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": [
+      12,
+      10,
+      16,
+      13
+     ],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "example-zero",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "example-backward",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": [
+      12,
+      5,
+      6,
+      13
+     ],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "single",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": [
+      0
+     ],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "forward-one",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": [
+      2,
+      3,
+      1
+     ],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "backward-one",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": [
+      3,
+      1,
+      2
+     ],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "backward-max",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": [
+      50,
+      40,
+      30
+     ],
+     "error": "Wrong answer"
+    }
+   ]
+  }
+ },
+ "sliding-window-l1-4-longest-even-odd-subarray-with-threshold": {
+  "solution": {
+   "passed": 7,
+   "total": 7,
+   "cases": [
+    {
+     "name": "example-three",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "example-one",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "example-threshold-cut",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "no-even",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "all-above",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "restart-on-even",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "same-parity-evens",
+     "perf": false,
+     "ok": true
+    }
+   ]
+  },
+  "stub": {
+   "passed": 0,
+   "total": 7,
+   "cases": [
+    {
+     "name": "example-three",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 3,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "example-one",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 1,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "example-threshold-cut",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 3,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "no-even",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 0,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "all-above",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 0,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "restart-on-even",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 4,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "same-parity-evens",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 1,
+     "error": "Wrong answer"
+    }
+   ]
+  }
+ },
+ "sliding-window-l2-1-max-consecutive-ones-iii": {
+  "solution": {
+   "passed": 7,
+   "total": 7,
+   "cases": [
+    {
+     "name": "example-k2",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "example-k3",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "k-zero",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "all-zeros",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "k-covers-all",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "all-ones",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "single-zero",
+     "perf": false,
+     "ok": true
+    }
+   ]
+  },
+  "stub": {
+   "passed": 0,
+   "total": 7,
+   "cases": [
+    {
+     "name": "example-k2",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 6,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "example-k3",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 10,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "k-zero",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 2,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "all-zeros",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 2,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "k-covers-all",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 3,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "all-ones",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 4,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "single-zero",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 0,
+     "error": "Wrong answer"
+    }
+   ]
+  }
+ },
+ "sliding-window-l2-2-minimum-size-subarray-sum": {
+  "solution": {
+   "passed": 7,
+   "total": 7,
+   "cases": [
+    {
+     "name": "example-two",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "example-one",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "example-none",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "whole-array",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "single-hit",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "single-miss",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "best-at-end",
+     "perf": false,
+     "ok": true
+    }
+   ]
+  },
+  "stub": {
+   "passed": 0,
+   "total": 7,
+   "cases": [
+    {
+     "name": "example-two",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 2,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "example-one",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 1,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "example-none",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 0,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "whole-array",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 5,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "single-hit",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 1,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "single-miss",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 0,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "best-at-end",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 1,
+     "error": "Wrong answer"
+    }
+   ]
+  }
+ },
+ "sliding-window-l2-3-fruit-into-baskets": {
+  "solution": {
+   "passed": 7,
+   "total": 7,
+   "cases": [
+    {
+     "name": "example-all",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "example-skip-first",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "example-middle",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "single",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "one-kind",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "long-tail",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "alternating-three",
+     "perf": false,
+     "ok": true
+    }
+   ]
+  },
+  "stub": {
+   "passed": 0,
+   "total": 7,
+   "cases": [
+    {
+     "name": "example-all",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 3,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "example-skip-first",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 3,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "example-middle",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 4,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "single",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 1,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "one-kind",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 3,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "long-tail",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 5,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "alternating-three",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 2,
+     "error": "Wrong answer"
+    }
+   ]
+  }
+ },
+ "stack-l0-1-stack-and-queue": {
+  "solution": {
+   "passed": 5,
+   "total": 5,
+   "cases": [
+    {
+     "name": "example-basic",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "example-empty-pop",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "no-commands",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "peek-twice",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "negatives",
+     "perf": false,
+     "ok": true
+    }
+   ]
+  },
+  "stub": {
+   "passed": 0,
+   "total": 5,
+   "cases": [
+    {
+     "name": "example-basic",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": [
+      5,
+      3
+     ],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "example-empty-pop",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": [
+      null
+     ],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "no-commands",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": [],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "peek-twice",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": [
+      1,
+      1,
+      1,
+      null
+     ],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "negatives",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": [
+      7,
+      -2,
+      null
+     ],
+     "error": "Wrong answer"
+    }
+   ]
+  }
+ },
+ "stack-l0-2-remove-all-adjacent-duplicates-in-string": {
+  "solution": {
+   "passed": 5,
+   "total": 5,
+   "cases": [
+    {
+     "name": "example-chain",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "example-all-pop",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "nothing-pops",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "empty",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "odd-run",
+     "perf": false,
+     "ok": true
+    }
+   ]
+  },
+  "stub": {
+   "passed": 0,
+   "total": 5,
+   "cases": [
+    {
+     "name": "example-chain",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": "z",
+     "error": "Wrong answer"
+    },
+    {
+     "name": "example-all-pop",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": "",
+     "error": "Wrong answer"
+    },
+    {
+     "name": "nothing-pops",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": "abc",
+     "error": "Wrong answer"
+    },
+    {
+     "name": "empty",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": "",
+     "error": "Wrong answer"
+    },
+    {
+     "name": "odd-run",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": "a",
+     "error": "Wrong answer"
+    }
+   ]
+  }
+ },
+ "stack-l0-3-maximum-nesting-depth-of-the-parentheses": {
+  "solution": {
+   "passed": 4,
+   "total": 4,
+   "cases": [
+    {
+     "name": "example-nested",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "example-no-brackets",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "side-by-side",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "deep",
+     "perf": false,
+     "ok": true
+    }
+   ]
+  },
+  "stub": {
+   "passed": 0,
+   "total": 4,
+   "cases": [
+    {
+     "name": "example-nested",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 3,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "example-no-brackets",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 0,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "side-by-side",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 1,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "deep",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 4,
+     "error": "Wrong answer"
+    }
+   ]
+  }
+ },
+ "stack-l1-1-next-greater-element-i": {
+  "solution": {
+   "passed": 4,
+   "total": 4,
+   "cases": [
+    {
+     "name": "example-two",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "example-tallest",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "neighbours",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "descending",
+     "perf": false,
+     "ok": true
+    }
+   ]
+  },
+  "stub": {
+   "passed": 0,
+   "total": 4,
+   "cases": [
+    {
+     "name": "example-two",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": [
+      9,
+      7
+     ],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "example-tallest",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": [
+      -1
+     ],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "neighbours",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": [
+      4,
+      2
+     ],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "descending",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": [
+      -1,
+      -1
+     ],
+     "error": "Wrong answer"
+    }
+   ]
+  }
+ },
+ "stack-l1-2-implement-stack-using-queues": {
+  "solution": {
+   "passed": 3,
+   "total": 3,
+   "cases": [
+    {
+     "name": "example-basic",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "example-drain",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "three-elements",
+     "perf": false,
+     "ok": true
+    }
+   ]
+  },
+  "stub": {
+   "passed": 0,
+   "total": 3,
+   "cases": [
+    {
+     "name": "example-basic",
+     "perf": false,
+     "ok": false,
+     "error": "TypeError"
+    },
+    {
+     "name": "example-drain",
+     "perf": false,
+     "ok": false,
+     "error": "TypeError"
+    },
+    {
+     "name": "three-elements",
+     "perf": false,
+     "ok": false,
+     "error": "TypeError"
+    }
+   ]
+  }
+ },
+ "stack-l1-3-remove-outermost-parentheses": {
+  "solution": {
+   "passed": 4,
+   "total": 4,
+   "cases": [
+    {
+     "name": "example-two-groups",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "example-one-group",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "flat-inside",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "only-primitives",
+     "perf": false,
+     "ok": true
+    }
+   ]
+  },
+  "stub": {
+   "passed": 0,
+   "total": 4,
+   "cases": [
+    {
+     "name": "example-two-groups",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": "()",
+     "error": "Wrong answer"
+    },
+    {
+     "name": "example-one-group",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": "(())",
+     "error": "Wrong answer"
+    },
+    {
+     "name": "flat-inside",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": "()()()",
+     "error": "Wrong answer"
+    },
+    {
+     "name": "only-primitives",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": "",
+     "error": "Wrong answer"
+    }
+   ]
+  }
+ },
+ "stack-l1-4-backspace-string-compare": {
+  "solution": {
+   "passed": 4,
+   "total": 4,
+   "cases": [
+    {
+     "name": "example-same",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "example-leading-backspace",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "different",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "all-erased",
+     "perf": false,
+     "ok": true
+    }
+   ]
+  },
+  "stub": {
+   "passed": 0,
+   "total": 4,
+   "cases": [
+    {
+     "name": "example-same",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": true,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "example-leading-backspace",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": true,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "different",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": false,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "all-erased",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": true,
+     "error": "Wrong answer"
+    }
+   ]
+  }
+ },
+ "stack-l2-1-daily-temperatures": {
+  "solution": {
+   "passed": 5,
+   "total": 5,
+   "cases": [
+    {
+     "name": "example-mixed",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "example-flat",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "single",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "cooling",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "warming",
+     "perf": false,
+     "ok": true
+    }
+   ]
+  },
+  "stub": {
+   "passed": 0,
+   "total": 5,
+   "cases": [
+    {
+     "name": "example-mixed",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": [
+      2,
+      1,
+      2,
+      1,
+      0
+     ],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "example-flat",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": [
+      0,
+      0,
+      0
+     ],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "single",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": [
+      0
+     ],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "cooling",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": [
+      0,
+      0,
+      0
+     ],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "warming",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": [
+      1,
+      1,
+      0
+     ],
+     "error": "Wrong answer"
+    }
+   ]
+  }
+ },
+ "stack-l2-2-decode-string": {
+  "solution": {
+   "passed": 5,
+   "total": 5,
+   "cases": [
+    {
+     "name": "example-tail-letter",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "example-nested",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "multi-digit",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "no-brackets",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "siblings",
+     "perf": false,
+     "ok": true
+    }
+   ]
+  },
+  "stub": {
+   "passed": 0,
+   "total": 5,
+   "cases": [
+    {
+     "name": "example-tail-letter",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": "xyxyz",
+     "error": "Wrong answer"
+    },
+    {
+     "name": "example-nested",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": "kabababkababab",
+     "error": "Wrong answer"
+    },
+    {
+     "name": "multi-digit",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": "qqqqqqqqqq",
+     "error": "Wrong answer"
+    },
+    {
+     "name": "no-brackets",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": "ab",
+     "error": "Wrong answer"
+    },
+    {
+     "name": "siblings",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": "abbcdd",
+     "error": "Wrong answer"
+    }
+   ]
+  }
+ },
+ "stack-l2-3-asteroid-collision": {
+  "solution": {
+   "passed": 6,
+   "total": 6,
+   "cases": [
+    {
+     "name": "example-left-wins",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "right-survives",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "example-moving-apart",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "equal-masses",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "left-wins-all",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "chain",
+     "perf": false,
+     "ok": true
+    }
+   ]
+  },
+  "stub": {
+   "passed": 0,
+   "total": 6,
+   "cases": [
+    {
+     "name": "example-left-wins",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": [
+      -7,
+      7
+     ],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "right-survives",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": [
+      4,
+      7
+     ],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "example-moving-apart",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": [
+      -3,
+      3
+     ],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "equal-masses",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": [
+      2
+     ],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "left-wins-all",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": [
+      -5
+     ],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "chain",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": [
+      -6,
+      2
+     ],
+     "error": "Wrong answer"
+    }
+   ]
+  }
+ },
+ "stack-l2-4-simplify-path": {
+  "solution": {
+   "passed": 5,
+   "total": 5,
+   "cases": [
+    {
+     "name": "example-mixed",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "example-above-root",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "three-dots",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "root",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "underscore-names",
+     "perf": false,
+     "ok": true
+    }
+   ]
+  },
+  "stub": {
+   "passed": 0,
+   "total": 5,
+   "cases": [
+    {
+     "name": "example-mixed",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": "/app/src/hooks",
+     "error": "Wrong answer"
+    },
+    {
+     "name": "example-above-root",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": "/",
+     "error": "Wrong answer"
+    },
+    {
+     "name": "three-dots",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": "/a/.../b",
+     "error": "Wrong answer"
+    },
+    {
+     "name": "root",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": "/",
+     "error": "Wrong answer"
+    },
+    {
+     "name": "underscore-names",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": "/x_1",
+     "error": "Wrong answer"
+    }
+   ]
+  }
+ },
+ "two-pointers-l0-1-sorted-pair-exists": {
+  "solution": {
+   "passed": 6,
+   "total": 6,
+   "cases": [
+    {
+     "name": "example-found",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "example-not-found",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "empty",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "single-cannot-pair",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "duplicates",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "negatives",
+     "perf": false,
+     "ok": true
+    }
+   ]
+  },
+  "stub": {
+   "passed": 0,
+   "total": 6,
+   "cases": [
+    {
+     "name": "example-found",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": true,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "example-not-found",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": false,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "empty",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": false,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "single-cannot-pair",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": false,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "duplicates",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": true,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "negatives",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": true,
+     "error": "Wrong answer"
+    }
+   ]
+  }
+ },
+ "two-pointers-l0-2-reverse-string": {
+  "solution": {
+   "passed": 5,
+   "total": 5,
+   "cases": [
+    {
+     "name": "example-word",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "example-single",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "two",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "empty",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "odd-length",
+     "perf": false,
+     "ok": true
+    }
+   ]
+  },
+  "stub": {
+   "passed": 2,
+   "total": 5,
+   "cases": [
+    {
+     "name": "example-word",
+     "perf": false,
+     "ok": false,
+     "got": [
+      "c",
+      "o",
+      "d",
+      "e"
+     ],
+     "expected": [
+      "e",
+      "d",
+      "o",
+      "c"
+     ],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "example-single",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "two",
+     "perf": false,
+     "ok": false,
+     "got": [
+      "a",
+      "b"
+     ],
+     "expected": [
+      "b",
+      "a"
+     ],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "empty",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "odd-length",
+     "perf": false,
+     "ok": false,
+     "got": [
+      "1",
+      "2",
+      "3"
+     ],
+     "expected": [
+      "3",
+      "2",
+      "1"
+     ],
+     "error": "Wrong answer"
+    }
+   ]
+  }
+ },
+ "two-pointers-l0-3-sort-array-by-parity": {
+  "solution": {
+   "passed": 5,
+   "total": 5,
+   "cases": [
+    {
+     "name": "example-mixed",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "example-all-odd",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "single-even",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "already-split",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "zeros",
+     "perf": false,
+     "ok": true
+    }
+   ]
+  },
+  "stub": {
+   "passed": 0,
+   "total": 5,
+   "cases": [
+    {
+     "name": "example-mixed",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": [
+      [
+       2,
+       4,
+       6,
+       7,
+       9
+      ],
+      [
+       2,
+       4,
+       6,
+       9,
+       7
+      ],
+      [
+       2,
+       6,
+       4,
+       7,
+       9
+      ],
+      [
+       2,
+       6,
+       4,
+       9,
+       7
+      ],
+      [
+       4,
+       2,
+       6,
+       7,
+       9
+      ],
+      [
+       4,
+       2,
+       6,
+       9,
+       7
+      ],
+      [
+       4,
+       6,
+       2,
+       7,
+       9
+      ],
+      [
+       4,
+       6,
+       2,
+       9,
+       7
+      ],
+      [
+       6,
+       2,
+       4,
+       7,
+       9
+      ],
+      [
+       6,
+       2,
+       4,
+       9,
+       7
+      ],
+      [
+       6,
+       4,
+       2,
+       7,
+       9
+      ],
+      [
+       6,
+       4,
+       2,
+       9,
+       7
+      ]
+     ],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "example-all-odd",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": [
+      [
+       1,
+       3
+      ],
+      [
+       3,
+       1
+      ]
+     ],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "single-even",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": [
+      [
+       8
+      ]
+     ],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "already-split",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": [
+      [
+       2,
+       4,
+       1
+      ],
+      [
+       4,
+       2,
+       1
+      ]
+     ],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "zeros",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": [
+      [
+       0,
+       0,
+       1
+      ]
+     ],
+     "error": "Wrong answer"
+    }
+   ]
+  }
+ },
+ "two-pointers-l1-1-move-zeroes": {
+  "solution": {
+   "passed": 5,
+   "total": 5,
+   "cases": [
+    {
+     "name": "example-two-gaps",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "example-leading-zeros",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "no-zeros",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "all-zeros",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "negatives",
+     "perf": false,
+     "ok": true
+    }
+   ]
+  },
+  "stub": {
+   "passed": 2,
+   "total": 5,
+   "cases": [
+    {
+     "name": "example-two-gaps",
+     "perf": false,
+     "ok": false,
+     "got": [
+      4,
+      0,
+      0,
+      7,
+      2
+     ],
+     "expected": [
+      4,
+      7,
+      2,
+      0,
+      0
+     ],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "example-leading-zeros",
+     "perf": false,
+     "ok": false,
+     "got": [
+      0,
+      0,
+      1
+     ],
+     "expected": [
+      1,
+      0,
+      0
+     ],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "no-zeros",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "all-zeros",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "negatives",
+     "perf": false,
+     "ok": false,
+     "got": [
+      -1,
+      0,
+      -2
+     ],
+     "expected": [
+      -1,
+      -2,
+      0
+     ],
+     "error": "Wrong answer"
+    }
+   ]
+  }
+ },
+ "two-pointers-l1-2-merge-sorted-array": {
+  "solution": {
+   "passed": 5,
+   "total": 5,
+   "cases": [
+    {
+     "name": "example-interleave",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "example-equal-values",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "empty-a-part",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "empty-b",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "b-all-smaller",
+     "perf": false,
+     "ok": true
+    }
+   ]
+  },
+  "stub": {
+   "passed": 1,
+   "total": 5,
+   "cases": [
+    {
+     "name": "example-interleave",
+     "perf": false,
+     "ok": false,
+     "got": [
+      4,
+      9,
+      0,
+      0
+     ],
+     "expected": [
+      1,
+      4,
+      6,
+      9
+     ],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "example-equal-values",
+     "perf": false,
+     "ok": false,
+     "got": [
+      5,
+      0
+     ],
+     "expected": [
+      5,
+      5
+     ],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "empty-a-part",
+     "perf": false,
+     "ok": false,
+     "got": [
+      0,
+      0
+     ],
+     "expected": [
+      2,
+      3
+     ],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "empty-b",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "b-all-smaller",
+     "perf": false,
+     "ok": false,
+     "got": [
+      7,
+      8,
+      0,
+      0
+     ],
+     "expected": [
+      -1,
+      0,
+      7,
+      8
+     ],
+     "error": "Wrong answer"
+    }
+   ]
+  }
+ },
+ "two-pointers-l1-3-remove-duplicates-from-sorted-array": {
+  "solution": {
+   "passed": 5,
+   "total": 5,
+   "cases": [
+    {
+     "name": "example-repeats",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "example-all-same",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "no-repeats",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "single",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "negatives",
+     "perf": false,
+     "ok": true
+    }
+   ]
+  },
+  "stub": {
+   "passed": 0,
+   "total": 5,
+   "cases": [
+    {
+     "name": "example-repeats",
+     "perf": false,
+     "ok": false,
+     "got": [
+      null,
+      null
+     ],
+     "expected": [
+      3,
+      [
+       1,
+       4,
+       7
+      ]
+     ],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "example-all-same",
+     "perf": false,
+     "ok": false,
+     "got": [
+      null,
+      null
+     ],
+     "expected": [
+      1,
+      [
+       2
+      ]
+     ],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "no-repeats",
+     "perf": false,
+     "ok": false,
+     "got": [
+      null,
+      null
+     ],
+     "expected": [
+      3,
+      [
+       -1,
+       0,
+       3
+      ]
+     ],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "single",
+     "perf": false,
+     "ok": false,
+     "got": [
+      null,
+      null
+     ],
+     "expected": [
+      1,
+      [
+       5
+      ]
+     ],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "negatives",
+     "perf": false,
+     "ok": false,
+     "got": [
+      null,
+      null
+     ],
+     "expected": [
+      3,
+      [
+       -3,
+       -2,
+       0
+      ]
+     ],
+     "error": "Wrong answer"
+    }
+   ]
+  }
+ },
+ "two-pointers-l1-4-is-subsequence": {
+  "solution": {
+   "passed": 6,
+   "total": 6,
+   "cases": [
+    {
+     "name": "example-hidden",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "example-wrong-order",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "empty-code",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "empty-message",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "repeated-letters",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "not-enough-repeats",
+     "perf": false,
+     "ok": true
+    }
+   ]
+  },
+  "stub": {
+   "passed": 0,
+   "total": 6,
+   "cases": [
+    {
+     "name": "example-hidden",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": true,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "example-wrong-order",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": false,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "empty-code",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": true,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "empty-message",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": false,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "repeated-letters",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": true,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "not-enough-repeats",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": false,
+     "error": "Wrong answer"
+    }
+   ]
+  }
+ },
+ "two-pointers-l2-1-two-sum-ii-input-array-is-sorted": {
+  "solution": {
+   "passed": 4,
+   "total": 4,
+   "cases": [
+    {
+     "name": "example-middle",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "example-ends",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "zeros",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "adjacent-end",
+     "perf": false,
+     "ok": true
+    }
+   ]
+  },
+  "stub": {
+   "passed": 0,
+   "total": 4,
+   "cases": [
+    {
+     "name": "example-middle",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": [
+      2,
+      3
+     ],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "example-ends",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": [
+      1,
+      4
+     ],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "zeros",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": [
+      1,
+      2
+     ],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "adjacent-end",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": [
+      4,
+      5
+     ],
+     "error": "Wrong answer"
+    }
+   ]
+  }
+ },
+ "two-pointers-l2-2-boats-to-save-people": {
+  "solution": {
+   "passed": 5,
+   "total": 5,
+   "cases": [
+    {
+     "name": "example-three",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "example-one-pair",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "all-alone",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "single",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "all-pairs",
+     "perf": false,
+     "ok": true
+    }
+   ]
+  },
+  "stub": {
+   "passed": 0,
+   "total": 5,
+   "cases": [
+    {
+     "name": "example-three",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 3,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "example-one-pair",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 1,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "all-alone",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 3,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "single",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 1,
+     "error": "Wrong answer"
+    },
+    {
+     "name": "all-pairs",
+     "perf": false,
+     "ok": false,
+     "got": null,
+     "expected": 2,
+     "error": "Wrong answer"
+    }
+   ]
+  }
+ },
+ "two-pointers-l2-3-remove-duplicates-from-sorted-array-ii": {
+  "solution": {
+   "passed": 5,
+   "total": 5,
+   "cases": [
+    {
+     "name": "example-four-copies",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "example-mixed",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "single",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "pairs-only",
+     "perf": false,
+     "ok": true
+    },
+    {
+     "name": "many-triples",
+     "perf": false,
+     "ok": true
+    }
+   ]
+  },
+  "stub": {
+   "passed": 0,
+   "total": 5,
+   "cases": [
+    {
+     "name": "example-four-copies",
+     "perf": false,
+     "ok": false,
+     "got": [
+      null,
+      null
+     ],
+     "expected": [
+      3,
+      [
+       4,
+       4,
+       9
+      ]
+     ],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "example-mixed",
+     "perf": false,
+     "ok": false,
+     "got": [
+      null,
+      null
+     ],
+     "expected": [
+      5,
+      [
+       1,
+       2,
+       2,
+       3,
+       3
+      ]
+     ],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "single",
+     "perf": false,
+     "ok": false,
+     "got": [
+      null,
+      null
+     ],
+     "expected": [
+      1,
+      [
+       5
+      ]
+     ],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "pairs-only",
+     "perf": false,
+     "ok": false,
+     "got": [
+      null,
+      null
+     ],
+     "expected": [
+      4,
+      [
+       1,
+       1,
+       2,
+       2
+      ]
+     ],
+     "error": "Wrong answer"
+    },
+    {
+     "name": "many-triples",
+     "perf": false,
+     "ok": false,
+     "got": [
+      null,
+      null
+     ],
+     "expected": [
+      4,
+      [
+       0,
+       0,
+       1,
+       1
+      ]
+     ],
      "error": "Wrong answer"
     }
    ]

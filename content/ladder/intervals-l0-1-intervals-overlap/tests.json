@@ -1,0 +1,105 @@
+{
+  "function": "commonTime",
+  "compare": "exact",
+  "cases": [
+    {
+      "name": "example-overlap",
+      "example": true,
+      "args": [
+        [
+          60,
+          120
+        ],
+        [
+          90,
+          180
+        ]
+      ],
+      "expected": [
+        90,
+        120
+      ]
+    },
+    {
+      "name": "example-touch",
+      "example": true,
+      "args": [
+        [
+          1,
+          4
+        ],
+        [
+          4,
+          9
+        ]
+      ],
+      "expected": [
+        4,
+        4
+      ]
+    },
+    {
+      "name": "example-apart",
+      "example": true,
+      "args": [
+        [
+          10,
+          20
+        ],
+        [
+          30,
+          40
+        ]
+      ],
+      "expected": null
+    },
+    {
+      "name": "nested",
+      "args": [
+        [
+          0,
+          100
+        ],
+        [
+          20,
+          30
+        ]
+      ],
+      "expected": [
+        20,
+        30
+      ]
+    },
+    {
+      "name": "b-left-of-a",
+      "args": [
+        [
+          50,
+          60
+        ],
+        [
+          10,
+          20
+        ]
+      ],
+      "expected": null
+    },
+    {
+      "name": "same",
+      "args": [
+        [
+          5,
+          5
+        ],
+        [
+          5,
+          5
+        ]
+      ],
+      "expected": [
+        5,
+        5
+      ]
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "function": "followsPattern",
+  "compare": "exact",
+  "cases": [
+    {
+      "name": "example-match",
+      "example": true,
+      "args": [
+        "xyx",
+        "red blue red"
+      ],
+      "expected": true
+    },
+    {
+      "name": "example-one-word-for-two-letters",
+      "example": true,
+      "args": [
+        "xyx",
+        "red red red"
+      ],
+      "expected": false
+    },
+    {
+      "name": "example-count-differs",
+      "example": true,
+      "args": [
+        "xx",
+        "go go go"
+      ],
+      "expected": false
+    },
+    {
+      "name": "two-letters-one-word",
+      "args": [
+        "ab",
+        "dog dog"
+      ],
+      "expected": false
+    },
+    {
+      "name": "distinct",
+      "args": [
+        "ab",
+        "dog cat"
+      ],
+      "expected": true
+    },
+    {
+      "name": "inherited-key",
+      "args": [
+        "a",
+        "constructor"
+      ],
+      "expected": true
+    }
+  ]
+}

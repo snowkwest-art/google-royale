@@ -1,0 +1,43 @@
+{
+  "function": "nthFibonacci",
+  "compare": "exact",
+  "cases": [
+    {
+      "name": "example-seven",
+      "example": true,
+      "args": [
+        7
+      ],
+      "expected": 13
+    },
+    {
+      "name": "example-zero",
+      "example": true,
+      "args": [
+        0
+      ],
+      "expected": 0
+    },
+    {
+      "name": "ten",
+      "args": [
+        10
+      ],
+      "expected": 55
+    },
+    {
+      "name": "forty",
+      "args": [
+        40
+      ],
+      "expected": 102334155
+    },
+    {
+      "name": "fifty",
+      "args": [
+        50
+      ],
+      "expected": 12586269025
+    }
+  ]
+}

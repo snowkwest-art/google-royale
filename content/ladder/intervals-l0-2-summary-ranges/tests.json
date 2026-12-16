@@ -1,0 +1,93 @@
+{
+  "function": "seatRanges",
+  "compare": "exact",
+  "cases": [
+    {
+      "name": "example-mixed",
+      "example": true,
+      "args": [
+        [
+          0,
+          1,
+          2,
+          4,
+          5,
+          7
+        ]
+      ],
+      "expected": [
+        "0->2",
+        "4->5",
+        "7"
+      ]
+    },
+    {
+      "name": "example-singles-first",
+      "example": true,
+      "args": [
+        [
+          0,
+          2,
+          3,
+          4,
+          6,
+          8,
+          9
+        ]
+      ],
+      "expected": [
+        "0",
+        "2->4",
+        "6",
+        "8->9"
+      ]
+    },
+    {
+      "name": "empty",
+      "args": [
+        []
+      ],
+      "expected": []
+    },
+    {
+      "name": "single",
+      "args": [
+        [
+          -1
+        ]
+      ],
+      "expected": [
+        "-1"
+      ]
+    },
+    {
+      "name": "one-run",
+      "args": [
+        [
+          3,
+          4,
+          5,
+          6
+        ]
+      ],
+      "expected": [
+        "3->6"
+      ]
+    },
+    {
+      "name": "negatives",
+      "args": [
+        [
+          -3,
+          -2,
+          0,
+          1
+        ]
+      ],
+      "expected": [
+        "-3->-2",
+        "0->1"
+      ]
+    }
+  ]
+}

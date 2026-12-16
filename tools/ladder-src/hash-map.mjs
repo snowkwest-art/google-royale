@@ -585,16 +585,22 @@ Every operation must run in O(1) on average.`,
       { name: 'example-draw-single', example: true, ops: ['LuckyDraw', 'add', 'add', 'add', 'remove', 'draw'], args: [[], [5], [5], [8], [5], []], expected: [null, true, false, true, true, 8], note: 'Only participant 8 is left, so the draw is certain.' },
       { name: 'example-remove-missing', example: true, ops: ['LuckyDraw', 'remove', 'add', 'remove', 'remove'], args: [[], [3], [3], [3], [3]], expected: [null, false, true, true, false] },
       { name: 'remove-last-element', ops: ['LuckyDraw', 'add', 'add', 'remove', 'draw', 'add', 'remove', 'draw'], args: [[], [1], [2], [2], [], [2], [1], []], expected: [null, true, true, true, 1, true, true, 2] },
+      { name: 'draw-is-random', compare: 'pattern', ops: ['LuckyDraw', 'add', 'add', 'add', ...Array(40).fill('draw')], args: [[], [1], [2], [3], ...Array(40).fill([])], expected: [null, true, true, true, { oneOf: [1, 2, 3], distinct: 2 }, ...Array(39).fill({ oneOf: [1, 2, 3] })], note: 'Forty draws from three participants: every answer is a participant and at least two different ones appear.' },
       { name: 'swap-on-remove', ops: ['LuckyDraw', 'add', 'add', 'add', 'remove', 'remove', 'draw'], args: [[], [10], [20], [30], [10], [30], []], expected: [null, true, true, true, true, true, 20] },
     ],
     check: (ops, args) => {
       const set = new Set();
+      let marked = false; // the first multi-element draw also asks for two different answers overall
       return ops.map((op, i) => {
         if (i === 0) return null;
         const [v] = args[i];
         if (op === 'add') { if (set.has(v)) return false; set.add(v); return true; }
         if (op === 'remove') return set.delete(v);
-        return set.size === 1 ? [...set][0] : 'random';
+        if (set.size === 1) return [...set][0];
+        const oneOf = [...set].sort((a, b) => a - b);
+        if (marked) return { oneOf };
+        marked = true;
+        return { oneOf, distinct: 2 };
       });
     },
   },

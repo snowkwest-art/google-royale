@@ -1,0 +1,64 @@
+{
+  "function": "digitWindows",
+  "compare": "exact",
+  "cases": [
+    {
+      "name": "example-240",
+      "example": true,
+      "args": [
+        240,
+        2
+      ],
+      "expected": 2
+    },
+    {
+      "name": "example-430043",
+      "example": true,
+      "args": [
+        430043,
+        2
+      ],
+      "expected": 2
+    },
+    {
+      "name": "whole-number",
+      "args": [
+        7,
+        1
+      ],
+      "expected": 1
+    },
+    {
+      "name": "zero-window",
+      "args": [
+        100,
+        2
+      ],
+      "expected": 1
+    },
+    {
+      "name": "k-equals-length",
+      "args": [
+        123456,
+        6
+      ],
+      "expected": 1
+    },
+    {
+      "name": "repeated-window",
+      "args": [
+        1111,
+        2
+      ],
+      "expected": 3
+    },
+    {
+      "name": "no-divisors",
+      "args": [
+        37,
+        1
+      ],
+      "expected": 0
+    }
+  ]
+}

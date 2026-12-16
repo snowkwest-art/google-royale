@@ -17,7 +17,7 @@ const cards = ['problems', 'ladder'].flatMap((folder) =>
 
 describe('parity with tools/verify (every card with tests.json)', () => {
   it('finds all of them', () => {
-    expect(cards.length).toBeGreaterThanOrEqual(33);
+    expect(cards.length).toBeGreaterThanOrEqual(132);
   });
 
   it.each(cards)('$dir: the solution is accepted, the starter is not', async ({ base }) => {

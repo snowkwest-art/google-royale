@@ -90,14 +90,16 @@ export const LADDER_SECTIONS = [
 
 // ---------- tests.json (optional) ----------
 // Decision of 2026-12-09: the site only displays cards; code runs in the user's own IDE.
-// New cards ship problem.md only. The first 33 cards (17 plan + 16 ladder) also carry
-// starter.js, solution.js and tests.json; the types below describe those files.
+// Cards ship problem.md; the 17 plan cards and the ladder cards whose definitions tools/build-ladder.mjs can
+// turn into tests (TASK-008) also carry starter.js, solution.js and tests.json; the types below describe those files.
 
 export type CompareMode =
   | 'exact'           // deep equality
   | 'unordered'       // top-level array order is irrelevant
   | 'unordered-deep'  // order irrelevant at every nesting level (subsets, groups)
-  | 'float';          // numbers within 1e-5 relative tolerance
+  | 'float'           // numbers within 1e-5 relative tolerance
+  | 'pattern';        // expected is an array of results; {oneOf: [...], distinct?: n} accepts any listed value
+                      // (distinct: at least n different values over all oneOf positions together). For random methods.
 
 /** How a JSON argument becomes a structure before the call. */
 export type IoArgType =
@@ -105,13 +107,19 @@ export type IoArgType =
   | 'cycleList'            // [values, pos]: tail links back to node #pos, -1 = no cycle
   | 'countedArray'         // array behind a Proxy; with limits.reads, more index reads throw
   | 'atLeastPredicate'     // number t -> function x => x >= t; with limits.calls, more calls throw
-  | { treeNode: number };  // value -> reference to the node with that val in arg #treeNode
+  | 'guessApi'             // secret number -> guess(x) returning -1 / 0 / 1; with limits.calls, more calls throw
+  | 'hidden'               // a list (values) that is not passed to the function; only feeds `withTail` / `sharedNode`
+  | { treeNode: number }   // value -> reference to the node with that val in arg #treeNode
+  | { withTail: number };  // values -> list whose last node links to the (decoded) list in arg #withTail
 
 /** How the returned value is turned back into JSON for comparison. */
 export type IoResultType =
   | 'json' | 'list' | 'tree' | 'graph'
   | 'nodeVal'                 // a returned node is compared by .val
-  | { mutatedArg: number };   // in-place problems: compare arg #k after the call
+  | { mutatedArg: number }    // in-place problems: compare arg #k after the call
+  | { countWithPrefixOf: number } // returns k and the first k elements of arg #k are the answer: [k, arg.slice(0, k)]
+  | { sharedNode: number }    // a returned node must be the head of the list in (hidden) arg #k: its val, else a marker string; null stays null; 'the input lists were changed' if any node of a list argument got another val/next
+  | { sameNodes: number };    // list result made of exactly the node objects of list #k (identity): 'values were changed' if a val was rewritten, 'new nodes were created' / 'nodes were lost' otherwise
 
 /** Any value inside args/expected may be a generator (see tools/testgen.js). */
 export type GeneratorName = 'range' | 'repeat' | 'cycle' | 'randomInts' | 'randomString' | 'shuffle' | 'reverse' | 'concat';

@@ -1,0 +1,64 @@
+{
+  "function": "minRepaints",
+  "compare": "exact",
+  "cases": [
+    {
+      "name": "example-three",
+      "example": true,
+      "args": [
+        "WBBWWBBWBW",
+        7
+      ],
+      "expected": 3
+    },
+    {
+      "name": "example-already",
+      "example": true,
+      "args": [
+        "WBWBBBW",
+        2
+      ],
+      "expected": 0
+    },
+    {
+      "name": "all-white",
+      "args": [
+        "WWW",
+        2
+      ],
+      "expected": 2
+    },
+    {
+      "name": "whole-fence",
+      "args": [
+        "BWB",
+        3
+      ],
+      "expected": 1
+    },
+    {
+      "name": "single-black",
+      "args": [
+        "B",
+        1
+      ],
+      "expected": 0
+    },
+    {
+      "name": "best-at-start",
+      "args": [
+        "BBWWW",
+        2
+      ],
+      "expected": 0
+    },
+    {
+      "name": "best-at-end",
+      "args": [
+        "WWWBB",
+        2
+      ],
+      "expected": 0
+    }
+  ]
+}

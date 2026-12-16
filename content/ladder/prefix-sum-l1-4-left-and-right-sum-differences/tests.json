@@ -1,0 +1,62 @@
+{
+  "function": "leftRightGaps",
+  "compare": "exact",
+  "cases": [
+    {
+      "name": "example-three",
+      "example": true,
+      "args": [
+        [
+          2,
+          5,
+          1
+        ]
+      ],
+      "expected": [
+        6,
+        1,
+        7
+      ]
+    },
+    {
+      "name": "example-single",
+      "example": true,
+      "args": [
+        [
+          7
+        ]
+      ],
+      "expected": [
+        0
+      ]
+    },
+    {
+      "name": "equal-pair",
+      "args": [
+        [
+          3,
+          3
+        ]
+      ],
+      "expected": [
+        3,
+        3
+      ]
+    },
+    {
+      "name": "balanced-middle",
+      "args": [
+        [
+          1,
+          9,
+          1
+        ]
+      ],
+      "expected": [
+        10,
+        0,
+        10
+      ]
+    }
+  ]
+}

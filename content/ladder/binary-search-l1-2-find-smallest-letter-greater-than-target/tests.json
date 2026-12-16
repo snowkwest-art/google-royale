@@ -1,0 +1,56 @@
+{
+  "function": "nextLetter",
+  "compare": "exact",
+  "cases": [
+    {
+      "name": "example-skip-repeats",
+      "example": true,
+      "args": [
+        [
+          "b",
+          "d",
+          "d",
+          "k"
+        ],
+        "d"
+      ],
+      "expected": "k"
+    },
+    {
+      "name": "example-wrap",
+      "example": true,
+      "args": [
+        [
+          "b",
+          "d",
+          "k"
+        ],
+        "m"
+      ],
+      "expected": "b"
+    },
+    {
+      "name": "before-all",
+      "args": [
+        [
+          "e",
+          "g"
+        ],
+        "a"
+      ],
+      "expected": "e"
+    },
+    {
+      "name": "equal-to-last",
+      "args": [
+        [
+          "c",
+          "f",
+          "f"
+        ],
+        "f"
+      ],
+      "expected": "c"
+    }
+  ]
+}

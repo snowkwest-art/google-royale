@@ -1,0 +1,81 @@
+{
+  "function": "removeStops",
+  "compare": "exact",
+  "io": {
+    "args": [
+      "list",
+      "json"
+    ],
+    "result": "list"
+  },
+  "cases": [
+    {
+      "name": "example-middle-and-head",
+      "example": true,
+      "args": [
+        [
+          5,
+          3,
+          5,
+          8
+        ],
+        5
+      ],
+      "expected": [
+        3,
+        8
+      ]
+    },
+    {
+      "name": "example-all-removed",
+      "example": true,
+      "args": [
+        [
+          9,
+          9
+        ],
+        9
+      ],
+      "expected": []
+    },
+    {
+      "name": "nothing-removed",
+      "args": [
+        [
+          1,
+          2,
+          3
+        ],
+        4
+      ],
+      "expected": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "name": "empty",
+      "args": [
+        [],
+        1
+      ],
+      "expected": []
+    },
+    {
+      "name": "tail-run",
+      "args": [
+        [
+          4,
+          7,
+          7,
+          7
+        ],
+        7
+      ],
+      "expected": [
+        4
+      ]
+    }
+  ]
+}

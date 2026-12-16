@@ -1,0 +1,36 @@
+{
+  "function": "deepestNesting",
+  "compare": "exact",
+  "cases": [
+    {
+      "name": "example-nested",
+      "example": true,
+      "args": [
+        "((7)+(2*(3)))"
+      ],
+      "expected": 3
+    },
+    {
+      "name": "example-no-brackets",
+      "example": true,
+      "args": [
+        "8"
+      ],
+      "expected": 0
+    },
+    {
+      "name": "side-by-side",
+      "args": [
+        "(1)+(2)"
+      ],
+      "expected": 1
+    },
+    {
+      "name": "deep",
+      "args": [
+        "((((5))))"
+      ],
+      "expected": 4
+    }
+  ]
+}

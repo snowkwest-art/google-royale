@@ -1,0 +1,101 @@
+{
+  "function": "shortestFundraiser",
+  "compare": "exact",
+  "cases": [
+    {
+      "name": "example-two",
+      "example": true,
+      "args": [
+        7,
+        [
+          2,
+          3,
+          1,
+          2,
+          4,
+          3
+        ]
+      ],
+      "expected": 2
+    },
+    {
+      "name": "example-one",
+      "example": true,
+      "args": [
+        4,
+        [
+          1,
+          4,
+          4
+        ]
+      ],
+      "expected": 1
+    },
+    {
+      "name": "example-none",
+      "example": true,
+      "args": [
+        11,
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "expected": 0
+    },
+    {
+      "name": "whole-array",
+      "args": [
+        15,
+        [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      ],
+      "expected": 5
+    },
+    {
+      "name": "single-hit",
+      "args": [
+        3,
+        [
+          3
+        ]
+      ],
+      "expected": 1
+    },
+    {
+      "name": "single-miss",
+      "args": [
+        4,
+        [
+          3
+        ]
+      ],
+      "expected": 0
+    },
+    {
+      "name": "best-at-end",
+      "args": [
+        10,
+        [
+          1,
+          1,
+          1,
+          1,
+          10
+        ]
+      ],
+      "expected": 1
+    }
+  ]
+}

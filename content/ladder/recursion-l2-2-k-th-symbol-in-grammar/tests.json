@@ -1,0 +1,56 @@
+{
+  "function": "kthSignal",
+  "compare": "exact",
+  "cases": [
+    {
+      "name": "example-row-four",
+      "example": true,
+      "args": [
+        4,
+        5
+      ],
+      "expected": 1
+    },
+    {
+      "name": "example-row-three",
+      "example": true,
+      "args": [
+        3,
+        3
+      ],
+      "expected": 1
+    },
+    {
+      "name": "first-bit",
+      "args": [
+        30,
+        1
+      ],
+      "expected": 0
+    },
+    {
+      "name": "row-one",
+      "args": [
+        1,
+        1
+      ],
+      "expected": 0
+    },
+    {
+      "name": "deep-middle",
+      "args": [
+        30,
+        536870912
+      ],
+      "expected": 1
+    },
+    {
+      "name": "last-bit",
+      "args": [
+        30,
+        536870912
+      ],
+      "expected": 1
+    }
+  ]
+}

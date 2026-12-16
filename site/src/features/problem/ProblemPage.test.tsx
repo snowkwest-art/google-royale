@@ -1,11 +1,16 @@
 import { act, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it } from 'vitest';
 import { problems } from '../../content';
 import { todayISO } from '../../domain/calendar';
 import { codeActions } from '../../progress/codeStore';
 import { progressActions, STORAGE_KEY, progressStore } from '../../progress/store';
 import { renderApp } from '../../test/renderApp';
+
+// Every card has tests now (TASK-008): the "no tests" cases switch one index item off. This puts the whole
+// index back after every test, so a failing test cannot leak the switch into the next one.
+const hadTests = new Map(problems.map((p) => [p.id, p.hasTests]));
+afterEach(() => { for (const p of problems) p.hasTests = hadTests.get(p.id) ?? p.hasTests; });
 
 const open = async (path: string, title: string) => {
   const result = renderApp(path);
@@ -128,13 +133,14 @@ describe('ProblemPage: note', () => {
 });
 
 describe('ProblemPage: ladder step', () => {
-  it('is a lighter card: no starter, follow-ups or re-solve checklist, but the same outcomes', async () => {
+  it('is a lighter card: no follow-ups or re-solve checklist, but the same outcomes', async () => {
     await open('/problems/hash-map-l1-4', 'Pattern of Words');
     const crumbs = screen.getByRole('navigation', { name: 'Путь' });
     expect(within(crumbs).getByRole('link', { name: 'Хэш-таблицы' })).toHaveAttribute('href', '/patterns/hash-map');
     expect(screen.getByText('ступени · Лёгкие')).toBeInTheDocument();
     expect(screen.getByRole('region', { name: 'Подсказки' })).toBeInTheDocument();
-    for (const name of ['Стартовый код', 'Follow-ups', 'Чек-лист перерешивания']) {
+    expect(screen.getByRole('region', { name: 'Стартовый код' })).toBeInTheDocument(); // a ladder step with tests has a starter
+    for (const name of ['Follow-ups', 'Чек-лист перерешивания']) {
       expect(screen.queryByRole('region', { name })).not.toBeInTheDocument();
     }
     expect(within(outcome()).getByRole('button', { name: 'Чисто' })).toBeEnabled();
@@ -195,7 +201,8 @@ describe('ProblemPage: solve mode entry (TASK-005)', () => {
   });
 
   it('has neither for a card without tests', async () => {
-    const noTests = problems.find((p) => p.hasCard && !p.hasTests && p.kind === 'ladder')!;
+    const noTests = problems.find((p) => p.hasCard && p.hasTests && p.kind === 'ladder')!;
+    noTests.hasTests = false; // restored by afterEach
     const { router } = renderApp(`/problems/${noTests.id}`);
     await screen.findByRole('heading', { level: 1 });
     expect(screen.queryByRole('link', { name: 'Решать здесь' })).not.toBeInTheDocument();

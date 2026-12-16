@@ -1,0 +1,88 @@
+{
+  "function": "rangeTotal",
+  "compare": "exact",
+  "io": {
+    "args": [
+      "tree"
+    ]
+  },
+  "cases": [
+    {
+      "name": "example-middle",
+      "example": true,
+      "args": [
+        [
+          8,
+          4,
+          12,
+          2,
+          6,
+          10,
+          14
+        ],
+        5,
+        11
+      ],
+      "expected": 24
+    },
+    {
+      "name": "example-low-range",
+      "example": true,
+      "args": [
+        [
+          8,
+          4,
+          12,
+          2,
+          6,
+          10,
+          14
+        ],
+        1,
+        3
+      ],
+      "expected": 2
+    },
+    {
+      "name": "single",
+      "args": [
+        [
+          5
+        ],
+        5,
+        5
+      ],
+      "expected": 5
+    },
+    {
+      "name": "nothing-in-range",
+      "args": [
+        [
+          8,
+          4,
+          12
+        ],
+        20,
+        30
+      ],
+      "expected": 0
+    },
+    {
+      "name": "skewed",
+      "args": [
+        [
+          1,
+          null,
+          2,
+          null,
+          3,
+          null,
+          4
+        ],
+        2,
+        3
+      ],
+      "expected": 5
+    }
+  ]
+}

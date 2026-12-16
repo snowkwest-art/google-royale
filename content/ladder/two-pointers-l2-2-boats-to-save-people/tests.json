@@ -1,0 +1,67 @@
+{
+  "function": "minKayaks",
+  "compare": "exact",
+  "cases": [
+    {
+      "name": "example-three",
+      "example": true,
+      "args": [
+        [
+          70,
+          50,
+          80,
+          50
+        ],
+        100
+      ],
+      "expected": 3
+    },
+    {
+      "name": "example-one-pair",
+      "example": true,
+      "args": [
+        [
+          40,
+          60
+        ],
+        100
+      ],
+      "expected": 1
+    },
+    {
+      "name": "all-alone",
+      "args": [
+        [
+          90,
+          90,
+          90
+        ],
+        100
+      ],
+      "expected": 3
+    },
+    {
+      "name": "single",
+      "args": [
+        [
+          5
+        ],
+        5
+      ],
+      "expected": 1
+    },
+    {
+      "name": "all-pairs",
+      "args": [
+        [
+          1,
+          2,
+          2,
+          1
+        ],
+        3
+      ],
+      "expected": 2
+    }
+  ]
+}

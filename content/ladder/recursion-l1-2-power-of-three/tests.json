@@ -1,0 +1,50 @@
+{
+  "function": "isThreePower",
+  "compare": "exact",
+  "cases": [
+    {
+      "name": "example-yes",
+      "example": true,
+      "args": [
+        81
+      ],
+      "expected": true
+    },
+    {
+      "name": "example-no",
+      "example": true,
+      "args": [
+        45
+      ],
+      "expected": false
+    },
+    {
+      "name": "one",
+      "args": [
+        1
+      ],
+      "expected": true
+    },
+    {
+      "name": "largest",
+      "args": [
+        1162261467
+      ],
+      "expected": true
+    },
+    {
+      "name": "zero",
+      "args": [
+        0
+      ],
+      "expected": false
+    },
+    {
+      "name": "negative",
+      "args": [
+        -27
+      ],
+      "expected": false
+    }
+  ]
+}

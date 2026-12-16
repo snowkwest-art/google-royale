@@ -1,0 +1,57 @@
+{
+  "function": "isTwoPower",
+  "compare": "exact",
+  "cases": [
+    {
+      "name": "example-yes",
+      "example": true,
+      "args": [
+        64
+      ],
+      "expected": true
+    },
+    {
+      "name": "example-zero",
+      "example": true,
+      "args": [
+        0
+      ],
+      "expected": false
+    },
+    {
+      "name": "one",
+      "args": [
+        1
+      ],
+      "expected": true
+    },
+    {
+      "name": "negative",
+      "args": [
+        -8
+      ],
+      "expected": false
+    },
+    {
+      "name": "even-not-power",
+      "args": [
+        6
+      ],
+      "expected": false
+    },
+    {
+      "name": "large",
+      "args": [
+        1073741824
+      ],
+      "expected": true
+    },
+    {
+      "name": "min-int",
+      "args": [
+        -2147483648
+      ],
+      "expected": false
+    }
+  ]
+}

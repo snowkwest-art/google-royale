@@ -1,0 +1,112 @@
+{
+  "function": "isMirrorChain",
+  "compare": "exact",
+  "io": {
+    "args": [
+      "list"
+    ]
+  },
+  "cases": [
+    {
+      "name": "example-odd",
+      "example": true,
+      "args": [
+        [
+          3,
+          7,
+          3
+        ]
+      ],
+      "expected": true
+    },
+    {
+      "name": "example-no",
+      "example": true,
+      "args": [
+        [
+          4,
+          4,
+          5
+        ]
+      ],
+      "expected": false
+    },
+    {
+      "name": "single",
+      "args": [
+        [
+          8
+        ]
+      ],
+      "expected": true
+    },
+    {
+      "name": "even-yes",
+      "args": [
+        [
+          2,
+          6,
+          6,
+          2
+        ]
+      ],
+      "expected": true
+    },
+    {
+      "name": "even-no",
+      "args": [
+        [
+          2,
+          6
+        ]
+      ],
+      "expected": false
+    },
+    {
+      "name": "long",
+      "args": [
+        {
+          "$gen": "concat",
+          "parts": [
+            {
+              "$gen": "cycle",
+              "values": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9
+              ],
+              "n": 50000
+            },
+            {
+              "$gen": "reverse",
+              "of": {
+                "$gen": "cycle",
+                "values": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7,
+                  8,
+                  9
+                ],
+                "n": 50000
+              }
+            }
+          ]
+        }
+      ],
+      "expected": true
+    }
+  ]
+}

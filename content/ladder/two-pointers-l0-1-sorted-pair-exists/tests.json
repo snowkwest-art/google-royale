@@ -1,0 +1,76 @@
+{
+  "function": "hasPairWithSum",
+  "compare": "exact",
+  "cases": [
+    {
+      "name": "example-found",
+      "example": true,
+      "args": [
+        [
+          1,
+          3,
+          4,
+          6,
+          9
+        ],
+        10
+      ],
+      "expected": true
+    },
+    {
+      "name": "example-not-found",
+      "example": true,
+      "args": [
+        [
+          2,
+          5,
+          8
+        ],
+        4
+      ],
+      "expected": false
+    },
+    {
+      "name": "empty",
+      "args": [
+        [],
+        0
+      ],
+      "expected": false
+    },
+    {
+      "name": "single-cannot-pair",
+      "args": [
+        [
+          5
+        ],
+        10
+      ],
+      "expected": false
+    },
+    {
+      "name": "duplicates",
+      "args": [
+        [
+          5,
+          5
+        ],
+        10
+      ],
+      "expected": true
+    },
+    {
+      "name": "negatives",
+      "args": [
+        [
+          -3,
+          0,
+          2,
+          7
+        ],
+        -1
+      ],
+      "expected": true
+    }
+  ]
+}

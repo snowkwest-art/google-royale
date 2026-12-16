@@ -1,0 +1,50 @@
+{
+  "function": "intSqrt",
+  "compare": "exact",
+  "cases": [
+    {
+      "name": "example-round-down",
+      "example": true,
+      "args": [
+        15
+      ],
+      "expected": 3
+    },
+    {
+      "name": "example-exact",
+      "example": true,
+      "args": [
+        16
+      ],
+      "expected": 4
+    },
+    {
+      "name": "zero",
+      "args": [
+        0
+      ],
+      "expected": 0
+    },
+    {
+      "name": "one",
+      "args": [
+        1
+      ],
+      "expected": 1
+    },
+    {
+      "name": "large-square",
+      "args": [
+        2147395600
+      ],
+      "expected": 46340
+    },
+    {
+      "name": "max",
+      "args": [
+        2147483647
+      ],
+      "expected": 46340
+    }
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "function": "circularCode",
+  "compare": "exact",
+  "cases": [
+    {
+      "name": "example-forward",
+      "example": true,
+      "args": [
+        [
+          5,
+          7,
+          1,
+          4
+        ],
+        3
+      ],
+      "expected": [
+        12,
+        10,
+        16,
+        13
+      ]
+    },
+    {
+      "name": "example-zero",
+      "example": true,
+      "args": [
+        [
+          1,
+          2,
+          3,
+          4
+        ],
+        0
+      ],
+      "expected": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "example-backward",
+      "example": true,
+      "args": [
+        [
+          2,
+          4,
+          9,
+          3
+        ],
+        -2
+      ],
+      "expected": [
+        12,
+        5,
+        6,
+        13
+      ]
+    },
+    {
+      "name": "single",
+      "args": [
+        [
+          8
+        ],
+        0
+      ],
+      "expected": [
+        0
+      ]
+    },
+    {
+      "name": "forward-one",
+      "args": [
+        [
+          1,
+          2,
+          3
+        ],
+        1
+      ],
+      "expected": [
+        2,
+        3,
+        1
+      ]
+    },
+    {
+      "name": "backward-one",
+      "args": [
+        [
+          1,
+          2,
+          3
+        ],
+        -1
+      ],
+      "expected": [
+        3,
+        1,
+        2
+      ]
+    },
+    {
+      "name": "backward-max",
+      "args": [
+        [
+          10,
+          20,
+          30
+        ],
+        -2
+      ],
+      "expected": [
+        50,
+        40,
+        30
+      ]
+    }
+  ]
+}

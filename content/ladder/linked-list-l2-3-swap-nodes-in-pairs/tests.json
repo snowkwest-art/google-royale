@@ -1,0 +1,66 @@
+{
+  "function": "swapNeighbours",
+  "compare": "exact",
+  "io": {
+    "args": [
+      "list"
+    ],
+    "result": {
+      "sameNodes": 0
+    }
+  },
+  "cases": [
+    {
+      "name": "example-odd",
+      "example": true,
+      "args": [
+        [
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      ],
+      "expected": [
+        6,
+        5,
+        8,
+        7,
+        9
+      ]
+    },
+    {
+      "name": "example-pair",
+      "example": true,
+      "args": [
+        [
+          4,
+          2
+        ]
+      ],
+      "expected": [
+        2,
+        4
+      ]
+    },
+    {
+      "name": "empty",
+      "args": [
+        []
+      ],
+      "expected": []
+    },
+    {
+      "name": "single",
+      "args": [
+        [
+          1
+        ]
+      ],
+      "expected": [
+        1
+      ]
+    }
+  ]
+}

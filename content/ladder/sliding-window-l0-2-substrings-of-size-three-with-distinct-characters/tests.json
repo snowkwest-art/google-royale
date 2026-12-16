@@ -1,0 +1,50 @@
+{
+  "function": "distinctTriples",
+  "compare": "exact",
+  "cases": [
+    {
+      "name": "example-one",
+      "example": true,
+      "args": [
+        "xyzzaz"
+      ],
+      "expected": 1
+    },
+    {
+      "name": "example-four",
+      "example": true,
+      "args": [
+        "aababcabc"
+      ],
+      "expected": 4
+    },
+    {
+      "name": "too-short",
+      "args": [
+        "ab"
+      ],
+      "expected": 0
+    },
+    {
+      "name": "same-ends",
+      "args": [
+        "aba"
+      ],
+      "expected": 0
+    },
+    {
+      "name": "all-distinct",
+      "args": [
+        "abcdef"
+      ],
+      "expected": 4
+    },
+    {
+      "name": "all-same",
+      "args": [
+        "zzzz"
+      ],
+      "expected": 0
+    }
+  ]
+}

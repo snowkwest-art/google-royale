@@ -1,0 +1,89 @@
+{
+  "function": "evaluateCircuit",
+  "compare": "exact",
+  "io": {
+    "args": [
+      "tree"
+    ]
+  },
+  "cases": [
+    {
+      "name": "example-true",
+      "example": true,
+      "args": [
+        [
+          3,
+          2,
+          1,
+          0,
+          1
+        ]
+      ],
+      "expected": true
+    },
+    {
+      "name": "example-false",
+      "example": true,
+      "args": [
+        [
+          3,
+          2,
+          0,
+          1,
+          1
+        ]
+      ],
+      "expected": false
+    },
+    {
+      "name": "or-false",
+      "args": [
+        [
+          2,
+          0,
+          3,
+          null,
+          null,
+          1,
+          0
+        ]
+      ],
+      "expected": false
+    },
+    {
+      "name": "and-false",
+      "args": [
+        [
+          3,
+          1,
+          0
+        ]
+      ],
+      "expected": false
+    },
+    {
+      "name": "leaf",
+      "args": [
+        [
+          1
+        ]
+      ],
+      "expected": true
+    },
+    {
+      "name": "deeper",
+      "args": [
+        [
+          2,
+          3,
+          3,
+          1,
+          1,
+          0,
+          1
+        ]
+      ],
+      "expected": true
+    }
+  ]
+}

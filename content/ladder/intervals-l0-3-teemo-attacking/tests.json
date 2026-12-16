@@ -1,0 +1,77 @@
+{
+  "function": "poisonClock",
+  "compare": "exact",
+  "cases": [
+    {
+      "name": "example-apart",
+      "example": true,
+      "args": [
+        [
+          1,
+          4
+        ],
+        2
+      ],
+      "expected": 4
+    },
+    {
+      "name": "example-overlap",
+      "example": true,
+      "args": [
+        [
+          1,
+          2
+        ],
+        2
+      ],
+      "expected": 3
+    },
+    {
+      "name": "single",
+      "args": [
+        [
+          5
+        ],
+        3
+      ],
+      "expected": 3
+    },
+    {
+      "name": "zero-duration",
+      "args": [
+        [
+          1,
+          2,
+          3
+        ],
+        0
+      ],
+      "expected": 0
+    },
+    {
+      "name": "same-second",
+      "args": [
+        [
+          2,
+          2,
+          2
+        ],
+        4
+      ],
+      "expected": 4
+    },
+    {
+      "name": "chain",
+      "args": [
+        [
+          0,
+          1,
+          2,
+          10
+        ],
+        3
+      ],
+      "expected": 8
+    }
+  ]
+}

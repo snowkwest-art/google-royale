@@ -1,0 +1,64 @@
+{
+  "function": "countDivisible",
+  "compare": "exact",
+  "cases": [
+    {
+      "name": "example-three",
+      "example": true,
+      "args": [
+        [
+          3,
+          1,
+          2
+        ],
+        3
+      ],
+      "expected": 3
+    },
+    {
+      "name": "example-negatives",
+      "example": true,
+      "args": [
+        [
+          -1,
+          2,
+          9
+        ],
+        2
+      ],
+      "expected": 2
+    },
+    {
+      "name": "single-divisible",
+      "args": [
+        [
+          7
+        ],
+        7
+      ],
+      "expected": 1
+    },
+    {
+      "name": "none",
+      "args": [
+        [
+          1,
+          1
+        ],
+        5
+      ],
+      "expected": 0
+    },
+    {
+      "name": "negative-remainder-trap",
+      "args": [
+        [
+          -3,
+          8
+        ],
+        5
+      ],
+      "expected": 1
+    }
+  ]
+}

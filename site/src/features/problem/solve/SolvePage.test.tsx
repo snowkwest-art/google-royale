@@ -1,6 +1,6 @@
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it } from 'vitest';
 import { MemoryRouter } from 'react-router';
 import { problems } from '../../../content';
 import { cardLoaders } from '../../../content/loaders';
@@ -9,6 +9,11 @@ import { settingsStore } from '../../../progress/settings';
 import { StatementPane } from './StatementPane';
 import { renderApp } from '../../../test/renderApp';
 import { editorText, typeInEditor } from '../../../test/editor';
+
+// Every card has tests now (TASK-008): the "no tests" cases switch one index item off. This puts the whole
+// index back after every test, so a failing test cannot leak the switch into the next one.
+const hadTests = new Map(problems.map((p) => [p.id, p.hasTests]));
+afterEach(() => { for (const p of problems) p.hasTests = hadTests.get(p.id) ?? p.hasTests; });
 
 const open = async (path: string) => {
   const result = renderApp(path);
@@ -86,7 +91,8 @@ describe('SolvePage: starter code and the user code (D5)', () => {
 
 describe('SolvePage: routes', () => {
   it('sends a problem without tests back to the reading page', async () => {
-    const noTests = problems.find((p) => p.hasCard && !p.hasTests)!;
+    const noTests = problems.find((p) => p.hasCard && p.hasTests && p.kind === 'ladder')!;
+    noTests.hasTests = false; // restored by afterEach
     const { router } = renderApp(`/problems/${noTests.id}/solve`);
     await waitFor(() => expect(router.state.location.pathname).toBe(`/problems/${noTests.id}`));
   });

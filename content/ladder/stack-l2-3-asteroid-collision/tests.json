@@ -1,0 +1,91 @@
+{
+  "function": "afterCollisions",
+  "compare": "exact",
+  "cases": [
+    {
+      "name": "example-left-wins",
+      "example": true,
+      "args": [
+        [
+          4,
+          -7,
+          7
+        ]
+      ],
+      "expected": [
+        -7,
+        7
+      ]
+    },
+    {
+      "name": "right-survives",
+      "args": [
+        [
+          4,
+          7,
+          -6
+        ]
+      ],
+      "expected": [
+        4,
+        7
+      ]
+    },
+    {
+      "name": "example-moving-apart",
+      "example": true,
+      "args": [
+        [
+          -3,
+          3
+        ]
+      ],
+      "expected": [
+        -3,
+        3
+      ]
+    },
+    {
+      "name": "equal-masses",
+      "args": [
+        [
+          6,
+          -6,
+          2
+        ]
+      ],
+      "expected": [
+        2
+      ]
+    },
+    {
+      "name": "left-wins-all",
+      "args": [
+        [
+          1,
+          2,
+          -5
+        ]
+      ],
+      "expected": [
+        -5
+      ]
+    },
+    {
+      "name": "chain",
+      "args": [
+        [
+          3,
+          5,
+          -4,
+          -6,
+          2
+        ]
+      ],
+      "expected": [
+        -6,
+        2
+      ]
+    }
+  ]
+}

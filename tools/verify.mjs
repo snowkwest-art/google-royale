@@ -120,6 +120,25 @@ function runBruteInWorker(modulePath, testsPath, timeoutMs) {
   });
 }
 
+const LEGACY_PERF_LADDER = new Set([
+  'big-o-l0-1-min-max-sum',
+  'big-o-l0-2-concatenation-of-array',
+  'big-o-l0-3-richest-customer-wealth',
+  'big-o-l1-1-plus-one',
+  'big-o-l1-2-pascals-triangle',
+  'big-o-l1-3-third-maximum-number',
+  'big-o-l2-1-rotate-array',
+  'big-o-l2-2-best-time-to-buy-and-sell-stock-ii',
+  'hash-map-l0-1-most-frequent-word',
+  'hash-map-l0-2-jewels-and-stones',
+  'hash-map-l0-3-number-of-good-pairs',
+  'hash-map-l1-1-first-unique-character-in-a-string',
+  'hash-map-l1-2-intersection-of-two-arrays',
+  'hash-map-l1-3-isomorphic-strings',
+  'hash-map-l2-1-group-anagrams',
+  'hash-map-l2-2-longest-consecutive-sequence',
+]);
+
 async function main() {
   const roadmap = JSON.parse(await readFile(path.join(CONTENT, 'roadmap.json'), 'utf8'));
   const planned = new Map();
@@ -241,9 +260,13 @@ async function main() {
       rows.push({ id: `ladder/${fm.id}`, tests: 'md-only', perfMs: '-', brute: '-', issues });
       continue;
     }
-    const minTests = fm.level === 0 ? 6 : 8;
+    // The 16 original cards (Big-O, Hash map) keep the strict rule: perf case required above level 0, at least 6/8 cases.
+    // Newer drills are new-format cards with a handful of cases and no perf.
+    const legacy = LEGACY_PERF_LADDER.has(fm.id);
+    const minTests = legacy || tests.cases.some((c) => c.perf) ? (fm.level === 0 ? 6 : 8) : 3;
     if (tests.cases.length < minTests) issues.push(`tests: ${tests.cases.length} < ${minTests}`);
-    if (fm.level > 0 && !tests.cases.some((c) => c.perf)) issues.push('tests: no perf case');
+    if (legacy && fm.level > 0 && !tests.cases.some((c) => c.perf)) issues.push('tests: no perf case');
+    if (tests.cases.some((c) => c.perf && !c.timeLimitMs)) issues.push('tests: perf case without timeLimitMs');
     if (!tests.cases.some((c) => c.example)) issues.push('tests: no example cases');
     const names = tests.cases.map((c) => c.name);
     if (new Set(names).size !== names.length) issues.push('tests: duplicate case names');

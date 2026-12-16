@@ -127,6 +127,74 @@ test('countedArray limits reads; atLeastPredicate limits calls', () => {
   assert.match(runTests(scan, ptests).cases[0].error, /Too many calls/);
 });
 
+test('guessApi: callback built from the secret, limited by limits.calls', () => {
+  const search = { guess: (n, g) => { let lo = 1, hi = n; while (lo <= hi) { const m = lo + Math.floor((hi - lo) / 2); const r = g(m); if (r === 0) return m; if (r < 0) hi = m - 1; else lo = m + 1; } return -1; } };
+  const scan = { guess: (n, g) => { for (let i = 1; i <= n; i++) if (g(i) === 0) return i; return -1; } };
+  const tests = { function: 'guess', compare: 'exact', io: { args: ['json', 'guessApi'] },
+    cases: [{ name: 'big', args: [2147483647, 123456789], expected: 123456789, limits: { calls: 31 } }, { name: 'one', args: [1, 1], expected: 1, limits: { calls: 1 } }] };
+  assert.equal(runTests(search, tests).passed, 2);
+  assert.match(runTests(scan, tests).cases[0].error, /Too many guess\(\) calls/);
+  const wrongWay = { guess: (n, g) => (g(1) === 1 ? 2 : 1) }; // g answers 1 when the secret is higher than x
+  assert.equal(evaluateCase(wrongWay, { function: 'guess', io: { args: ['json', 'guessApi'] } }, { args: [9, 5] }).got, 2);
+});
+
+test('withTail / hidden / sharedNode: two lists that merge, identity of the merge node', () => {
+  const tests = { function: 'merge', compare: 'exact', io: { args: [{ withTail: 2 }, { withTail: 2 }, 'hidden'], result: { sharedNode: 2 } },
+    cases: [
+      { name: 'merge', args: [[3, 7], [9], [2, 6]], expected: 2 },
+      { name: 'equal values are not shared', args: [[6, 2], [2], [9]], expected: 9 },
+      { name: 'none', args: [[1], [5, 6], []], expected: null },
+      { name: 'same list', args: [[], [], [4]], expected: 4 },
+    ] };
+  const good = { merge: (a, b) => { let p = a, q = b; while (p !== q) { p = p ? p.next : b; q = q ? q.next : a; } return p; } };
+  assert.equal(runTests(good, tests).passed, 4);
+  // matching by value finds the wrong node in 'equal values are not shared'
+  const byVal = { merge: (a, b) => { for (let p = a; p; p = p.next) for (let q = b; q; q = q.next) if (p.val === q.val) return p; return null; } };
+  const bad = runTests(byVal, tests);
+  assert.equal(bad.cases[1].got, 'not the first shared node');
+  assert.equal(bad.cases[1].ok, false);
+  // the hidden list is not passed to the function; a custom case without it has an empty tail
+  assert.equal(evaluateCase({ merge: (...a) => a.length === 2 ? null : 'bad' }, tests, { args: [[1], [2]] }).got, null);
+});
+
+test('sameNodes: rewriting val fields is caught, rearranging nodes is not', () => {
+  const tests = { function: 'swap', compare: 'exact', io: { args: ['list'], result: { sameNodes: 0 } },
+    cases: [{ name: 'four', args: [[1, 2, 3, 4]], expected: [2, 1, 4, 3] }] };
+  const relink = { swap: (head) => { const d = { next: head }; let prev = d; while (prev.next && prev.next.next) { const a = prev.next, b = a.next; a.next = b.next; b.next = a; prev.next = b; prev = a; } return d.next; } };
+  const rewrite = { swap: (head) => { for (let n = head; n && n.next; n = n.next.next) [n.val, n.next.val] = [n.next.val, n.val]; return head; } };
+  assert.equal(runTests(relink, tests).passed, 1);
+  const bad = runTests(rewrite, tests);
+  assert.deepEqual([bad.passed, bad.cases[0].got], [0, 'values were changed']);
+  // new nodes with the same values (collect values, build a fresh list) are not "the nodes themselves"
+  const fresh = { swap: (head) => { const v = []; for (let n = head; n; n = n.next) v.push(n.val); for (let i = 0; i + 1 < v.length; i += 2) [v[i], v[i + 1]] = [v[i + 1], v[i]]; const d = { next: null }; let t = d; for (const x of v) { t.next = { val: x, next: null }; t = t.next; } return d.next; } };
+  const copied = runTests(fresh, tests);
+  assert.deepEqual([copied.passed, copied.cases[0].got], [0, 'new nodes were created']);
+  // dropping a node
+  const lost = { swap: (head) => head.next };
+  assert.equal(runTests(lost, tests).cases[0].got, 'nodes were lost');
+});
+
+test('sharedNode: the input lists must not be modified', () => {
+  const tests = { function: 'merge', compare: 'exact', io: { args: [{ withTail: 2 }, { withTail: 2 }, 'hidden'], result: { sharedNode: 2 } },
+    cases: [{ name: 'merge', args: [[3, 7], [9], [2, 6]], expected: 2 }] };
+  const marking = { merge: (a, b) => { const seen = new Set(); for (let p = a; p; p = p.next) seen.add(p); let q = b; while (q && !seen.has(q)) q = q.next; if (a) a.next = null; return q; } };
+  const r = runTests(marking, tests);
+  assert.deepEqual([r.passed, r.cases[0].got], [0, 'the input lists were changed']);
+  const rewriting = { merge: (a, b) => { let q = b; for (let p = a; p; p = p.next) p.val = 0; while (q && q.val !== 2) q = q.next; return q; } };
+  assert.equal(runTests(rewriting, tests).cases[0].got, 'the input lists were changed');
+});
+
+test('countWithPrefixOf: k and the first k elements of the argument after an in-place call', () => {
+  const tests = { function: 'dedupe', compare: 'exact', io: { result: { countWithPrefixOf: 0 } },
+    cases: [{ name: 'dups', args: [[1, 1, 2]], expected: [2, [1, 2]] }, { name: 'none', args: [[5]], expected: [1, [5]] }] };
+  const good = { dedupe: (a) => { let k = 0; for (const x of a) if (k === 0 || a[k - 1] !== x) a[k++] = x; return k; } };
+  assert.equal(runTests(good, tests).passed, 2);
+  const noWrite = { dedupe: (a) => new Set(a).size }; // right k, array untouched: prefix is wrong
+  assert.equal(runTests(noWrite, tests).cases[0].ok, false);
+  const nonsense = { dedupe: () => -1 };
+  assert.deepEqual(evaluateCase(nonsense, tests, tests.cases[0]).got, [-1, null]);
+});
+
 test('compare modes', () => {
   assert.ok(compareValues([1, 0], [0, 1], 'unordered'));
   assert.ok(!compareValues([1, 1], [1, 0], 'unordered'));

@@ -1,0 +1,84 @@
+{
+  "function": "dedupeSorted",
+  "compare": "exact",
+  "io": {
+    "args": [
+      "list"
+    ],
+    "result": "list"
+  },
+  "cases": [
+    {
+      "name": "example-run",
+      "example": true,
+      "args": [
+        [
+          2,
+          2,
+          2,
+          5
+        ]
+      ],
+      "expected": [
+        2,
+        5
+      ]
+    },
+    {
+      "name": "example-two-runs",
+      "example": true,
+      "args": [
+        [
+          1,
+          4,
+          4,
+          6,
+          6
+        ]
+      ],
+      "expected": [
+        1,
+        4,
+        6
+      ]
+    },
+    {
+      "name": "empty",
+      "args": [
+        []
+      ],
+      "expected": []
+    },
+    {
+      "name": "all-same",
+      "args": [
+        [
+          3,
+          3,
+          3
+        ]
+      ],
+      "expected": [
+        3
+      ]
+    },
+    {
+      "name": "negatives",
+      "args": [
+        [
+          -2,
+          -2,
+          0,
+          0,
+          0,
+          9
+        ]
+      ],
+      "expected": [
+        -2,
+        0,
+        9
+      ]
+    }
+  ]
+}

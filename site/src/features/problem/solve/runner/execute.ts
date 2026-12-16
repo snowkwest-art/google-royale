@@ -65,7 +65,7 @@ export function explainError(error: string): string {
     const what = missing[1] === 'Function' ? 'Функция' : 'Класс';
     return `${what} ${missing[2]} не экспортирована. Оставьте объявление с export, как в стартовом коде.`;
   }
-  if (/Too many (array reads|calls)/.test(error)) return `${error}. Решение перебирает данные линейно; нужен O(log n).`;
+  if (/Too many (array reads|calls|guess\(\) calls)/.test(error)) return `${error}. Решение перебирает данные линейно; нужен O(log n).`;
   return error;
 }
 

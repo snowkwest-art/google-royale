@@ -1,7 +1,7 @@
 import { fireEvent, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
-import { codeStore } from '../../../progress/codeStore';
+import { codeActions, codeStore } from '../../../progress/codeStore';
 import { renderApp } from '../../../test/renderApp';
 
 const open = async () => {
@@ -51,6 +51,32 @@ describe('TestsPanel: cases tab', () => {
     expect(field('Аргумент nums')).toHaveValue('[8,3,14,6]');
     expect(field('Аргумент nums')).not.toHaveAttribute('readonly');
     expect(codeStore.getState().code.problems['w01-01'].custom[0]).toMatchObject({ name: 'Мой 1', args: [[8, 3, 14, 6], 9], expected: [1, 3] });
+  });
+
+  it('a card with a hidden shared tail: the form has a third field, copying an example keeps it, and a case with a tail runs', async () => {
+    renderApp('/problems/linked-list-l1-3/solve');
+    await screen.findByRole('textbox', { name: 'Код решения' });
+    const panel = await screen.findByRole('region', { name: 'Тесты' });
+    await within(panel).findByRole('button', { name: 'example-merge' });
+    expect(field('Аргумент общий хвост')).toHaveValue('[2,6]');
+    await userEvent.click(within(panel).getByRole('button', { name: 'Скопировать пример в свои' }));
+    expect(field('Аргумент общий хвост')).not.toHaveAttribute('readonly');
+    expect(screen.queryByText(/Нужно аргументов/)).not.toBeInTheDocument();
+    expect(codeStore.getState().code.problems['linked-list-l1-3'].custom[0]).toMatchObject({ args: [[3, 7], [9], [2, 6]], expected: 2 });
+    // an empty new case starts with an empty tail and has three fields
+    await userEvent.click(within(panel).getByRole('button', { name: '+ Кейс' }));
+    expect(field('Аргумент общий хвост')).toHaveValue('[]');
+    fill('Аргумент headA', '[1]');
+    fill('Аргумент headB', '[4,5]');
+    fill('Аргумент общий хвост', '[8,9]');
+    expect(codeStore.getState().code.problems['linked-list-l1-3'].custom[1]).toMatchObject({ args: [[1], [4, 5], [8, 9]] });
+  });
+
+  it('shows an args-count error in the form, not only as a red chip', async () => {
+    codeActions.setCustom('w01-01', [{ name: 'Мой 1', args: [[1]] }], 'h');
+    const panel = await open();
+    await userEvent.click(within(panel).getByRole('button', { name: 'Мой 1' }));
+    expect(screen.getByRole('alert')).toHaveTextContent('Нужно аргументов: 2');
   });
 
   it('deletes an own case and the record disappears with the last one', async () => {

@@ -1,0 +1,62 @@
+{
+  "function": "runningBalance",
+  "compare": "exact",
+  "cases": [
+    {
+      "name": "example-mixed",
+      "example": true,
+      "args": [
+        [
+          50,
+          -20,
+          5
+        ]
+      ],
+      "expected": [
+        50,
+        30,
+        35
+      ]
+    },
+    {
+      "name": "example-single",
+      "example": true,
+      "args": [
+        [
+          7
+        ]
+      ],
+      "expected": [
+        7
+      ]
+    },
+    {
+      "name": "back-to-zero",
+      "args": [
+        [
+          -1,
+          -1,
+          2
+        ]
+      ],
+      "expected": [
+        -1,
+        -2,
+        0
+      ]
+    },
+    {
+      "name": "zeros",
+      "args": [
+        [
+          0,
+          0
+        ]
+      ],
+      "expected": [
+        0,
+        0
+      ]
+    }
+  ]
+}

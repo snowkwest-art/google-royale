@@ -1,0 +1,48 @@
+{
+  "function": "lastPlayer",
+  "compare": "exact",
+  "cases": [
+    {
+      "name": "example-seven",
+      "example": true,
+      "args": [
+        7,
+        3
+      ],
+      "expected": 4
+    },
+    {
+      "name": "example-every-player",
+      "example": true,
+      "args": [
+        4,
+        1
+      ],
+      "expected": 4
+    },
+    {
+      "name": "alone",
+      "args": [
+        1,
+        1
+      ],
+      "expected": 1
+    },
+    {
+      "name": "k-equals-n",
+      "args": [
+        5,
+        5
+      ],
+      "expected": 2
+    },
+    {
+      "name": "large",
+      "args": [
+        500,
+        7
+      ],
+      "expected": 451
+    }
+  ]
+}

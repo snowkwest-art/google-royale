@@ -1,0 +1,43 @@
+{
+  "function": "expandTemplate",
+  "compare": "exact",
+  "cases": [
+    {
+      "name": "example-tail-letter",
+      "example": true,
+      "args": [
+        "2[xy]z"
+      ],
+      "expected": "xyxyz"
+    },
+    {
+      "name": "example-nested",
+      "example": true,
+      "args": [
+        "2[k3[ab]]"
+      ],
+      "expected": "kabababkababab"
+    },
+    {
+      "name": "multi-digit",
+      "args": [
+        "10[q]"
+      ],
+      "expected": "qqqqqqqqqq"
+    },
+    {
+      "name": "no-brackets",
+      "args": [
+        "ab"
+      ],
+      "expected": "ab"
+    },
+    {
+      "name": "siblings",
+      "args": [
+        "a2[b]c2[d]"
+      ],
+      "expected": "abbcdd"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "function": "stripOuter",
+  "compare": "exact",
+  "cases": [
+    {
+      "name": "example-two-groups",
+      "example": true,
+      "args": [
+        "(())()"
+      ],
+      "expected": "()"
+    },
+    {
+      "name": "example-one-group",
+      "example": true,
+      "args": [
+        "((()))"
+      ],
+      "expected": "(())"
+    },
+    {
+      "name": "flat-inside",
+      "args": [
+        "(()()())"
+      ],
+      "expected": "()()()"
+    },
+    {
+      "name": "only-primitives",
+      "args": [
+        "()()"
+      ],
+      "expected": ""
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "function": "nthTribonacci",
+  "compare": "exact",
+  "cases": [
+    {
+      "name": "example-five",
+      "example": true,
+      "args": [
+        5
+      ],
+      "expected": 7
+    },
+    {
+      "name": "example-ten",
+      "example": true,
+      "args": [
+        10
+      ],
+      "expected": 149
+    },
+    {
+      "name": "zero",
+      "args": [
+        0
+      ],
+      "expected": 0
+    },
+    {
+      "name": "two",
+      "args": [
+        2
+      ],
+      "expected": 1
+    },
+    {
+      "name": "max",
+      "args": [
+        37
+      ],
+      "expected": 2082876103
+    }
+  ]
+}

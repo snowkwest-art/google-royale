@@ -1,0 +1,43 @@
+{
+  "function": "lookAndSay",
+  "compare": "exact",
+  "cases": [
+    {
+      "name": "example-five",
+      "example": true,
+      "args": [
+        5
+      ],
+      "expected": "111221"
+    },
+    {
+      "name": "example-six",
+      "example": true,
+      "args": [
+        6
+      ],
+      "expected": "312211"
+    },
+    {
+      "name": "two",
+      "args": [
+        2
+      ],
+      "expected": "11"
+    },
+    {
+      "name": "first",
+      "args": [
+        1
+      ],
+      "expected": "1"
+    },
+    {
+      "name": "ten",
+      "args": [
+        10
+      ],
+      "expected": "13211311123113112211"
+    }
+  ]
+}

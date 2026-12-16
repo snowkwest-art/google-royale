@@ -156,6 +156,20 @@ describe('own cases', () => {
   });
 });
 
+describe('own cases with a shared tail (hidden argument)', () => {
+  const merge: TestsFile = {
+    function: 'mergePoint', compare: 'exact',
+    io: { args: [{ withTail: 2 }, { withTail: 2 }, 'hidden'], result: { sharedNode: 2 } },
+    cases: [{ name: 'ex', example: true, args: [[3, 7], [9], [2, 6]], expected: 2 }],
+  };
+  const code = 'export function mergePoint(a, b) { let p = a, q = b; while (p !== q) { p = p ? p.next : b; q = q ? q.next : a; } return p; }';
+
+  it('a case with three arguments merges on the given tail and is compared with the expected value', async () => {
+    const { entries } = await run(code, merge, 'run', [{ name: 'Мой 1', args: [[1], [4, 5], [8, 9]], expected: 8 }]);
+    expect(entries.map((e) => e.ok)).toEqual([true, true]);
+  });
+});
+
 describe('helpers', () => {
   it('stripImports removes single- and multi-line imports only', () => {
     const src = "import { A } from './a.js';\nimport {\n  B,\n  C,\n} from \"../b.js\"\nexport const x = 'import y from z';\n";
@@ -165,5 +179,6 @@ describe('helpers', () => {
   it('explainError keeps the prefixes that verdicts rely on', () => {
     expect(explainError('Wrong answer')).toBe('Wrong answer');
     expect(explainError('RangeError: Too many array reads: more than 100')).toMatch(/^RangeError: Too many array reads: more than 100\. .*O\(log n\)/);
+    expect(explainError('RangeError: Too many guess() calls: more than 7')).toMatch(/^RangeError: Too many guess\(\) calls: more than 7\. .*O\(log n\)/);
   });
 });

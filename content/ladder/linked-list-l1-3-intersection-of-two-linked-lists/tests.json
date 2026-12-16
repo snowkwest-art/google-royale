@@ -1,0 +1,110 @@
+{
+  "function": "mergePoint",
+  "compare": "exact",
+  "io": {
+    "args": [
+      {
+        "withTail": 2
+      },
+      {
+        "withTail": 2
+      },
+      "hidden"
+    ],
+    "result": {
+      "sharedNode": 2
+    }
+  },
+  "cases": [
+    {
+      "name": "example-merge",
+      "example": true,
+      "args": [
+        [
+          3,
+          7
+        ],
+        [
+          9
+        ],
+        [
+          2,
+          6
+        ]
+      ],
+      "expected": 2
+    },
+    {
+      "name": "example-equal-values-not-shared",
+      "example": true,
+      "args": [
+        [
+          6,
+          2
+        ],
+        [
+          2
+        ],
+        [
+          9
+        ]
+      ],
+      "expected": 9
+    },
+    {
+      "name": "no-merge",
+      "args": [
+        [
+          1
+        ],
+        [
+          5,
+          6
+        ],
+        []
+      ],
+      "expected": null
+    },
+    {
+      "name": "same-list",
+      "args": [
+        [],
+        [],
+        [
+          4
+        ]
+      ],
+      "expected": 4
+    },
+    {
+      "name": "both-empty",
+      "args": [
+        [],
+        [],
+        []
+      ],
+      "expected": null
+    },
+    {
+      "name": "long-tail",
+      "args": [
+        [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        [
+          6
+        ],
+        [
+          7,
+          8,
+          9
+        ]
+      ],
+      "expected": 7
+    }
+  ]
+}

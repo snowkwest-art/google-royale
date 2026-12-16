@@ -1,0 +1,73 @@
+{
+  "function": "doubleBooked",
+  "compare": "unordered",
+  "cases": [
+    {
+      "name": "example-two-rooms",
+      "example": true,
+      "args": [
+        [
+          3,
+          1,
+          3,
+          4,
+          1
+        ]
+      ],
+      "expected": [
+        3,
+        1
+      ]
+    },
+    {
+      "name": "example-no-repeats",
+      "example": true,
+      "args": [
+        [
+          5,
+          4,
+          2,
+          1,
+          3
+        ]
+      ],
+      "expected": []
+    },
+    {
+      "name": "pair",
+      "args": [
+        [
+          2,
+          2
+        ]
+      ],
+      "expected": [
+        2
+      ]
+    },
+    {
+      "name": "single",
+      "args": [
+        [
+          1
+        ]
+      ],
+      "expected": []
+    },
+    {
+      "name": "all-paired",
+      "args": [
+        [
+          1,
+          1,
+          2,
+          2
+        ]
+      ],
+      "expected": [
+        1,
+        2
+      ]
+    }
+  ]
+}

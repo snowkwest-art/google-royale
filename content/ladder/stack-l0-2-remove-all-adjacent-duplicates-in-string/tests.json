@@ -1,0 +1,43 @@
+{
+  "function": "popBubbles",
+  "compare": "exact",
+  "cases": [
+    {
+      "name": "example-chain",
+      "example": true,
+      "args": [
+        "xyyxz"
+      ],
+      "expected": "z"
+    },
+    {
+      "name": "example-all-pop",
+      "example": true,
+      "args": [
+        "aabb"
+      ],
+      "expected": ""
+    },
+    {
+      "name": "nothing-pops",
+      "args": [
+        "abc"
+      ],
+      "expected": "abc"
+    },
+    {
+      "name": "empty",
+      "args": [
+        ""
+      ],
+      "expected": ""
+    },
+    {
+      "name": "odd-run",
+      "args": [
+        "aaa"
+      ],
+      "expected": "a"
+    }
+  ]
+}

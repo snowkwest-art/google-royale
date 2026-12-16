@@ -141,22 +141,13 @@ Return the secret price. Each call costs time on air, so use at most about \`log
       'Линейный перебор: 2·10⁹ вызовов.',
     ],
     cases: [
-      { name: 'example-hundred', example: true, args: [100, 37], expected: 37 },
-      { name: 'example-max-n', example: true, args: [2147483647, 2147483647], expected: 2147483647 },
-      { name: 'one-option', args: [1, 1], expected: 1 },
-      { name: 'smallest', args: [5, 1], expected: 1 },
-      { name: 'top-of-five', args: [5, 5], expected: 5 },
+      { name: 'example-hundred', example: true, args: [100, 37], expected: 37, limits: { calls: 7 } },
+      { name: 'example-max-n', example: true, args: [2147483647, 2147483647], expected: 2147483647, limits: { calls: 31 } },
+      { name: 'one-option', args: [1, 1], expected: 1, limits: { calls: 1 } },
+      { name: 'smallest', args: [5, 1], expected: 1, limits: { calls: 3 } },
+      { name: 'top-of-five', args: [5, 5], expected: 5, limits: { calls: 3 } },
     ],
-    call: (fn, [n, pick]) => {
-      let calls = 0;
-      const limit = Math.floor(Math.log2(n)) + 1;
-      const res = fn(n, (x) => {
-        calls++;
-        if (calls > limit) throw new Error(`more than ${limit} guess() calls`);
-        return x > pick ? -1 : x < pick ? 1 : 0;
-      });
-      return res;
-    },
+    io: { args: ['json', 'guessApi'] },
     check: (n, pick) => pick,
   },
 

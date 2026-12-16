@@ -6,7 +6,7 @@ const withTests = problems.filter((p) => p.hasTests).map((p) => p.id);
 
 describe('testsLoaders / referenceLoaders', () => {
   it('have a loader for exactly the cards the index marks hasTests', () => {
-    expect(withTests.length).toBeGreaterThanOrEqual(33);
+    expect(withTests.length).toBeGreaterThanOrEqual(132);
     expect([...testsLoaders.keys()].sort()).toEqual([...withTests].sort());
     expect([...referenceLoaders.keys()].sort()).toEqual([...withTests].sort());
   });

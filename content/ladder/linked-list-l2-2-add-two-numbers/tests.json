@@ -1,0 +1,142 @@
+{
+  "function": "addReversed",
+  "compare": "exact",
+  "io": {
+    "args": [
+      "list",
+      "list"
+    ],
+    "result": "list"
+  },
+  "cases": [
+    {
+      "name": "example-carry-once",
+      "example": true,
+      "args": [
+        [
+          5,
+          1
+        ],
+        [
+          7,
+          2
+        ]
+      ],
+      "expected": [
+        2,
+        4
+      ]
+    },
+    {
+      "name": "example-final-carry",
+      "example": true,
+      "args": [
+        [
+          9,
+          9
+        ],
+        [
+          1
+        ]
+      ],
+      "expected": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "name": "different-lengths",
+      "args": [
+        [
+          0
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "expected": [
+        3,
+        4
+      ]
+    },
+    {
+      "name": "long-numbers",
+      "args": [
+        {
+          "$gen": "repeat",
+          "value": 9,
+          "count": 60,
+          "as": "array"
+        },
+        [
+          1
+        ]
+      ],
+      "expected": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    }
+  ]
+}

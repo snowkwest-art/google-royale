@@ -1,0 +1,85 @@
+{
+  "function": "oddPositionsFirst",
+  "compare": "exact",
+  "io": {
+    "args": [
+      "list"
+    ],
+    "result": "list"
+  },
+  "cases": [
+    {
+      "name": "example-even-length",
+      "example": true,
+      "args": [
+        [
+          10,
+          20,
+          30,
+          40
+        ]
+      ],
+      "expected": [
+        10,
+        30,
+        20,
+        40
+      ]
+    },
+    {
+      "name": "example-odd-length",
+      "example": true,
+      "args": [
+        [
+          9,
+          1,
+          9
+        ]
+      ],
+      "expected": [
+        9,
+        9,
+        1
+      ]
+    },
+    {
+      "name": "pair",
+      "args": [
+        [
+          7,
+          8
+        ]
+      ],
+      "expected": [
+        7,
+        8
+      ]
+    },
+    {
+      "name": "empty",
+      "args": [
+        []
+      ],
+      "expected": []
+    },
+    {
+      "name": "five",
+      "args": [
+        [
+          5,
+          4,
+          3,
+          2,
+          1
+        ]
+      ],
+      "expected": [
+        5,
+        3,
+        1,
+        4,
+        2
+      ]
+    }
+  ]
+}

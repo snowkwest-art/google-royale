@@ -1,0 +1,76 @@
+{
+  "function": "reverseInPlace",
+  "compare": "exact",
+  "io": {
+    "result": {
+      "mutatedArg": 0
+    }
+  },
+  "cases": [
+    {
+      "name": "example-word",
+      "example": true,
+      "args": [
+        [
+          "c",
+          "o",
+          "d",
+          "e"
+        ]
+      ],
+      "expected": [
+        "e",
+        "d",
+        "o",
+        "c"
+      ]
+    },
+    {
+      "name": "example-single",
+      "example": true,
+      "args": [
+        [
+          "x"
+        ]
+      ],
+      "expected": [
+        "x"
+      ]
+    },
+    {
+      "name": "two",
+      "args": [
+        [
+          "a",
+          "b"
+        ]
+      ],
+      "expected": [
+        "b",
+        "a"
+      ]
+    },
+    {
+      "name": "empty",
+      "args": [
+        []
+      ],
+      "expected": []
+    },
+    {
+      "name": "odd-length",
+      "args": [
+        [
+          "1",
+          "2",
+          "3"
+        ]
+      ],
+      "expected": [
+        "3",
+        "2",
+        "1"
+      ]
+    }
+  ]
+}

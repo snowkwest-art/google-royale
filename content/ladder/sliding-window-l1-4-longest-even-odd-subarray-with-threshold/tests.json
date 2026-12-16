@@ -1,0 +1,97 @@
+{
+  "function": "alternatingStreak",
+  "compare": "exact",
+  "cases": [
+    {
+      "name": "example-three",
+      "example": true,
+      "args": [
+        [
+          3,
+          2,
+          5,
+          4
+        ],
+        5
+      ],
+      "expected": 3
+    },
+    {
+      "name": "example-one",
+      "example": true,
+      "args": [
+        [
+          1,
+          2
+        ],
+        2
+      ],
+      "expected": 1
+    },
+    {
+      "name": "example-threshold-cut",
+      "example": true,
+      "args": [
+        [
+          2,
+          3,
+          4,
+          5
+        ],
+        4
+      ],
+      "expected": 3
+    },
+    {
+      "name": "no-even",
+      "args": [
+        [
+          1,
+          3,
+          5
+        ],
+        10
+      ],
+      "expected": 0
+    },
+    {
+      "name": "all-above",
+      "args": [
+        [
+          4,
+          6
+        ],
+        3
+      ],
+      "expected": 0
+    },
+    {
+      "name": "restart-on-even",
+      "args": [
+        [
+          2,
+          3,
+          3,
+          2,
+          5,
+          4,
+          7
+        ],
+        10
+      ],
+      "expected": 4
+    },
+    {
+      "name": "same-parity-evens",
+      "args": [
+        [
+          2,
+          4,
+          6
+        ],
+        10
+      ],
+      "expected": 1
+    }
+  ]
+}

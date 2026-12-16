@@ -6,13 +6,17 @@
 //   statement, constraints[], hints[3], solution (md), code, why, complexity[], mistakes[],
 //   cases: [{ name, args, expected?, example?, note?, compare? }]   // class cases: { ops, args, expected }
 //   check(...args)            independent brute force; must reproduce every `expected`
-//   call?(fn, args)           how to invoke the reference (structures, callbacks); default fn(...args)
-//   mutates?: number          in-place problems: index of the argument shown as the result
-//   validate?(args, out)      for problems with many valid answers (cases without `expected`)
+//   io?: { args?, result? }   runner io types (content/schema.ts): lists, trees, callbacks, special results.
+//                             The reference is run through the same runner as the emitted tests.json.
+//   mutates?: number          in-place problems: index of the argument shown as the result (io.result.mutatedArg)
+//   validate?(args, out)      for problems with many valid answers (cases without `expected`); the build
+//                             enumerates the valid permutations of args[0] into `expectedAnyOf` (<= 7 elements)
+//   case.limits?: { reads?, calls? }  deterministic complexity limits, passed through to tests.json
 //   showOutput?(value, case)  custom text for the example output
 //   exampleParams?: string[]  names shown in examples when they differ from params
-//   compare?: 'exact' | 'unordered' | 'unordered-deep' | 'float'
+//   compare?: 'exact' | 'unordered' | 'unordered-deep' | 'float' | 'pattern'
 // Legacy definitions with `tests` (the first 16 cards) also write starter.js, solution.js and tests.json.
+// New-format definitions get the same three files via toTestsFile() (TASK-008).
 // The build checks every case against `check` and runs the reference code; nothing else is shipped.
 // Usage: node tools/build-ladder.mjs [pattern ...]
 
@@ -21,7 +25,7 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { resolve as gen } from './testgen.js';
-import { runTests, compareValues } from './runner.js';
+import { runTests, compareValues, evaluateCase } from './runner.js';
 
 const TOOLS = path.dirname(fileURLToPath(import.meta.url));
 const CONTENT = path.resolve(TOOLS, '../content');
@@ -47,27 +51,8 @@ async function loadReference(def, id) {
   return mod;
 }
 
-function runClass(Cls, ops, args) {
-  const out = [];
-  let obj = null;
-  ops.forEach((op, i) => {
-    if (i === 0) { obj = new Cls(...args[0]); out.push(null); } else {
-      const v = obj[op](...args[i]);
-      out.push(v === undefined ? null : v);
-    }
-  });
-  return out;
-}
-
-/** Runs one case against the reference; returns the value to display/compare. */
-function invoke(def, mod, c) {
-  if (def.class) return def.call ? def.call(mod[def.class], structuredClone(c)) : runClass(mod[def.class], c.ops, structuredClone(c.args));
-  const fn = mod[def.fn];
-  const args = structuredClone(gen(c.args));
-  if (def.call) return def.call(fn, args);
-  const ret = fn(...args);
-  return def.mutates === undefined ? ret : args[def.mutates];
-}
+/** Runs one case of the emitted tests.json against the reference, through the runner; returns the encoded answer. */
+const invoke = (mod, tests, testCase) => evaluateCase(mod, tests, testCase).got;
 
 function exampleBlock(def, c, shown, i) {
   let block;
@@ -148,10 +133,15 @@ ${def.mistakes.map((m) => `- ${m}`).join('\n')}
 
 // ---------- legacy (first 16 cards): also starter/solution/tests ----------
 
+/** Comment about the globals the site provides, when io hands lists or trees to the function. */
+function globalsHeader(ioObj) {
+  const io = JSON.stringify(ioObj ?? {});
+  const globals = [/list|tail/i.test(io) && 'ListNode { val, next }', io.includes('tree') && 'TreeNode { val, left, right }'].filter(Boolean);
+  return globals.length ? `// ${globals.join(' and ')} ${globals.length > 1 ? 'are' : 'is'} available globally.\n\n` : '';
+}
+
 function legacyStarter(def) {
-  const io = JSON.stringify(def.tests.io ?? {});
-  const globals = [/list/i.test(io) && 'ListNode { val, next }', io.includes('tree') && 'TreeNode { val, left, right }'].filter(Boolean);
-  const header = globals.length ? `// ${globals.join(' and ')} ${globals.length > 1 ? 'are' : 'is'} available globally.\n\n` : '';
+  const header = globalsHeader(def.tests.io);
   const doc = def.types.map(([name, type]) => ` * @param {${type}} ${name}`).join('\n');
   return `${header}/**\n${doc}\n * @returns {${def.returns}}\n */\nexport function ${def.fn}(${def.params.join(', ')}) {\n  // your code here\n}\n`;
 }
@@ -175,6 +165,118 @@ async function buildLegacy(def, entry, pattern, dir) {
   await writeFile(path.join(dir, 'problem.md'), problemMd(def, entry, pattern, md));
 }
 
+// ---------- new format: tests.json / starter.js / solution.js ----------
+
+/** Why a new-format definition cannot be turned into tests.json (null when it can). */
+function unsupportedReason(def) {
+  if (def.cases.some((c) => !('expected' in c)) && !def.validate) return 'case without expected';
+  return null;
+}
+
+/** All distinct orderings of an array (for validate problems; callers keep the array short). */
+function permutations(arr) {
+  if (arr.length <= 1) return [arr];
+  const seen = new Set();
+  const out = [];
+  arr.forEach((x, i) => {
+    if (seen.has(x)) return;
+    seen.add(x);
+    for (const rest of permutations([...arr.slice(0, i), ...arr.slice(i + 1)])) out.push([x, ...rest]);
+  });
+  return out;
+}
+
+/** The valid answers of a case that has no `expected`: every permutation of args[0] that validate() accepts. */
+function validAnswers(def, c) {
+  const nums = c.args[0];
+  if (!Array.isArray(nums) || nums.length > 7) throw new Error(`${def.title} ${c.name}: validate cases need an array of at most 7 elements as args[0]`);
+  const options = permutations(nums).filter((p) => def.validate(structuredClone(c.args), p));
+  if (options.length === 0) throw new Error(`${def.title} ${c.name}: validate() accepts no permutation`);
+  if (options.length > 50) throw new Error(`${def.title} ${c.name}: ${options.length} valid answers, too many for expectedAnyOf`);
+  return options;
+}
+
+/** Long arrays of one repeated primitive become a `repeat` generator (keeps tests.json small). */
+function compact(v) {
+  if (!Array.isArray(v)) return v;
+  const first = v[0];
+  if (v.length >= 30 && ['number', 'string', 'boolean'].includes(typeof first) && v.every((x) => x === first)) {
+    return { $gen: 'repeat', value: first, count: v.length, as: 'array' };
+  }
+  return v.map(compact);
+}
+
+/** Turns a new-format definition into a TestsFile (content/schema.ts), or null when unsupported. */
+function toTestsFile(def) {
+  if (unsupportedReason(def)) return null;
+  const cases = def.cases.map((c) => {
+    const out = { name: c.name };
+    if (c.example) out.example = true;
+    if (c.compare) out.compare = c.compare;
+    if (def.class) out.ops = c.ops;
+    if (c.limits) out.limits = c.limits;
+    // A case written with `$gen` keeps its generator; plain long arrays are compacted.
+    const same = (a, b) => JSON.stringify(gen(a)) === JSON.stringify(gen(b));
+    out.args = JSON.stringify(c.args).includes('"$gen"') ? c.args : compact(c.args);
+    if ('expected' in c) out.expected = JSON.stringify(c.expected).includes('"$gen"') ? c.expected : compact(c.expected);
+    else out.expectedAnyOf = validAnswers(def, { ...c, args: gen(c.args) });
+    if (!same(out.args, c.args) || ('expected' in c && !same(out.expected, c.expected))) {
+      throw new Error(`${def.title} ${c.name}: compaction changed the case`);
+    }
+    return out;
+  });
+  const compare = def.compare ?? 'exact';
+  if (def.class) return { class: def.class, compare, cases };
+  if (def.mutates !== undefined && def.io?.result) throw new Error(`${def.title}: mutates and io.result together`);
+  const io = def.mutates !== undefined ? { ...def.io, result: { mutatedArg: def.mutates } } : def.io;
+  return { function: def.fn, compare, ...(io && { io }), cases };
+}
+
+/** Splits at top-level commas / semicolons (types may contain brackets and generics). */
+function splitTop(text, sep) {
+  const parts = [];
+  let depth = 0;
+  let cur = '';
+  for (const ch of text) {
+    if ('([{<'.includes(ch)) depth++;
+    if (')]}>'.includes(ch) && !(ch === '>' && cur.endsWith('='))) depth--;
+    if (ch === sep && depth === 0) { parts.push(cur.trim()); cur = ''; } else cur += ch;
+  }
+  if (cur.trim()) parts.push(cur.trim());
+  return parts;
+}
+
+/** 'name(a: T, b: U): R' -> { name, params: [[a, T], [b, U]], returns: R } */
+function parseSignature(sig) {
+  const m = /^(?:new\s+)?(\w+)\((.*)\)\s*(?::\s*(.+))?$/s.exec(sig.trim());
+  if (!m) throw new Error(`cannot parse signature: ${sig}`);
+  const params = splitTop(m[2], ',').map((p) => {
+    const i = p.indexOf(':');
+    return [p.slice(0, i).trim(), p.slice(i + 1).trim()];
+  });
+  return { name: m[1], params, returns: m[3]?.trim() };
+}
+
+const jsdoc = (params, returns) =>
+  `/**\n${params.map(([n, t]) => ` * @param {${t}} ${n}`).join('\n')}${params.length ? '\n' : ''} * @returns {${returns}}\n */`;
+
+function newStarter(def) {
+  if (def.class) {
+    const methods = splitTop(def.signature, ';').map(parseSignature);
+    const ctor = methods.shift();
+    const body = methods
+      .map((m) => `${jsdoc(m.params, m.returns).replace(/^/gm, '  ')}\n  ${m.name}(${m.params.map(([n]) => n).join(', ')}) {\n    // your code here\n  }`)
+      .join('\n\n');
+    const ctorDoc = ctor.params.length
+      ? `  /**\n${ctor.params.map(([n, t]) => `   * @param {${t}} ${n}`).join('\n')}\n   */\n  constructor(${ctor.params.map(([n]) => n).join(', ')}) {\n    // your code here\n  }\n\n`
+      : '';
+    return `export class ${def.class} {\n${ctorDoc}${body}\n}\n`;
+  }
+  const sig = parseSignature(def.signature);
+  if (sig.params.length !== def.params.length) throw new Error(`${def.fn}: signature params do not match params`);
+  return `${globalsHeader(def.io)}${jsdoc(sig.params, sig.returns ?? 'void')}\nexport function ${def.fn}(${def.params.join(', ')}) {\n  // your code here\n}\n`;
+}
+
 // ---------- new format ----------
 
 async function buildNew(def, entry, pattern, dir) {
@@ -182,30 +284,44 @@ async function buildNew(def, entry, pattern, dir) {
   const mode = def.compare ?? 'exact';
   if (!def.cases?.length) throw new Error(`${entry.id}: no cases`);
   if (!def.cases.some((c) => c.example)) throw new Error(`${entry.id}: no example cases`);
+  const reason = unsupportedReason(def);
+  if (reason) throw new Error(`${entry.id}: ${reason}`);
+  const tests = toTestsFile(def);
   const shownValues = [];
-  for (const c of def.cases) {
-    const got = invoke(def, mod, c);
+  def.cases.forEach((c, i) => {
+    const testCase = tests.cases[i];
+    const got = invoke(mod, tests, testCase);
     if ('expected' in c) {
-      const want = def.class ? def.check(c.ops, c.args) : def.check(...structuredClone(c.args));
-      if (!compareValues(want, c.expected, c.compare ?? mode)) {
+      const args = structuredClone(gen(c.args));
+      const want = def.class ? def.check(c.ops, args) : def.check(...args);
+      // For a 'pattern' case check() returns the pattern itself, so it is compared exactly.
+      const checkMode = (c.compare ?? mode) === 'pattern' ? 'exact' : c.compare ?? mode;
+      if (!compareValues(want, gen(c.expected), checkMode)) {
         throw new Error(`${entry.id} ${c.name}: check() gives ${JSON.stringify(want)}, expected ${JSON.stringify(c.expected)}`);
       }
-      if (!compareValues(got, c.expected, c.compare ?? mode)) {
+      if (!compareValues(got, gen(c.expected), c.compare ?? mode)) {
         throw new Error(`${entry.id} ${c.name}: reference gives ${JSON.stringify(got)}, expected ${JSON.stringify(c.expected)}`);
       }
       shownValues.push(c.expected);
     } else {
-      if (!def.validate) throw new Error(`${entry.id} ${c.name}: no expected and no validate()`);
-      if (!def.validate(structuredClone(c.args), got)) throw new Error(`${entry.id} ${c.name}: reference output ${JSON.stringify(got)} fails validate()`);
+      if (!def.validate(structuredClone(gen(c.args)), got)) throw new Error(`${entry.id} ${c.name}: reference output ${JSON.stringify(got)} fails validate()`);
       shownValues.push(got);
     }
-  }
+  });
   const examplesMd = def.cases
     .map((c, i) => ({ c, shown: shownValues[i] }))
     .filter(({ c }) => c.example)
     .map(({ c, shown }, i) => exampleBlock(def, c, shown, i))
     .join('\n\n');
   await writeFile(path.join(dir, 'problem.md'), problemMd(def, entry, pattern, examplesMd));
+  await writeFile(path.join(dir, 'starter.js'), newStarter(def));
+  await writeFile(path.join(dir, 'solution.js'), `${def.code.trim()}\n`);
+  await writeFile(path.join(dir, 'tests.json'), JSON.stringify(tests, null, 2) + '\n');
+  const size = Buffer.byteLength(JSON.stringify(tests));
+  if (size > 5 * 1024) throw new Error(`${entry.id}: tests.json is ${size} bytes minified, the limit is 5 KB`);
+  const solution = await import(`${pathToFileURL(path.join(dir, 'solution.js')).href}?t=${Date.now()}`);
+  const report = runTests(solution, tests);
+  if (report.passed !== report.total) throw new Error(`${entry.id}: emitted solution.js fails emitted tests.json (${report.passed}/${report.total})`);
 }
 
 async function main() {
@@ -228,7 +344,9 @@ async function main() {
       const dir = path.join(OUT, `${entry.id}-${def.slug}`);
       await mkdir(dir, { recursive: true });
       if (def.tests) await buildLegacy(def, entry, pattern, dir);
-      else await buildNew(def, entry, pattern, dir);
+      else {
+        await buildNew(def, entry, pattern, dir);
+      }
       built++;
     }
   }

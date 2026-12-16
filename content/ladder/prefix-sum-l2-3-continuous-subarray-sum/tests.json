@@ -1,0 +1,75 @@
+{
+  "function": "hasBundle",
+  "compare": "exact",
+  "cases": [
+    {
+      "name": "example-pair",
+      "example": true,
+      "args": [
+        [
+          5,
+          1,
+          3
+        ],
+        4
+      ],
+      "expected": true
+    },
+    {
+      "name": "example-none",
+      "example": true,
+      "args": [
+        [
+          1,
+          2
+        ],
+        5
+      ],
+      "expected": false
+    },
+    {
+      "name": "zeros-are-multiples",
+      "args": [
+        [
+          0,
+          0
+        ],
+        7
+      ],
+      "expected": true
+    },
+    {
+      "name": "single-box-not-enough",
+      "args": [
+        [
+          6
+        ],
+        6
+      ],
+      "expected": false
+    },
+    {
+      "name": "k-one",
+      "args": [
+        [
+          3,
+          4
+        ],
+        1
+      ],
+      "expected": true
+    },
+    {
+      "name": "whole-array",
+      "args": [
+        [
+          2,
+          3,
+          1
+        ],
+        6
+      ],
+      "expected": true
+    }
+  ]
+}

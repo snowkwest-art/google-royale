@@ -1,0 +1,63 @@
+{
+  "function": "minReadingSpeed",
+  "compare": "exact",
+  "cases": [
+    {
+      "name": "example-three-chapters",
+      "example": true,
+      "args": [
+        [
+          10,
+          4,
+          7
+        ],
+        5
+      ],
+      "expected": 5
+    },
+    {
+      "name": "example-one-chapter",
+      "example": true,
+      "args": [
+        [
+          9
+        ],
+        3
+      ],
+      "expected": 3
+    },
+    {
+      "name": "tight",
+      "args": [
+        [
+          5,
+          5,
+          5
+        ],
+        3
+      ],
+      "expected": 5
+    },
+    {
+      "name": "plenty-of-time",
+      "args": [
+        [
+          6,
+          2
+        ],
+        100
+      ],
+      "expected": 1
+    },
+    {
+      "name": "huge-chapter",
+      "args": [
+        [
+          1000000000
+        ],
+        2
+      ],
+      "expected": 500000000
+    }
+  ]
+}

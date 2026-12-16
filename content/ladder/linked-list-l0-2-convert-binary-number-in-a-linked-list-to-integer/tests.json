@@ -1,0 +1,66 @@
+{
+  "function": "bitsToNumber",
+  "compare": "exact",
+  "io": {
+    "args": [
+      "list"
+    ]
+  },
+  "cases": [
+    {
+      "name": "example-six",
+      "example": true,
+      "args": [
+        [
+          1,
+          1,
+          0
+        ]
+      ],
+      "expected": 6
+    },
+    {
+      "name": "example-leading-zeros",
+      "example": true,
+      "args": [
+        [
+          0,
+          0,
+          1,
+          1
+        ]
+      ],
+      "expected": 3
+    },
+    {
+      "name": "one-bit",
+      "args": [
+        [
+          1
+        ]
+      ],
+      "expected": 1
+    },
+    {
+      "name": "zero",
+      "args": [
+        [
+          0
+        ]
+      ],
+      "expected": 0
+    },
+    {
+      "name": "thirty-ones",
+      "args": [
+        {
+          "$gen": "repeat",
+          "value": 1,
+          "count": 30,
+          "as": "array"
+        }
+      ],
+      "expected": 1073741823
+    }
+  ]
+}

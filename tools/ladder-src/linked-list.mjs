@@ -1,10 +1,5 @@
 // Ladder: linked lists (W3). Edit here, then run: node tools/build-ladder.mjs linked-list
-// Cases store lists as arrays; `call` turns them into ListNode chains and back.
-
-import { arrayToList, listToArray } from '../../content/lib/serialize.js';
-
-const listIn = (fn, args) => fn(arrayToList(args[0]), ...args.slice(1));
-const listInOut = (fn, args) => listToArray(listIn(fn, args));
+// Cases store lists as arrays; `io` (runner io types, see content/schema.ts) turns them into ListNode chains and back.
 
 export default [
   // ---------- L0: разогрев ----------
@@ -51,7 +46,7 @@ In examples the list is written as an array of values from head to tail.`,
       { name: 'single-negative', args: [[-5]], expected: [1, -5] },
       { name: 'zero-sum', args: [[2, -2, 7, -7]], expected: [4, 0] },
     ],
-    call: listIn,
+    io: { args: ['list'] },
     check: (a) => [a.length, a.reduce((s, x) => s + x, 0)],
   },
   {
@@ -90,7 +85,7 @@ A sensor sends a binary number one bit at a time, most significant bit first, an
       { name: 'zero', args: [[0]], expected: 0 },
       { name: 'thirty-ones', args: [Array(30).fill(1)], expected: 1073741823 },
     ],
-    call: listIn,
+    io: { args: ['list'] },
     check: (bits) => parseInt(bits.join(''), 2),
   },
   {
@@ -130,7 +125,7 @@ A sensor sends a binary number one bit at a time, most significant bit first, an
       { name: 'all-same', args: [[3, 3, 3]], expected: [3] },
       { name: 'negatives', args: [[-2, -2, 0, 0, 0, 9]], expected: [-2, 0, 9] },
     ],
-    call: listInOut,
+    io: { args: ['list'], result: 'list' },
     check: (a) => a.filter((x, i) => i === 0 || a[i - 1] !== x),
   },
 
@@ -175,7 +170,7 @@ export function removeStops(head, closed) {
       { name: 'empty', args: [[], 1], expected: [] },
       { name: 'tail-run', args: [[4, 7, 7, 7], 7], expected: [4] },
     ],
-    call: listInOut,
+    io: { args: ['list', 'json'], result: 'list' },
     check: (a, x) => a.filter((v) => v !== x),
   },
   {
@@ -244,9 +239,9 @@ function reverse(head) {
       { name: 'single', args: [[8]], expected: true },
       { name: 'even-yes', args: [[2, 6, 6, 2]], expected: true },
       { name: 'even-no', args: [[2, 6]], expected: false },
-      { name: 'long', args: [[...Array(5e4).keys()].map((i) => i % 10).concat([...Array(5e4).keys()].map((i) => i % 10).reverse())], expected: true },
+      { name: 'long', args: [{ $gen: 'concat', parts: [{ $gen: 'cycle', values: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], n: 50000 }, { $gen: 'reverse', of: { $gen: 'cycle', values: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], n: 50000 } }] }], expected: true },
     ],
-    call: listIn,
+    io: { args: ['list'] },
     check: (a) => a.join() === [...a].reverse().join(),
   },
   {
@@ -294,20 +289,7 @@ Examples describe the lists by three arrays: list A is \`a\` followed by \`share
       { name: 'both-empty', args: [[], [], []], expected: null },
       { name: 'long-tail', args: [[1, 2, 3, 4, 5], [6], [7, 8, 9]], expected: 7 },
     ],
-    call: (fn, [a, b, shared]) => {
-      const tail = arrayToList(shared);
-      const attach = (vals) => {
-        if (vals.length === 0) return tail;
-        const head = arrayToList(vals);
-        let last = head;
-        while (last.next !== null) last = last.next;
-        last.next = tail;
-        return head;
-      };
-      const node = fn(attach(a), attach(b));
-      if (node === null) return null;
-      return node === tail ? node.val : 'not the first shared node';
-    },
+    io: { args: [{ withTail: 2 }, { withTail: 2 }, 'hidden'], result: { sharedNode: 2 } },
     showOutput: (v) => (v === null ? 'null' : `the node with value ${v}`),
     check: (a, b, shared) => (shared.length > 0 ? shared[0] : null),
   },
@@ -361,7 +343,7 @@ export function dropFromEnd(head, k) {
       { name: 'only-node', args: [[3], 1], expected: [] },
       { name: 'middle', args: [[1, 2, 3, 4, 5], 3], expected: [1, 2, 4, 5] },
     ],
-    call: listInOut,
+    io: { args: ['list', 'json'], result: 'list' },
     check: (a, k) => a.filter((_, i) => i !== a.length - k),
   },
   {
@@ -410,7 +392,7 @@ export function addReversed(l1, l2) {
       { name: 'different-lengths', args: [[0], [3, 4]], expected: [3, 4] },
       { name: 'long-numbers', args: [Array(60).fill(9), [1]], expected: [...Array(60).fill(0), 1] },
     ],
-    call: (fn, [a, b]) => listToArray(fn(arrayToList(a), arrayToList(b))),
+    io: { args: ['list', 'list'], result: 'list' },
     check: (a, b) => {
       const n = BigInt([...a].reverse().join('')) + BigInt([...b].reverse().join(''));
       return [...n.toString()].reverse().map(Number);
@@ -461,14 +443,7 @@ export function swapNeighbours(head) {
       { name: 'empty', args: [[]], expected: [] },
       { name: 'single', args: [[1]], expected: [1] },
     ],
-    call: (fn, [a]) => {
-      const head = arrayToList(a);
-      const nodes = [];
-      for (let n = head; n; n = n.next) nodes.push([n, n.val]);
-      const out = listToArray(fn(head));
-      if (nodes.some(([n, v]) => n.val !== v)) return 'values were changed';
-      return out;
-    },
+    io: { args: ['list'], result: { sameNodes: 0 } },
     check: (a) => a.map((_, i) => (i % 2 === 0 ? (a[i + 1] ?? a[i]) : a[i - 1])),
   },
   {
@@ -515,7 +490,7 @@ Reorder a singly linked list so that all nodes at odd positions (1st, 3rd, 5th, 
       { name: 'empty', args: [[]], expected: [] },
       { name: 'five', args: [[5, 4, 3, 2, 1]], expected: [5, 3, 1, 4, 2] },
     ],
-    call: listInOut,
+    io: { args: ['list'], result: 'list' },
     check: (a) => [...a.filter((_, i) => i % 2 === 0), ...a.filter((_, i) => i % 2 === 1)],
   },
 ];

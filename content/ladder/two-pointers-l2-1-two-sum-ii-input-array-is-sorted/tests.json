@@ -1,0 +1,72 @@
+{
+  "function": "sortedPairPositions",
+  "compare": "exact",
+  "cases": [
+    {
+      "name": "example-middle",
+      "example": true,
+      "args": [
+        [
+          1,
+          4,
+          6,
+          10
+        ],
+        10
+      ],
+      "expected": [
+        2,
+        3
+      ]
+    },
+    {
+      "name": "example-ends",
+      "example": true,
+      "args": [
+        [
+          -5,
+          -2,
+          3,
+          8
+        ],
+        3
+      ],
+      "expected": [
+        1,
+        4
+      ]
+    },
+    {
+      "name": "zeros",
+      "args": [
+        [
+          0,
+          0,
+          7
+        ],
+        0
+      ],
+      "expected": [
+        1,
+        2
+      ]
+    },
+    {
+      "name": "adjacent-end",
+      "args": [
+        [
+          1,
+          2,
+          3,
+          9,
+          11
+        ],
+        20
+      ],
+      "expected": [
+        4,
+        5
+      ]
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "function": "normalizePath",
+  "compare": "exact",
+  "cases": [
+    {
+      "name": "example-mixed",
+      "example": true,
+      "args": [
+        "/app//src/./components/../hooks/"
+      ],
+      "expected": "/app/src/hooks"
+    },
+    {
+      "name": "example-above-root",
+      "example": true,
+      "args": [
+        "/../.."
+      ],
+      "expected": "/"
+    },
+    {
+      "name": "three-dots",
+      "args": [
+        "/a/.../b"
+      ],
+      "expected": "/a/.../b"
+    },
+    {
+      "name": "root",
+      "args": [
+        "/"
+      ],
+      "expected": "/"
+    },
+    {
+      "name": "underscore-names",
+      "args": [
+        "/x_1/./y_2/.."
+      ],
+      "expected": "/x_1"
+    }
+  ]
+}

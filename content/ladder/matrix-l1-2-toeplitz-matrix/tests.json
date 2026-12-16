@@ -1,0 +1,131 @@
+{
+  "function": "isToeplitz",
+  "compare": "exact",
+  "cases": [
+    {
+      "name": "example-stripes",
+      "example": true,
+      "args": [
+        [
+          [
+            1,
+            2,
+            3,
+            4
+          ],
+          [
+            5,
+            1,
+            2,
+            3
+          ],
+          [
+            9,
+            5,
+            1,
+            2
+          ]
+        ]
+      ],
+      "expected": true
+    },
+    {
+      "name": "example-broken",
+      "example": true,
+      "args": [
+        [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ]
+        ]
+      ],
+      "expected": false
+    },
+    {
+      "name": "single",
+      "args": [
+        [
+          [
+            7
+          ]
+        ]
+      ],
+      "expected": true
+    },
+    {
+      "name": "one-row",
+      "args": [
+        [
+          [
+            1,
+            2,
+            3
+          ]
+        ]
+      ],
+      "expected": true
+    },
+    {
+      "name": "one-column",
+      "args": [
+        [
+          [
+            1
+          ],
+          [
+            2
+          ],
+          [
+            3
+          ]
+        ]
+      ],
+      "expected": true
+    },
+    {
+      "name": "breaks-in-last-cell",
+      "args": [
+        [
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            4,
+            4
+          ]
+        ]
+      ],
+      "expected": false
+    },
+    {
+      "name": "tall-ok",
+      "args": [
+        [
+          [
+            3,
+            8
+          ],
+          [
+            5,
+            3
+          ],
+          [
+            9,
+            5
+          ]
+        ]
+      ],
+      "expected": true
+    }
+  ]
+}
